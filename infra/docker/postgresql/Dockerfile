@@ -94,8 +94,8 @@ ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d
     /tmp/imperator-zlib1g.deb
 
 RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
-        /tmp/imperator-libpam0g.deb \
-        /tmp/imperator-libpam-modules-bin.deb \
+        /tmp/imperator-libpam0g.deb /tmp/imperator-libpam-modules-bin.deb \
+    && DEBIAN_FRONTEND=noninteractive dpkg --install \
         /tmp/imperator-libpam-modules.deb \
         /tmp/imperator-libpam-runtime.deb \
         /tmp/imperator-libzstd1.deb \
