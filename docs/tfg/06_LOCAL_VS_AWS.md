@@ -1,8 +1,30 @@
 # Local MVP To AWS MVP
 
-[Auditoría vigente, inventario residual y recibos de limpieza](evidence/2026-11-26-local-hygiene/README.md): **40 CVE H/C / 42 conservadores**, 0 H/C corregibles / 0 secretos; Zstandard nuevo requiere revisión explícita. No se amplía la aceptación ni se autoriza AWS.
+## Current control — 2026-12-07
 
-## Current control — 2026-11-26
+**Local MVP IN PROGRESS; A-S3 BLOCKED; A-S4 PENDING; AWS NOT AUTHORIZED.** [Current #96 candidate](evidence/2026-12-07-security-closure/README.md): 0 fixable H/C and 0 secrets in four exact images, 35 H/C CVEs /40 conservative, R-20 accepted:false and no new expiry. The isolated exact-PostgreSQL regression passes; a complete MVP rehearsal and human defense are still pending. No AWS resources were created or inspected in this operation.
+
+## Encaje de la propuesta móvil / Lambda / DynamoDB
+
+La secuencia móvil → API Gateway → Lambda → DynamoDB puede ser una arquitectura válida para otra aplicación. **No describe IMPERATOR implementado**: el cliente actual es web Next.js, el backend Java/Spring usa puertos/JDBC y PostgreSQL/Flyway con restricciones y ledger append-only. DynamoDB soporta transacciones, pero no sustituye automáticamente ese esquema, SQL, consultas, permisos y pruebas. Lambda podría alojar código Java, pero su adopción no constituye por sí misma una migración validada del runtime actual. No se añade móvil ni se reescribe persistencia por esta propuesta.
+
+Para reducir trabajo hasta el primer piloto, se recomienda conservar la arquitectura ya contratada en [Documento60](../architecture/60_AWS_MVP_Deployment_Preparation.md) y [Terraform](../../infra/aws/terraform/pilot/load-balancer.tf):
+
+```mermaid
+flowchart LR
+    W[Web browser] --> A[HTTPS Application Load Balancer]
+    A -->|UI| F[Next.js on ECS Fargate]
+    A -->|/api/v1/*| B[Spring Boot on ECS Fargate]
+    B --> P[(Private RDS PostgreSQL)]
+```
+
+La imagen publicada vive en ECR; secretos y logs siguen los contratos existentes. Las tareas y RDS permanecen privadas. Esto es dirección de despliegue, no evidencia de recursos operativos. [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) y [guía de modelado DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html).
+
+El orden viable sigue siendo: integrar la corrección revisada → decidir R-20 sobre los digests → ensayo/cierre A-S3 → defensa/revisión A-S4 → TFG-A COMPLETE → readiness AWS offline con R-03/R-04/R-05, D101/D095 y coste vigente → autorización de preparación/plan → autorización separada del piloto. No hay despliegue, bootstrap, publicación ECR ni terraform apply autorizados por esta revisión. La aceptación local no cubre AWS.
+
+[Auditoría histórica, inventario residual y recibos de limpieza](evidence/2026-11-26-local-hygiene/README.md): **40 CVE H/C / 42 conservadores**, 0 H/C corregibles / 0 secretos; Zstandard nuevo requiere revisión explícita. No se amplía la aceptación ni se autoriza AWS.
+
+## Historical control — 2026-11-26
 
 **TFG-A IN PROGRESS / A-S3 BLOCKED / A-S4 PENDING / AWS NOT AUTHORIZED.** Verified `main` is `90a6af89b7759d9952ec76d2ab80ec0837256bf7` with #95 merged. GitHub queried on 26 November reports zero open Dependabot and CodeQL alerts. The four retained exact local image IDs were scanned on 26 November: zero fixable High/Critical findings and zero secrets. Repository checks and image scans do not establish a new full runtime rehearsal.
 
@@ -14,7 +36,7 @@ Close the local track first: applicable security decision, complete same-image r
 
 | Orden | Trabajo acotado | Evidencia de salida / gate |
 | --- | --- | --- |
-| A-S3 seguridad y versión | Decisión R-20 local/sintética para cuatro IDs y 42 CVE conservadores, caducidad explícita y R-23 separado; revisión/CI de la publicación. | Decisión vigente y SHA aceptado; 0 H/C corregibles / 0 secretos. |
+| A-S3 seguridad y versión | Decisión R-20 local/sintética para cuatro IDs y 40 CVE conservadores, caducidad explícita y R-23 separado; revisión/CI de la publicación. | Decisión vigente y SHA aceptado; 0 H/C corregibles / 0 secretos. |
 | A-S3 runtime | Ensayar DRC-AOA-001 con esas imágenes, cuatro roles, RBAC positivo/negativo, Flyway V1–V3, persistencia y recovery. | Correspondencia SHA → construcción → digests → escaneos → runtime demostrada; acta A-S3. |
 | A-S4 entrega | Memoria/diagramas/trazabilidad de la versión, ensayo humano de doce minutos en inglés, vídeo con voz y QA íntegro, revisión académica. | Criterios de terminado verificados; TFG-A COMPLETE solo con revisión favorable. |
 | TFG-B readiness offline | Resolver R-03 ECR, R-04 IAM mínimo y R-05 plan/aprobación; D101/D095 para identidad externa; región/cuenta/DNS/TLS, coste vigente, límites y teardown. | Revisión offline aprobada; no despliegue ni credenciales AWS por este sprint. |

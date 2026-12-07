@@ -1,0 +1,4 @@
+{"Active":"1","Reclaimable":"3.387GB (51%)","Size":"6.56GB","TotalCount":"25","Type":"Images"}
+{"Active":"0","Reclaimable":"98.3kB (100%)","Size":"98.3kB","TotalCount":"1","Type":"Containers"}
+{"Active":"1","Reclaimable":"317.1MB (7%)","Size":"4.154GB","TotalCount":"19","Type":"Local Volumes"}
+{"Active":"0","Reclaimable":"21.41GB","Size":"23.87GB","TotalCount":"655","Type":"Build Cache"}

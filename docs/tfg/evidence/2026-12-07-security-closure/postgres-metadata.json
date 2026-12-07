@@ -1,0 +1,190 @@
+{
+  "buildx.build.provenance": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/docker/dockerfile@1.7?digest=sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e\u0026platform=linux%2Famd64",
+        "digest": {
+          "sha256": "a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e"
+        }
+      },
+      {
+        "uri": "pkg:docker/docker/dockerfile@1.7?digest=sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e",
+        "digest": {
+          "sha256": "a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e"
+        }
+      },
+      {
+        "uri": "pkg:docker/golang@1.26.10-bookworm?digest=sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af\u0026platform=linux%2Famd64",
+        "digest": {
+          "sha256": "632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af"
+        }
+      },
+      {
+        "uri": "pkg:docker/postgres@18.6-bookworm?digest=sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af\u0026platform=linux%2Famd64",
+        "digest": {
+          "sha256": "1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af"
+        }
+      },
+      {
+        "uri": "https://github.com/tianon/gosu/archive/6456aaa0f3c854d199d0f037f068eb97515b7513.tar.gz",
+        "digest": {
+          "sha256": "33d7537d588ea49458b9509bcf4554bdf5ceacc66da71e5caa1058ea3b689c3b"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb",
+        "digest": {
+          "sha256": "796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb",
+        "digest": {
+          "sha256": "023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+        "digest": {
+          "sha256": "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/zstd_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+        "digest": {
+          "sha256": "59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/o/openssl/libssl3_3.0.22-1~deb12u2_amd64.deb",
+        "digest": {
+          "sha256": "cb4784740daa9b3b0eaea2b444bbefa686794afbbf3d678d238c1fd9875f2efd"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb",
+        "digest": {
+          "sha256": "5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb",
+        "digest": {
+          "sha256": "085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb",
+        "digest": {
+          "sha256": "70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb",
+        "digest": {
+          "sha256": "7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb",
+        "digest": {
+          "sha256": "2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb",
+        "digest": {
+          "sha256": "d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/perl/libperl5.36_5.36.0-7+deb12u4_amd64.deb",
+        "digest": {
+          "sha256": "ed8480b621ad574c25aea30d36194d0133ea74093756ecbe3dff157d0510ef7f"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb",
+        "digest": {
+          "sha256": "d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u4_all.deb",
+        "digest": {
+          "sha256": "3ed38ffa8320e9bf7597cefa01b6a6ace4a08ccc77cdfd15ef7d8b711dea7166"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/p/perl/perl_5.36.0-7+deb12u4_amd64.deb",
+        "digest": {
+          "sha256": "67e7a883c5d835939638f89a750799282df243ac1446281aa92ef9e19300940b"
+        }
+      },
+      {
+        "uri": "https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb",
+        "digest": {
+          "sha256": "ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "gateway.v0",
+        "args": {
+          "build-arg:SOURCE_DATE_EPOCH": "1796642997",
+          "build-arg:VCS_REF": "78dc5831a3a7723da570464c767eab9c4aeff711",
+          "cmdline": "docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e",
+          "no-cache": "",
+          "source": "docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e"
+        },
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ],
+        "root": {
+          "configSource": {
+            "path": "Dockerfile"
+          },
+          "request": {
+            "args": {
+              "build-arg:SOURCE_DATE_EPOCH": "1796642997",
+              "build-arg:VCS_REF": "78dc5831a3a7723da570464c767eab9c4aeff711",
+              "no-cache": "",
+              "vcs:localdir:context": "output\\tfg\\security-20261207\\verified\\source\\infra\\docker\\postgresql",
+              "vcs:localdir:dockerfile": "output\\tfg\\security-20261207\\verified\\source\\infra\\docker\\postgresql",
+              "vcs:revision": "69e4b90cbc57e4e35ce3abe764ddd517de71e33f",
+              "vcs:source": "https://github.com/Dmillan-dev/ImperatorProyect.git"
+            }
+          }
+        },
+        "compatibilityVersion": 30
+      },
+      "environment": {
+        "platform": "linux/amd64"
+      }
+    }
+  },
+  "buildx.build.ref": "desktop-linux/desktop-linux/m14frlerong3prm1hous8i1o8",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+    "size": 856,
+    "annotations": {
+      "org.opencontainers.image.created": "2026-12-07T11:29:57Z"
+    }
+  },
+  "containerimage.digest": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+  "image.name": "docker.io/imperator/postgres:78dc5831a3a7723da570464c767eab9c4aeff711"
+}

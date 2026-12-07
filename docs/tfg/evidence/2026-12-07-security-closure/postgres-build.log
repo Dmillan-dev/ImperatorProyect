@@ -1,0 +1,313 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 9.19kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#2 DONE 0.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 DONE 0.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af
+#4 DONE 0.1s
+
+#5 [internal] load metadata for docker.io/library/golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
+#5 DONE 0.1s
+
+#6 [runtime  2/17] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#6 DONE 0.0s
+
+#7 [runtime  5/17] ADD --checksum=sha256:796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1     https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb     /tmp/imperator-apt.deb
+#7 DONE 0.0s
+
+#8 [runtime  6/17] ADD --checksum=sha256:023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913     https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb     /tmp/imperator-libapt-pkg6.0.deb
+#8 DONE 0.0s
+
+#9 [runtime 11/17] ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb     /tmp/imperator-libpam-runtime.deb
+#9 DONE 0.0s
+
+#10 [runtime  9/17] ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules-bin.deb
+#10 DONE 0.0s
+
+#11 [runtime 12/17] ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-libzstd1.deb
+#11 DONE 0.0s
+
+#12 [runtime 10/17] ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules.deb
+#12 DONE 0.0s
+
+#13 [runtime  3/17] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#13 DONE 0.0s
+
+#14 [runtime 13/17] ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d     https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb     /tmp/imperator-zlib1g.deb
+#14 DONE 0.0s
+
+#15 [runtime  8/17] ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam0g.deb
+#15 DONE 0.0s
+
+#16 [stage-1  8/23] ADD --checksum=sha256:5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe     https://security.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-openssl.deb
+#16 DONE 0.0s
+
+#17 [stage-1 17/23] ADD --checksum=sha256:59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/zstd_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-zstd.deb
+#17 DONE 0.0s
+
+#18 [stage-1  7/23] ADD --checksum=sha256:cb4784740daa9b3b0eaea2b444bbefa686794afbbf3d678d238c1fd9875f2efd     https://security.debian.org/debian-security/pool/updates/main/o/openssl/libssl3_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-libssl3.deb
+#18 DONE 0.0s
+
+#19 [stage-1  5/23] ADD --checksum=sha256:ed8480b621ad574c25aea30d36194d0133ea74093756ecbe3dff157d0510ef7f     https://security.debian.org/debian-security/pool/updates/main/p/perl/libperl5.36_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-libperl5.36.deb
+#19 DONE 0.0s
+
+#20 [stage-1  6/23] ADD --checksum=sha256:3ed38ffa8320e9bf7597cefa01b6a6ace4a08ccc77cdfd15ef7d8b711dea7166     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u4_all.deb     /tmp/imperator-perl-modules-5.36.deb
+#20 DONE 0.0s
+
+#21 [stage-1  4/23] ADD --checksum=sha256:67e7a883c5d835939638f89a750799282df243ac1446281aa92ef9e19300940b     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl.deb
+#21 DONE 0.0s
+
+#7 [runtime  5/17] ADD --checksum=sha256:796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1     https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb     /tmp/imperator-apt.deb
+#7 CACHED
+
+#8 [runtime  6/17] ADD --checksum=sha256:023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913     https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb     /tmp/imperator-libapt-pkg6.0.deb
+#8 CACHED
+
+#15 [runtime  8/17] ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam0g.deb
+#15 CACHED
+
+#10 [runtime  9/17] ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules-bin.deb
+#10 CACHED
+
+#12 [runtime 10/17] ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules.deb
+#12 CACHED
+
+#9 [runtime 11/17] ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb     /tmp/imperator-libpam-runtime.deb
+#9 CACHED
+
+#11 [runtime 12/17] ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-libzstd1.deb
+#11 CACHED
+
+#14 [runtime 13/17] ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d     https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb     /tmp/imperator-zlib1g.deb
+#14 CACHED
+
+#22 [gosu-build 1/4] FROM docker.io/library/golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af
+#22 resolve docker.io/library/golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af 0.1s done
+#22 DONE 0.1s
+
+#23 [gosu-build 3/4] ADD --checksum=sha256:33d7537d588ea49458b9509bcf4554bdf5ceacc66da71e5caa1058ea3b689c3b     https://github.com/tianon/gosu/archive/6456aaa0f3c854d199d0f037f068eb97515b7513.tar.gz     /tmp/gosu-source.tar.gz
+#23 CACHED
+
+#24 [gosu-build 2/4] WORKDIR /build/gosu
+#24 CACHED
+
+#25 [internal] load build context
+#25 transferring context:
+#25 transferring context: 3.74kB done
+#25 DONE 0.1s
+
+#18 [stage-1  7/23] ADD --checksum=sha256:cb4784740daa9b3b0eaea2b444bbefa686794afbbf3d678d238c1fd9875f2efd     https://security.debian.org/debian-security/pool/updates/main/o/openssl/libssl3_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-libssl3.deb
+#18 CACHED
+
+#17 [stage-1 17/23] ADD --checksum=sha256:59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/zstd_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-zstd.deb
+#17 CACHED
+
+#26 [stage-1  1/23] FROM docker.io/library/postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af
+#26 resolve docker.io/library/postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af 0.1s done
+#26 CACHED
+
+#19 [stage-1  5/23] ADD --checksum=sha256:ed8480b621ad574c25aea30d36194d0133ea74093756ecbe3dff157d0510ef7f     https://security.debian.org/debian-security/pool/updates/main/p/perl/libperl5.36_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-libperl5.36.deb
+#19 CACHED
+
+#13 [runtime  3/17] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#13 CACHED
+
+#16 [stage-1  8/23] ADD --checksum=sha256:5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe     https://security.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-openssl.deb
+#16 CACHED
+
+#20 [stage-1  6/23] ADD --checksum=sha256:3ed38ffa8320e9bf7597cefa01b6a6ace4a08ccc77cdfd15ef7d8b711dea7166     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u4_all.deb     /tmp/imperator-perl-modules-5.36.deb
+#20 CACHED
+
+#21 [stage-1  4/23] ADD --checksum=sha256:67e7a883c5d835939638f89a750799282df243ac1446281aa92ef9e19300940b     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl.deb
+#21 CACHED
+
+#6 [runtime  2/17] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#6 CACHED
+
+#27 [gosu-build 3/4] ADD --checksum=sha256:33d7537d588ea49458b9509bcf4554bdf5ceacc66da71e5caa1058ea3b689c3b     https://github.com/tianon/gosu/archive/6456aaa0f3c854d199d0f037f068eb97515b7513.tar.gz     /tmp/gosu-source.tar.gz
+#27 DONE 0.2s
+
+#28 [stage-1  2/23] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#28 DONE 0.2s
+
+#29 [stage-1  3/23] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#29 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#31 [stage-1  4/23] ADD --checksum=sha256:67e7a883c5d835939638f89a750799282df243ac1446281aa92ef9e19300940b     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl.deb
+#31 DONE 0.1s
+
+#32 [stage-1  5/23] ADD --checksum=sha256:ed8480b621ad574c25aea30d36194d0133ea74093756ecbe3dff157d0510ef7f     https://security.debian.org/debian-security/pool/updates/main/p/perl/libperl5.36_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-libperl5.36.deb
+#32 DONE 0.1s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 0.455 go: downloading golang.org/x/sys v0.1.0
+#30 0.455 go: downloading github.com/moby/sys/user v0.1.0
+#30 ...
+
+#33 [stage-1  6/23] ADD --checksum=sha256:3ed38ffa8320e9bf7597cefa01b6a6ace4a08ccc77cdfd15ef7d8b711dea7166     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u4_all.deb     /tmp/imperator-perl-modules-5.36.deb
+#33 DONE 0.1s
+
+#34 [stage-1  7/23] ADD --checksum=sha256:cb4784740daa9b3b0eaea2b444bbefa686794afbbf3d678d238c1fd9875f2efd     https://security.debian.org/debian-security/pool/updates/main/o/openssl/libssl3_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-libssl3.deb
+#34 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#35 [stage-1  8/23] ADD --checksum=sha256:5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe     https://security.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb     /tmp/imperator-openssl.deb
+#35 DONE 0.2s
+
+#36 [stage-1  9/23] ADD --checksum=sha256:796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1     https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb     /tmp/imperator-apt.deb
+#36 DONE 0.1s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#37 [stage-1 10/23] ADD --checksum=sha256:023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913     https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb     /tmp/imperator-libapt-pkg6.0.deb
+#37 DONE 0.1s
+
+#38 [stage-1 11/23] RUN dpkg --install /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb     && test "$(dpkg-query --showformat='${Version}' --show apt)" = "2.6.2"     && test "$(dpkg-query --showformat='${Version}' --show libapt-pkg6.0)" = "2.6.2"     && rm -f /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb         /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+#38 0.477 (Reading database ... 12163 files and directories currently installed.)
+#38 0.479 Preparing to unpack /tmp/imperator-apt.deb ...
+#38 0.579 Unpacking apt (2.6.2) over (2.6.1) ...
+#38 1.384 Preparing to unpack .../imperator-libapt-pkg6.0.deb ...
+#38 1.475 Unpacking libapt-pkg6.0:amd64 (2.6.2) over (2.6.1) ...
+#38 1.657 Setting up libapt-pkg6.0:amd64 (2.6.2) ...
+#38 1.717 Setting up apt (2.6.2) ...
+#38 2.143 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#38 DONE 2.4s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#39 [stage-1 12/23] ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam0g.deb
+#39 DONE 0.2s
+
+#40 [stage-1 13/23] ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules-bin.deb
+#40 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#41 [stage-1 14/23] ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules.deb
+#41 DONE 0.2s
+
+#42 [stage-1 15/23] ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb     /tmp/imperator-libpam-runtime.deb
+#42 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#43 [stage-1 16/23] ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-libzstd1.deb
+#43 DONE 0.2s
+
+#44 [stage-1 17/23] ADD --checksum=sha256:59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/zstd_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-zstd.deb
+#44 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 ...
+
+#45 [stage-1 18/23] ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d     https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb     /tmp/imperator-zlib1g.deb
+#45 DONE 0.2s
+
+#30 [gosu-build 4/4] RUN tar --extract         --gzip         --file /tmp/gosu-source.tar.gz         --strip-components 1     && rm /tmp/gosu-source.tar.gz     && test -f LICENSE     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64        go build          -trimpath          -buildvcs=false          -ldflags='-s -w -buildid='          -o /out/gosu          .     && /out/gosu --version     && /out/gosu nobody true
+#30 5.058 1.19 (go1.26.10 on linux/amd64; gc)
+#30 DONE 5.1s
+
+#46 [stage-1 19/23] RUN DEBIAN_FRONTEND=noninteractive dpkg --install         /tmp/imperator-libpam0g.deb /tmp/imperator-libpam-modules-bin.deb     && DEBIAN_FRONTEND=noninteractive dpkg --install         /tmp/imperator-libpam-modules.deb         /tmp/imperator-libpam-runtime.deb         /tmp/imperator-libzstd1.deb         /tmp/imperator-zstd.deb         /tmp/imperator-zlib1g.deb     && test "$(dpkg-query --showformat='${Version}' --show libpam0g)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-modules-bin)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-modules)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-runtime)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libzstd1)" = "1.5.4+dfsg2-5+deb12u1"     && test "$(dpkg-query --showformat='${Version}' --show zstd)" = "1.5.4+dfsg2-5+deb12u1"     && test "$(dpkg-query --showformat='${Version}' --show zlib1g)" = "1:1.2.13.dfsg-1+deb12u1"     && rm -f         /tmp/imperator-libpam0g.deb         /tmp/imperator-libpam-modules-bin.deb         /tmp/imperator-libpam-modules.deb         /tmp/imperator-libpam-runtime.deb         /tmp/imperator-libzstd1.deb         /tmp/imperator-zstd.deb         /tmp/imperator-zlib1g.deb         /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+#46 0.570 (Reading database ... 12163 files and directories currently installed.)
+#46 0.571 Preparing to unpack /tmp/imperator-libpam0g.deb ...
+#46 0.651 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#46 0.823 Preparing to unpack .../imperator-libpam-modules-bin.deb ...
+#46 0.877 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#46 1.051 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#46 1.200 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#46 1.233 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#46 1.373 (Reading database ... 12163 files and directories currently installed.)
+#46 1.374 Preparing to unpack .../imperator-libpam-modules.deb ...
+#46 1.481 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#46 2.003 Preparing to unpack .../imperator-libpam-runtime.deb ...
+#46 2.062 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#46 2.524 Preparing to unpack /tmp/imperator-libzstd1.deb ...
+#46 2.565 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#46 2.707 Preparing to unpack /tmp/imperator-zstd.deb ...
+#46 2.746 Unpacking zstd (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#46 2.959 Preparing to unpack /tmp/imperator-zlib1g.deb ...
+#46 3.014 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#46 3.102 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#46 3.207 Installing new version of config file /etc/security/namespace.init ...
+#46 3.298 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#46 3.493 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#46 3.527 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#46 3.558 Setting up zstd (1.5.4+dfsg2-5+deb12u1) ...
+#46 3.589 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#46 DONE 3.8s
+
+#47 [stage-1 20/23] COPY --from=gosu-build /out/gosu /usr/local/bin/gosu
+#47 DONE 0.2s
+
+#48 [stage-1 21/23] COPY --from=gosu-build /build/gosu/LICENSE /usr/local/share/licenses/gosu/LICENSE
+#48 DONE 0.2s
+
+#49 [stage-1 22/23] COPY --chown=999:999 provision-app-role.sh /opt/imperator/provision-app-role.sh
+#49 DONE 0.2s
+
+#50 [stage-1 23/23] RUN dpkg --install /tmp/imperator-libssl3.deb /tmp/imperator-openssl.deb /tmp/libpcre2-8-0.deb /tmp/imperator-perl-base.deb /tmp/imperator-perl.deb /tmp/imperator-libperl5.36.deb /tmp/imperator-perl-modules-5.36.deb     && rm -f         /tmp/imperator-libssl3.deb /tmp/imperator-openssl.deb         /tmp/libpcre2-8-0.deb         /tmp/imperator-perl-base.deb /tmp/imperator-perl.deb /tmp/imperator-libperl5.36.deb /tmp/imperator-perl-modules-5.36.deb         /var/cache/ldconfig/aux-cache         /var/log/dpkg.log     && chmod 0755 /usr/local/bin/gosu     && chmod 0555 /opt/imperator/provision-app-role.sh     && chmod 0444 /usr/local/share/licenses/gosu/LICENSE     && gosu --version     && gosu nobody true     && postgres --version
+#50 0.441 (Reading database ... 12163 files and directories currently installed.)
+#50 0.442 Preparing to unpack /tmp/imperator-libssl3.deb ...
+#50 0.506 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) over (3.0.20-1~deb12u2) ...
+#50 0.734 Preparing to unpack /tmp/imperator-openssl.deb ...
+#50 0.764 Unpacking openssl (3.0.22-1~deb12u2) over (3.0.20-1~deb12u2) ...
+#50 0.977 Preparing to unpack /tmp/libpcre2-8-0.deb ...
+#50 1.031 Unpacking libpcre2-8-0:amd64 (10.42-1+deb12u2) over (10.42-1) ...
+#50 1.216 Preparing to unpack /tmp/imperator-perl-base.deb ...
+#50 1.280 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#50 5.912 Preparing to unpack /tmp/imperator-perl.deb ...
+#50 5.954 Unpacking perl (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#50 6.222 Preparing to unpack /tmp/imperator-libperl5.36.deb ...
+#50 6.250 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#50 8.682 Preparing to unpack .../imperator-perl-modules-5.36.deb ...
+#50 8.711 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#50 15.72 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#50 15.75 Setting up openssl (3.0.22-1~deb12u2) ...
+#50 15.79 Setting up libpcre2-8-0:amd64 (10.42-1+deb12u2) ...
+#50 15.82 Setting up perl-base (5.36.0-7+deb12u4) ...
+#50 15.85 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#50 15.88 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#50 15.91 Setting up perl (5.36.0-7+deb12u4) ...
+#50 15.96 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#50 16.05 1.19 (go1.26.10 on linux/amd64; gc)
+#50 16.07 postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg12+2)
+#50 DONE 16.1s
+
+#51 exporting to oci image format
+#51 exporting layers
+#51 exporting layers 3.8s done
+#51 rewriting layers with source-date-epoch 1796642997 (2026-12-07 11:29:57 +0000 UTC)
+#51 rewriting layers with source-date-epoch 1796642997 (2026-12-07 11:29:57 +0000 UTC) 2.4s done
+#51 exporting manifest sha256:78a1ddc5ac4c3a20f98c6b03c6eb312aa1bfd4d9930cd0785b6226d500c380b3 0.0s done
+#51 exporting config sha256:c2dfbbbbeb8a86006f5d041a0eb3924afe37af94df9d72171bce8404e5214e77 0.0s done
+#51 exporting attestation manifest sha256:8eb491f0c1787515f8ee006408fcf09d48aa275356d6949be3b4aabf889cde36
+#51 exporting attestation manifest sha256:8eb491f0c1787515f8ee006408fcf09d48aa275356d6949be3b4aabf889cde36 0.1s done
+#51 exporting manifest list sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412 0.1s done
+#51 sending tarball
+#51 sending tarball 4.7s done
+#51 DONE 11.8s
+
+#52 resolving provenance for metadata file
+#52 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m14frlerong3prm1hous8i1o8

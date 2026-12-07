@@ -1,0 +1,23 @@
+{
+  "startedUtc": "2026-12-07T11:33:49.320382+00:00",
+  "imageId": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+  "runtimeManifest": "sha256:78a1ddc5ac4c3a20f98c6b03c6eb312aa1bfd4d9930cd0785b6226d500c380b3",
+  "scope": "Isolated synthetic PostgreSQL regression, not full MVP runtime acceptance",
+  "secretsPersisted": false,
+  "existingDatabaseUsed": false,
+  "volumesCreated": false,
+  "containerId": "ef2bc3f79324e81ec0e5f287c85f5454d87d51a67ccb79ab1d7870d1f552ba17",
+  "loopbackPort": "50260",
+  "exitCode": 0,
+  "result": "PASS",
+  "unitTests": 174,
+  "integrationTests": 35,
+  "flywayV1V2V3": true,
+  "cleanup": {
+    "stopped": true,
+    "removed": true,
+    "force": false,
+    "volumesDeleted": false
+  },
+  "finishedUtc": "2026-12-07T11:34:53.393992+00:00"
+}

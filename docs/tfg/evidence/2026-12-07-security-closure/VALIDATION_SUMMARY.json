@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "artifactSourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711",
+  "laterTransportOnlySourceSha": "2b6ae56ba3c5c865a972fba19db14b98e8c6c566",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "unitTests": 174,
+  "integrationTests": 35,
+  "integrationImageId": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+  "frontendTests": 44,
+  "frontendFormatLintTypes": true,
+  "configuredBuild": true,
+  "playwrightPassed": 9,
+  "playwrightIntentionalSkips": 6,
+  "playwrightUsesInterceptedApi": true,
+  "fullNpmAudit": 0,
+  "productionNpmAudit": 0,
+  "exactFourImagesFixableHighCritical": 0,
+  "exactFourImagesSecrets": 0,
+  "postgresReproducible": true,
+  "newMvpRuntimeRehearsal": false,
+  "R20Accepted": false,
+  "AWSOperationPerformed": false,
+  "notes": [
+    "Initial frontend build hit host config permissions; configured authorized build passed.",
+    "Initial PAM batch install failed on a pre-dependency; install order fixed without force, clean archived builds and CI D094 pass.",
+    "Next generated file restored from exact Git blob; retained source receipts preserve observed worktree state while builds use immutable git archives."
+  ]
+}

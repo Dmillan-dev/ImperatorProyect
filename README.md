@@ -70,20 +70,20 @@ Read-only GitHub/AWS evidence adapters and the optional Bedrock explanation adap
 
 ## Current stage
 
-**Local MVP implemented and demonstrated. Academic delivery remains in progress.** Status reviewed 26 November 2026. The [current review and release limits](docs/tfg/evidence/2026-11-26-local-hygiene/README.md) distinguish fresh security checks from the historical demo. Main includes the focused minimatch/Node fixes; GitHub has zero open Dependabot and CodeQL alerts at this review.
+**Local academic MVP implemented; delivery remains in progress.** Reviewed 7 December 2026. [PR #96 and the exact security evidence](docs/tfg/evidence/2026-12-07-security-closure/README.md) contain a focused npm/Bookworm patch. Main still has Dependabot #42 open until the reviewed fix is merged and GitHub recalculates it.
 
-| Area                  | Evidence and limit                                                                                                                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Product and runtime   | One synthetic case, four roles, Flyway, persistence after recreation and recovery demonstrated locally on 14 October.                                                                      |
-| Functional evaluation | 20 November: 174 unit and 44 frontend tests, format/lint/types/build PASS; Playwright 9 passed / 6 intentional skips with intercepted API. PostgreSQL integration: 35 PASS on 11 November, on the exact retained image. |
-| Exact-image security  | 26 November: **0 fixable High/Critical and 0 secrets** across four exact retained image IDs. There are 40 unique H/C residual CVEs (42 in the conservative review set); R-20 is not approved for this set. The last full/production npm audits are dated 20 November, with 0 findings. |
-| TFG delivery          | Current A-S3 formal closure remains blocked by the security decision and complete candidate runtime rehearsal. Memory and English script prepared; measured human rehearsal, narrated recording and academic review pending. |
-| AWS and providers     | Live AWS deployment, external identity conformance and real provider validation remain gated.                                                                                              |
+| Area | Evidence and limit |
+| --- | --- |
+| Product | One synthetic decision case, four roles, explainable recommendations and an auditable value loop. Full local rehearsal last demonstrated on 14 October. |
+| Regression | 7 December: 174 unit +35 integration on the new exact PostgreSQL image +44 frontend tests; format/lint/types/configured build PASS. Playwright 9 PASS /6 intentional skips with intercepted API. |
+| Security | Four exact images: **0 fixable High/Critical and 0 secrets**; full/production npm audits: 0. There are 35 unique H/C residual CVEs and 40 in the conservative review; Medium/native-runtime limits remain visible. |
+| Academic closure | A-S3 blocked pending the applicable security decision and complete same-image rehearsal. English human rehearsal, narrated recording and academic review remain pending. |
+| AWS | Existing target: ALB + ECS/Fargate + RDS PostgreSQL. Readiness, identity, IAM, cost and deployment approvals are separate gates; no live deployment is claimed. |
 
 > [!IMPORTANT]
-> **R-20 has no current acceptance.** The last approved decision expired on 19 October 2026 at 00:00 Europe/Madrid. The unapproved 18 November proposal did not renew it. The new review remains `accepted: false`, adds the Zstandard residual and keeps R-23 disposition separate. [Exact artifacts and release conditions](docs/tfg/evidence/2026-11-26-local-hygiene/README.md).
+> **R-20 has no current acceptance.** The last approved decision expired on 19 October. The current review remains `accepted: false`, with no new expiry assigned. Passing a PR does not approve this risk or authorize running the MVP in AWS.
 
-**Next:** approve a digest-bound local security decision, rehearse the exact runtime, then complete the English narrated defence and academic review. [Local MVP → AWS gates](docs/tfg/06_LOCAL_VS_AWS.md#sprints-de-cierre-y-transición). AWS readiness follows local closure; deployment needs separate authorization.
+**Next:** reviewed security merge, explicit digest-bound local risk decision, full local rehearsal, then the English narrated defense and academic review. [Local MVP → AWS roadmap](docs/tfg/06_LOCAL_VS_AWS.md#encaje-de-la-propuesta-móvil--lambda--dynamodb).
 
 ## Explore locally
 

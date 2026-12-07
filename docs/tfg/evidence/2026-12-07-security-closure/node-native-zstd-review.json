@@ -1,0 +1,15 @@
+{
+  "observations": [
+    {
+      "node": "24.22.3",
+      "zstdHeaderVersion": "1.5.7",
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.22.3/deps/zstd/lib/zstd.h"
+    },
+    {
+      "node": "24.23.0",
+      "zstdHeaderVersion": "1.5.7",
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.23.0/deps/zstd/lib/zstd.h"
+    }
+  ],
+  "conclusion": "A Debian libzstd patch does not prove a fix in the Node-bundled copy. No untrusted Zstd runtime reachability test performed; retain CVE-2026-124851 conservatively pending native-source/backport review. Node24.23.0 is not adopted speculatively."
+}

@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "checkedAtUtc": "2026-12-07T11:40:27.393243+00:00",
+  "reason": "The application-image job rejected the retired original OpenSSL download; preserve exact artifacts via official snapshot",
+  "checks": [
+    {
+      "originalUrl": "https://security.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+      "recoveryUrl": "https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+      "pinnedSha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797",
+      "verifiedSha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797",
+      "bytes": 1945300,
+      "versionChanged": false
+    },
+    {
+      "originalUrl": "https://security.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+      "recoveryUrl": "https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+      "pinnedSha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f",
+      "verifiedSha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f",
+      "bytes": 1003702,
+      "versionChanged": false
+    }
+  ]
+}

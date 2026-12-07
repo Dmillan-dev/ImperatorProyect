@@ -1,0 +1,288 @@
+{
+  "observedAtUtc": "2026-12-07T11:41:11.254858+00:00",
+  "main": "90a6af89b7759d9952ec76d2ab80ec0837256bf7",
+  "dependabotOpenOnMain": 1,
+  "codeScanningOpen": 0,
+  "defaultBranchAlertAutoClosureRequiresMerge": true,
+  "pullRequests": [
+    {
+      "number": 92,
+      "title": "chore(deps): bump the maven-minor-and-patch group across 1 directory with 17 updates",
+      "headObserved": "d1b7f0e205aae1dd8a28df4da73db57d6fe2b903",
+      "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/92",
+      "checksObserved": [
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124992820/job/137527188931"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124992820/job/137527188881"
+        },
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124992820/job/137527188850"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124992820/job/137527188619"
+        },
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124992829/job/137527188412"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45124983689/job/137527165140"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/137527159982"
+        }
+      ],
+      "recommendation": "Close without merge; Maven wrapper conflicts with frozen runtime requirement."
+    },
+    {
+      "number": 96,
+      "title": "chore(security): harden build contexts and record local cleanup",
+      "headObserved": "503f1e08f51e6812816e4dfbbf49df1545f9458c",
+      "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/96",
+      "checksObserved": [
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/140083085482"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870072857/job/140082887760"
+        },
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870072857/job/140082887600"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870072857/job/140082887523"
+        },
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870072857/job/140082887258"
+        },
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870072741/job/140082886067"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870070434/job/140082884790"
+        },
+        {
+          "name": "Analyze (java-kotlin)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870070434/job/140082884608"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870070434/job/140082884384"
+        },
+        {
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45870070434/job/140082884005"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/45869936312/job/140082430167"
+        }
+      ],
+      "recommendation": "Update with focused security patch and evidence; merge only after final SHA checks and review."
+    },
+    {
+      "number": 97,
+      "title": "chore(deps): bump the npm-minor-and-patch group across 1 directory with 13 updates",
+      "headObserved": "76a93287cefa7ede9da8a20724079b4e60739be9",
+      "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/97",
+      "checksObserved": [
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370546227/job/141686091018"
+        },
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370545067/job/141686088582"
+        },
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370545067/job/141686088572"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370545067/job/141686088486"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370545067/job/141686088132"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/141686058885"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46370531485/job/141686052932"
+        }
+      ],
+      "recommendation": "Defer/close broad frontend maintenance; replaced for security by focused lock changes."
+    },
+    {
+      "number": 98,
+      "title": "chore(deps): bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1 in the actions-minor-and-patch group",
+      "headObserved": "4f9ecf2f9d3000e30bbb3efc6ddaab08e619f627",
+      "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/98",
+      "checksObserved": [
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371140800/job/141687984471"
+        },
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371140800/job/141687984454"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371140800/job/141687984406"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371140800/job/141687984249"
+        },
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371140766/job/141687983862"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/141687954120"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/46371128441/job/141687951971"
+        }
+      ],
+      "recommendation": "Defer until after security merge; AWS-action maintenance does not resolve current image gates or authorize AWS."
+    },
+    {
+      "number": 99,
+      "title": "chore(deps): bump node from 24.22.3-bookworm-slim to 24.23.0-bookworm-slim in /infra/docker/frontend",
+      "headObserved": "a0e46c672ef3e5e3e8603370e7e33cb108c23e16",
+      "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/99",
+      "checksObserved": [
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773308961/job/146474572432"
+        },
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773308961/job/146474572338"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773308961/job/146474572266"
+        },
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773308917/job/146474572253"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773308961/job/146474572092"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/47773300831/job/146474550957"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/146474540606"
+        }
+      ],
+      "recommendation": "Defer Node minor; current failures are shared security/build blockers. Not needed for the bounded OS/npm patch."
+    }
+  ]
+}

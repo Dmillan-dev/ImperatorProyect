@@ -1,0 +1,22 @@
+[
+  {
+    "path": "baseline-backend.json",
+    "sha256": "5c3c541eb624669cbad7e2c82a745d5ee28accbbd4a2c8e656798eee6f81a85e",
+    "localRetainedPath": "D:\\Imperator\\output\\tfg\\security-20261207\\scan\\baseline-backend.json"
+  },
+  {
+    "path": "baseline-frontend.json",
+    "sha256": "977f573bf3d6a7e384a5af9424dd18db70c2706e23a66343445c2ad86488e042",
+    "localRetainedPath": "D:\\Imperator\\output\\tfg\\security-20261207\\scan\\baseline-frontend.json"
+  },
+  {
+    "path": "baseline-migration.json",
+    "sha256": "1f11c70795149095fc44a23cc99922274a2995f107550f6a4df1838888a29ac4",
+    "localRetainedPath": "D:\\Imperator\\output\\tfg\\security-20261207\\scan\\baseline-migration.json"
+  },
+  {
+    "path": "baseline-postgres.json",
+    "sha256": "0bd907ad21515c9b399fd07f5ec2d7bf14b001f818d190c2b30d7a45aedc1b06",
+    "localRetainedPath": "D:\\Imperator\\output\\tfg\\security-20261207\\scan\\baseline-postgres.json"
+  }
+]
