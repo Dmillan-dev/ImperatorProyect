@@ -1,0 +1,18 @@
+{
+  "checkedAtUtc": "2026-12-07T11:28:31.199965+00:00",
+  "checks": [
+    {
+      "url": "https://security.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb",
+      "expectedSha256": "d1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc",
+      "passed": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://security.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.30_amd64.deb",
+      "expectedSha256": "a5b9484a287aba47096fa9ea9821c5c98cf95b8dd726786e7c3a3311fb8eb3b4",
+      "passed": false,
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "pinsChanged": false
+}

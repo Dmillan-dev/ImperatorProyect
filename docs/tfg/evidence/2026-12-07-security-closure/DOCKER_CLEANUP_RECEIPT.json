@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "checkedAtUtc": "2026-12-07T11:35:59.813313+00:00",
+  "removedRepeatImageId": "sha256:30f5edf40384373e88a250ca0dfc78a7d93d2b7c734fe7e5b7eb3accd9fea371",
+  "removedCount": 1,
+  "remainingImageIds": 25,
+  "preexisting23Preserved": true,
+  "candidateFourPreserved": true,
+  "archive": "D:\\Imperator\\output\\tfg\\security-20261207\\verified\\postgres-repeat.oci.tar",
+  "archiveSha256": "03f1fc6243e74e1c898e34ee116e636a63600dff073b7b0030f2e1e630e3c024",
+  "archiveBlobsVerified": 41,
+  "command": [
+    "docker",
+    "image",
+    "rm",
+    "--no-prune",
+    "sha256:30f5edf40384373e88a250ca0dfc78a7d93d2b7c734fe7e5b7eb3accd9fea371"
+  ],
+  "stdout": "Untagged: imperator/postgres:78dc5831a3a7723da570464c767eab9c4aeff711-repeat\nDeleted: sha256:30f5edf40384373e88a250ca0dfc78a7d93d2b7c734fe7e5b7eb3accd9fea371\n",
+  "force": false,
+  "prune": false,
+  "containersVolumesBuildCacheDeleted": false
+}

@@ -1,0 +1,274 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 7.15kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#2 DONE 0.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 DONE 0.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
+#4 DONE 0.1s
+
+#5 [runtime  2/17] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#5 DONE 0.0s
+
+#6 [runtime  3/17] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#6 DONE 0.0s
+
+#7 [dependencies 1/4] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
+#7 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 0.1s done
+#7 DONE 0.1s
+
+#8 [runtime  2/17] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#8 CACHED
+
+#9 [runtime  3/17] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#9 CACHED
+
+#10 [runtime  5/17] ADD --checksum=sha256:796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1     https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb     /tmp/imperator-apt.deb
+#10 CACHED
+
+#11 [runtime  6/17] ADD --checksum=sha256:023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913     https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb     /tmp/imperator-libapt-pkg6.0.deb
+#11 CACHED
+
+#12 [runtime  8/17] ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam0g.deb
+#12 CACHED
+
+#13 [runtime  9/17] ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules-bin.deb
+#13 CACHED
+
+#14 [runtime 10/17] ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules.deb
+#14 CACHED
+
+#15 [runtime 11/17] ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb     /tmp/imperator-libpam-runtime.deb
+#15 CACHED
+
+#16 [runtime 12/17] ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-libzstd1.deb
+#16 CACHED
+
+#17 [runtime 13/17] ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d     https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb     /tmp/imperator-zlib1g.deb
+#17 CACHED
+
+#18 [internal] load build context
+#18 transferring context: 478.26kB 0.0s done
+#18 DONE 0.1s
+
+#6 [runtime  3/17] ADD --checksum=sha256:d7d1943aec9597629bf73075efcc5ef6dc9bda96d78e80d843156ecd448478b8     https://security.debian.org/debian-security/pool/updates/main/p/perl/perl-base_5.36.0-7+deb12u4_amd64.deb     /tmp/imperator-perl-base.deb
+#6 CACHED
+
+#5 [runtime  2/17] ADD --checksum=sha256:d2f7edfcc7689b9e0761c2742cc824ac86a20768bc5e8057818dc6875291fe76     https://security.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.42-1+deb12u2_amd64.deb     /tmp/libpcre2-8-0.deb
+#5 CACHED
+
+#19 [dependencies 2/4] WORKDIR /app
+#19 CACHED
+
+#20 [dependencies 3/4] COPY frontend/package.json frontend/package-lock.json ./
+#20 CACHED
+
+#21 [runtime  4/17] RUN set -eu;     dpkg --install /tmp/libpcre2-8-0.deb /tmp/imperator-perl-base.deb;     rm -f /tmp/libpcre2-8-0.deb /tmp/imperator-perl-base.deb /var/log/dpkg.log;     rm -rf         /opt/yarn-v1.22.22         /usr/local/lib/node_modules/corepack         /usr/local/lib/node_modules/npm;     rm -f         /usr/local/bin/corepack         /usr/local/bin/npm         /usr/local/bin/npx         /usr/local/bin/pnpx         /usr/local/bin/yarn         /usr/local/bin/yarnpkg
+#21 0.460 (Reading database ... 6096 files and directories currently installed.)
+#21 0.461 Preparing to unpack /tmp/libpcre2-8-0.deb ...
+#21 0.522 Unpacking libpcre2-8-0:amd64 (10.42-1+deb12u2) over (10.42-1+deb12u2) ...
+#21 0.715 Preparing to unpack /tmp/imperator-perl-base.deb ...
+#21 0.778 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u4) ...
+#21 6.142 Setting up libpcre2-8-0:amd64 (10.42-1+deb12u2) ...
+#21 6.200 Setting up perl-base (5.36.0-7+deb12u4) ...
+#21 6.266 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#21 DONE 7.1s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#23 [runtime  5/17] ADD --checksum=sha256:796fc7fe18866f5b1fb27a115d7339e549d71b7ddbc15b8d6fc4226c243e96d1     https://security.debian.org/debian-security/pool/updates/main/a/apt/apt_2.6.2_amd64.deb     /tmp/imperator-apt.deb
+#23 DONE 0.2s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#24 [runtime  6/17] ADD --checksum=sha256:023a7017b75295fc7037c7a4352847f9516a36a82cc5e1650d6832d238860913     https://security.debian.org/debian-security/pool/updates/main/a/apt/libapt-pkg6.0_2.6.2_amd64.deb     /tmp/imperator-libapt-pkg6.0.deb
+#24 DONE 0.1s
+
+#25 [runtime  7/17] RUN dpkg --install /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb     && test "$(dpkg-query --showformat='${Version}' --show apt)" = "2.6.2"     && test "$(dpkg-query --showformat='${Version}' --show libapt-pkg6.0)" = "2.6.2"     && rm -f /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb /var/log/dpkg.log
+#25 0.427 (Reading database ... 6096 files and directories currently installed.)
+#25 0.427 Preparing to unpack /tmp/imperator-apt.deb ...
+#25 0.524 Unpacking apt (2.6.2) over (2.6.2) ...
+#25 0.992 Preparing to unpack .../imperator-libapt-pkg6.0.deb ...
+#25 1.048 Unpacking libapt-pkg6.0:amd64 (2.6.2) over (2.6.2) ...
+#25 1.183 Setting up libapt-pkg6.0:amd64 (2.6.2) ...
+#25 1.214 Setting up apt (2.6.2) ...
+#25 1.523 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#25 DONE 1.7s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#26 [runtime  8/17] ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam0g.deb
+#26 DONE 0.2s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#27 [runtime  9/17] ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules-bin.deb
+#27 DONE 0.2s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#28 [runtime 10/17] ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb     /tmp/imperator-libpam-modules.deb
+#28 DONE 0.2s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#29 [runtime 11/17] ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509     https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb     /tmp/imperator-libpam-runtime.deb
+#29 DONE 0.2s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#30 [runtime 12/17] ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c     https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb     /tmp/imperator-libzstd1.deb
+#30 DONE 0.1s
+
+#31 [runtime 13/17] ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d     https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb     /tmp/imperator-zlib1g.deb
+#31 DONE 0.1s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#32 [runtime 14/17] RUN DEBIAN_FRONTEND=noninteractive dpkg --install         /tmp/imperator-libpam0g.deb /tmp/imperator-libpam-modules-bin.deb     && DEBIAN_FRONTEND=noninteractive dpkg --install         /tmp/imperator-libpam-modules.deb         /tmp/imperator-libpam-runtime.deb         /tmp/imperator-libzstd1.deb         /tmp/imperator-zlib1g.deb     && test "$(dpkg-query --showformat='${Version}' --show libpam0g)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-modules-bin)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-modules)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libpam-runtime)" = "1.5.2-6+deb12u3"     && test "$(dpkg-query --showformat='${Version}' --show libzstd1)" = "1.5.4+dfsg2-5+deb12u1"     && test "$(dpkg-query --showformat='${Version}' --show zlib1g)" = "1:1.2.13.dfsg-1+deb12u1"     && rm -f         /tmp/imperator-libpam0g.deb         /tmp/imperator-libpam-modules-bin.deb         /tmp/imperator-libpam-modules.deb         /tmp/imperator-libpam-runtime.deb         /tmp/imperator-libzstd1.deb         /tmp/imperator-zlib1g.deb         /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+#32 0.439 (Reading database ... 6096 files and directories currently installed.)
+#32 0.439 Preparing to unpack /tmp/imperator-libpam0g.deb ...
+#32 0.512 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#32 0.657 Preparing to unpack .../imperator-libpam-modules-bin.deb ...
+#32 0.708 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#32 0.862 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#32 0.986 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#32 1.043 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#32 1.222 (Reading database ... 6096 files and directories currently installed.)
+#32 1.223 Preparing to unpack .../imperator-libpam-modules.deb ...
+#32 1.346 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#32 1.948 Preparing to unpack .../imperator-libpam-runtime.deb ...
+#32 2.005 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#32 2.288 Preparing to unpack /tmp/imperator-libzstd1.deb ...
+#32 2.362 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#32 2.540 Preparing to unpack /tmp/imperator-zlib1g.deb ...
+#32 2.596 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#32 2.705 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#32 2.820 Installing new version of config file /etc/security/namespace.init ...
+#32 2.931 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#32 3.137 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#32 3.193 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#32 3.250 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#32 DONE 3.5s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 ...
+
+#33 [runtime 15/17] WORKDIR /app
+#33 DONE 0.1s
+
+#22 [dependencies 4/4] RUN npm ci
+#22 23.04 
+#22 23.04 added 469 packages, and audited 470 packages in 22s
+#22 23.04 
+#22 23.04 172 packages are looking for funding
+#22 23.04   run `npm fund` for details
+#22 23.04 
+#22 23.04 found 0 vulnerabilities
+#22 23.04 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+#22 23.04 npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+#22 23.04 npm warn install-scripts
+#22 23.04 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#22 23.04 npm notice
+#22 23.04 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#22 23.04 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#22 23.04 npm notice To update run: npm install -g npm@12.2.3
+#22 23.04 npm notice
+#22 DONE 23.5s
+
+#19 [dependencies 2/4] WORKDIR /app
+#19 CACHED
+
+#34 [build 3/5] COPY --from=dependencies /app/node_modules ./node_modules
+#34 DONE 7.0s
+
+#35 [build 4/5] COPY frontend/ ./
+#35 DONE 0.4s
+
+#36 [build 5/5] RUN npm run build
+#36 0.691 
+#36 0.691 > imperator-decision-review-workspace@0.1.0 prebuild
+#36 0.691 > next telemetry disable
+#36 0.691 
+#36 0.906 Next.js' telemetry collection is already disabled.
+#36 0.906 
+#36 0.906 Status: Disabled
+#36 0.906 
+#36 0.906 You have opted-out of Next.js' anonymous telemetry program.
+#36 0.906 No data will be collected from your machine.
+#36 0.906 
+#36 0.906 Learn more: https://nextjs.org/telemetry
+#36 0.916 
+#36 0.916 > imperator-decision-review-workspace@0.1.0 build
+#36 0.916 > next build
+#36 0.916 
+#36 1.358 ▲ Next.js 16.4.5 (Turbopack)
+#36 1.397 ✓ Running next.config.ts took 38ms
+#36 1.415 
+#36 1.444   Creating an optimized production build ...
+#36 4.620 ✓ Compiled successfully in 3.2s
+#36 4.623   Running TypeScript ...
+#36 8.719   Finished TypeScript in 4.1s ...
+#36 8.722   Collecting page data using 5 workers ...
+#36 9.253   Generating static pages using 5 workers (0/3) ...
+#36 9.700 ✓ Generating static pages using 5 workers (3/3) in 447ms
+#36 9.706   Finalizing page optimization ...
+#36 9.930 
+#36 9.931 Route (app)
+#36 9.931 ┌ ○ /
+#36 9.931 ├ ○ /_not-found
+#36 9.931 └ ƒ /decisions/[decisionId]
+#36 9.931 
+#36 9.931 
+#36 9.931 ○  (Static)   prerendered as static content
+#36 9.931 ƒ  (Dynamic)  server-rendered on demand
+#36 9.931 
+#36 10.05 npm notice
+#36 10.05 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#36 10.05 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#36 10.05 npm notice To update run: npm install -g npm@12.2.3
+#36 10.05 npm notice
+#36 DONE 10.2s
+
+#37 [runtime 16/17] COPY --from=build --chown=node:node /app/.next/standalone ./
+#37 DONE 0.4s
+
+#38 [runtime 17/17] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#38 DONE 0.1s
+
+#39 exporting to oci image format
+#39 exporting layers
+#39 exporting layers 1.4s done
+#39 rewriting layers with source-date-epoch 1796642997 (2026-12-07 11:29:57 +0000 UTC)
+#39 rewriting layers with source-date-epoch 1796642997 (2026-12-07 11:29:57 +0000 UTC) 1.5s done
+#39 exporting manifest sha256:8c180db1aff302c48cbc239aafa51b67abcfd48fc4093e767b320d2dccb362b7 0.0s done
+#39 exporting config sha256:22a1b4835f5639591a403a276024ee3352d64bd7fb1a4acbac7ef7f608092880 0.0s done
+#39 exporting attestation manifest sha256:a22b7f1b78e076913bfbd2b81034bf07451afebbe8af4ed463b0ab170d100991
+#39 exporting attestation manifest sha256:a22b7f1b78e076913bfbd2b81034bf07451afebbe8af4ed463b0ab170d100991 0.0s done
+#39 exporting manifest list sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88 0.0s done
+#39 sending tarball
+#39 sending tarball 1.9s done
+#39 DONE 5.1s
+
+#40 resolving provenance for metadata file
+#40 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qs5cmcm0u9y3s6sqa044yexle

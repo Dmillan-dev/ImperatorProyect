@@ -70,11 +70,59 @@ RUN dpkg --install /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb \
     && rm -f /tmp/imperator-apt.deb /tmp/imperator-libapt-pkg6.0.deb \
         /var/log/dpkg.log /var/cache/ldconfig/aux-cache
 
+# Bookworm security only: CVE-2025-6020, CVE-2026-124851 and CVE-2026-85091.
+ADD --checksum=sha256:2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f \
+    https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb \
+    /tmp/imperator-libpam0g.deb
+ADD --checksum=sha256:085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51 \
+    https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb \
+    /tmp/imperator-libpam-modules-bin.deb
+ADD --checksum=sha256:70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d \
+    https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb \
+    /tmp/imperator-libpam-modules.deb
+ADD --checksum=sha256:7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509 \
+    https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb \
+    /tmp/imperator-libpam-runtime.deb
+ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c \
+    https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb \
+    /tmp/imperator-libzstd1.deb
+ADD --checksum=sha256:59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334 \
+    https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/zstd_1.5.4+dfsg2-5+deb12u1_amd64.deb \
+    /tmp/imperator-zstd.deb
+ADD --checksum=sha256:ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d \
+    https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb \
+    /tmp/imperator-zlib1g.deb
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-libpam0g.deb /tmp/imperator-libpam-modules-bin.deb \
+    && DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-libpam-modules.deb \
+        /tmp/imperator-libpam-runtime.deb \
+        /tmp/imperator-libzstd1.deb \
+        /tmp/imperator-zstd.deb \
+        /tmp/imperator-zlib1g.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show libpam0g)" = "1.5.2-6+deb12u3" \
+    && test "$(dpkg-query --showformat='${Version}' --show libpam-modules-bin)" = "1.5.2-6+deb12u3" \
+    && test "$(dpkg-query --showformat='${Version}' --show libpam-modules)" = "1.5.2-6+deb12u3" \
+    && test "$(dpkg-query --showformat='${Version}' --show libpam-runtime)" = "1.5.2-6+deb12u3" \
+    && test "$(dpkg-query --showformat='${Version}' --show libzstd1)" = "1.5.4+dfsg2-5+deb12u1" \
+    && test "$(dpkg-query --showformat='${Version}' --show zstd)" = "1.5.4+dfsg2-5+deb12u1" \
+    && test "$(dpkg-query --showformat='${Version}' --show zlib1g)" = "1:1.2.13.dfsg-1+deb12u1" \
+    && rm -f \
+        /tmp/imperator-libpam0g.deb \
+        /tmp/imperator-libpam-modules-bin.deb \
+        /tmp/imperator-libpam-modules.deb \
+        /tmp/imperator-libpam-runtime.deb \
+        /tmp/imperator-libzstd1.deb \
+        /tmp/imperator-zstd.deb \
+        /tmp/imperator-zlib1g.deb \
+        /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
 LABEL org.opencontainers.image.title="IMPERATOR PostgreSQL Runtime" \
       org.opencontainers.image.description="PostgreSQL 18.6 with rebuilt gosu and a pinned Debian security patch" \
       org.opencontainers.image.source="https://github.com/Dmillan-dev/ImperatorProyect" \
       org.opencontainers.image.revision="${VCS_REF}" \
-      org.opencontainers.image.version="18.6-gosu1.19-go1.26.10-pcre2deb12u2-perldeb12u4-openssldeb12u2-apt2.6.2" \
+      org.opencontainers.image.version="18.6-gosu1.19-go1.26.10-pcre2deb12u2-perldeb12u4-openssldeb12u2-apt2.6.2-pamdeb12u3-zstddeb12u1-zlibdeb12u1" \
       org.opencontainers.image.base.name="postgres:18.6-bookworm" \
       org.opencontainers.image.base.digest="sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af" \
       org.opencontainers.image.licenses="PostgreSQL AND Apache-2.0"

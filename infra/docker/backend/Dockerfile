@@ -27,10 +27,10 @@ ADD --checksum=sha256:908295e77a65219a62114c3c79690a3c99712274d1317c3ba47ffa2f8e
 
 # R-17: patch only OpenSSL; preserve the pinned Java runtime and other OS packages.
 ADD --checksum=sha256:d1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc \
-    https://security.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb \
+    https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb \
     /tmp/libssl3.deb
 ADD --checksum=sha256:a5b9484a287aba47096fa9ea9821c5c98cf95b8dd726786e7c3a3311fb8eb3b4 \
-    https://security.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.30_amd64.deb \
+    https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.30_amd64.deb \
     /tmp/openssl.deb
 
 RUN dpkg --install /tmp/imperator-libbrotli1.deb /tmp/libssl3.deb /tmp/openssl.deb \

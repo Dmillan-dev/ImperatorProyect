@@ -1,6 +1,22 @@
 # R-20 Current Security Decision
 
-## Current review — 20 November 2026
+## Current review — 7 December 2026
+
+**NO CURRENT ACCEPTANCE.** The [focused #96 security candidate](evidence/2026-12-07-security-closure/README.md) patches three npm lock records and the existing Debian PAM/Zstandard/zlib families. Four exact local images have **0 fixable H/C and 0 secrets** with the 7 December databases: **35 unique H/C CVEs / 108 bindings**, conservative review **40 CVEs / 193 bindings**. The all-severity inventory contains 264 CVEs plus 19 other identifiers.
+
+PAM is removed after patching; the util-linux CVE-2026-78410 removal is a Debian metadata correction, not a package upgrade. Medium findings remain visible, including a fixable Ubuntu zlib association. Node-bundled Zstd coverage/backport/reachability remains an explicit limitation; an OS package fix does not establish a native binary fix.
+
+The [new draft](evidence/2026-12-07-security-closure/R20_REVIEW_REQUIRED.json) remains **`accepted: false`**, without approver or new expiry. Images are bound to their own original build sources, including two new IDs from `78dc583`; future/CI images do not inherit approval. Last approved acceptance expired on 19 October. An owner decision must explicitly bind scope, mitigations, exact digests and an exclusive timestamp/timezone. R-23 remains independently OPEN / DISPOSITION REVIEW REQUIRED. A-S3 and live MVP closure remain BLOCKED; AWS/production/real data are NOT AUTHORIZED.
+
+## Historical review — 26 November 2026
+
+**NO CURRENT ACCEPTANCE.** Main `90a6af8` includes #95. The [26 November review](evidence/2026-11-26-local-hygiene/README.md) re-scans the same four exact retained images: **0 fixable H/C and 0 secrets**. There are **40 unique H/C CVEs / 153 bindings** and **42 conservative CVEs / 221 bindings**, versus 39/41 on 20 November. These counts are separate from the full all-severity inventory of 253 CVEs and 16 other identifiers.
+
+The new Zstandard CVE-2026-124851 affects three package bindings. Upstream 1.6.0 fixes it; Debian Bookworm has no corrected package published in the recorded vendor data. Malformed compressed input plus observable output is the published condition; native runtime reachability is not established or excluded. No residual is declared fixed or inexploitable, and no speculative package upgrade is applied.
+
+The [new review draft](evidence/2026-11-26-local-hygiene/R20_REVIEW_REQUIRED.json) remains **`accepted: false`**, with no approver or new expiry assigned. The last approval expired 19 October. The 27 November timestamp in the earlier unapproved proposal is not authorization. A new owner decision must explicitly name the exact digests, local/synthetic scope, mitigations and exclusive expiry with timezone. No automatic renewal or transfer to future/CI images, AWS, production, real data or public exposure. R-23 remains independent. A-S3 is BLOCKED; the complete exact-set runtime rehearsal and human A-S4 delivery remain pending.
+
+## Historical review — 20 November 2026
 
 **NO CURRENT ACCEPTANCE.** Main `3497859` includes #91; the [focused minimatch/Node candidate](evidence/2026-11-20-minimatch-node/README.md), source `b8bfe9a`, has 0 fixable H/C and 0 secrets in four exact IDs, with complete/production npm audits at 0. One new frontend is archive-built; the other three IDs are retained and freshly scanned, with their input correspondence preserved.
 

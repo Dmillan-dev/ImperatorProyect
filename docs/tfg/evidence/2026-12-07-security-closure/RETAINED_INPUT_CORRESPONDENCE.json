@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "component": "candidate-backend",
+      "retainedId": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+      "originalSourceSha": "e30c16a7b7d5741dc3626fe11f850b6e9366bfbc",
+      "currentSourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711",
+      "comparedInputs": [
+        ".mvn",
+        "mvnw",
+        "pom.xml",
+        "backend-java",
+        "src/main",
+        "infra/docker/backend/entrypoint.sh"
+      ],
+      "changedRuntimeInputFiles": [],
+      "backendDockerfileOnlyVerifiedUrlTransportChange": true,
+      "rebuildClaimed": false,
+      "ciImagesAreSeparate": true
+    },
+    {
+      "component": "candidate-migration",
+      "retainedId": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+      "originalSourceSha": "e30c16a7b7d5741dc3626fe11f850b6e9366bfbc",
+      "currentSourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711",
+      "comparedInputs": [
+        "database/migrations",
+        "infra/docker/flyway/entrypoint.sh",
+        "infra/aws/images/migration/Dockerfile"
+      ],
+      "changedRuntimeInputFiles": [],
+      "backendDockerfileOnlyVerifiedUrlTransportChange": false,
+      "rebuildClaimed": false,
+      "ciImagesAreSeparate": true
+    }
+  ]
+}

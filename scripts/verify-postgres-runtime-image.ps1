@@ -145,6 +145,32 @@ foreach ($package in @($aptPatch.packages)) {
     }
     $requiredFragments += @($package.sourceUrl, $package.sourceSha256)
 }
+# Validate every newly pinned Bookworm security family without weakening D094.
+$securityFamilies = @{
+    pam = "libpam-modules,libpam-modules-bin,libpam-runtime,libpam0g"
+    zstd = "libzstd1,zstd"
+    zlib = "zlib1g"
+}
+$bookwormSecurityPackages = @()
+$bookwormSecurityFixedCves = @()
+foreach ($family in $securityFamilies.Keys) {
+    $patch = $lock.runtimePatches.$family
+    if ($null -eq $patch -or
+        (@($patch.packages.package | Sort-Object) -join ",") -ne $securityFamilies[$family]) {
+        throw "The pinned Bookworm $family patch has an incomplete package set."
+    }
+    $bookwormSecurityPackages += @($patch.packages)
+    $bookwormSecurityFixedCves += @($patch.fixedCves)
+    foreach ($package in @($patch.packages)) {
+        if ($package.version -ne $patch.version -or
+            $package.architecture -notin @("amd64", "all") -or
+            $package.sourceSha256 -notmatch "^[0-9a-f]{64}$" -or
+            -not $package.sourceUrl.StartsWith("https://security.debian.org/debian-security/")) {
+            throw "Invalid pinned Bookworm patch entry: $($package.package)"
+        }
+        $requiredFragments += @($package.sourceUrl, $package.sourceSha256)
+    }
+}
 foreach ($fragment in $requiredFragments) {
     if (-not $dockerfile.Contains($fragment)) {
         throw "Dockerfile and supply-chain lock disagree: $fragment"
@@ -341,7 +367,7 @@ if ($pcre2Version.Trim() -ne $lock.runtimePatches.pcre2.version) {
     throw "Unexpected libpcre2 runtime version: $pcre2Version"
 }
 
-foreach ($package in @($perlPatch.packages) + @($opensslPatch.packages) + @($aptPatch.packages)) {
+foreach ($package in @($perlPatch.packages) + @($opensslPatch.packages) + @($aptPatch.packages) + $bookwormSecurityPackages) {
     $installedVersion = (Get-CheckedOutput -Command $docker -Arguments @(
         "run", "--rm", "--entrypoint", "dpkg-query", $ImageTag,
         '--showformat=${Version}', "--show", $package.package
@@ -394,6 +420,7 @@ foreach ($forbiddenCve in @(
         $perlPatch.fixedCves
         $opensslPatch.fixedCves
         $aptPatch.fixedCves
+        $bookwormSecurityFixedCves
     )) {
     if ((Get-Content -Raw -LiteralPath $scanJsonPath).Contains(
             $forbiddenCve

@@ -1,0 +1,92 @@
+{
+  "packageJsonChanged": false,
+  "changed": [
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+      "before": {
+        "version": "11.0.1",
+        "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.1.tgz",
+        "integrity": "sha512-t+Vn6DX4wPCxS23y03C0uhF7S1jpi1GfqPrnlEipCJaA2ykiNbMkVlDutZtmvLfRcUN6R8AYVlzTsQrT4RZoLQ==",
+        "dev": true,
+        "license": "BlueOak-1.0.0",
+        "dependencies": {
+          "brace-expansion": "^5.0.12",
+          "@isaacs/nonrecursive-glob-match": "^1.0.1"
+        },
+        "engines": {
+          "node": "18 || 20 || >=22"
+        },
+        "funding": {
+          "url": "https://github.com/sponsors/isaacs"
+        }
+      },
+      "after": {
+        "version": "11.0.10",
+        "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+        "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+        "dev": true,
+        "license": "BlueOak-1.0.0",
+        "dependencies": {
+          "brace-expansion": "^5.0.12",
+          "@isaacs/nonrecursive-glob-match": "^1.1.0"
+        },
+        "engines": {
+          "node": "20 || >=22"
+        },
+        "funding": {
+          "url": "https://github.com/sponsors/isaacs"
+        }
+      }
+    },
+    {
+      "path": "node_modules/@isaacs/nonrecursive-glob-match",
+      "before": {
+        "version": "1.0.1",
+        "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.1.tgz",
+        "integrity": "sha512-rNKPuTXBacPpn5+CP+S3/UI6uq/0jHZjPpaBLaRE3blpgX+E+ZUIrGfViPvUjUnQG6W1+3OTFUiVRCjTffs2+Q==",
+        "dev": true,
+        "license": "BlueOak-1.0.0"
+      },
+      "after": {
+        "version": "1.1.0",
+        "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+        "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+        "dev": true,
+        "license": "BlueOak-1.0.0"
+      }
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "before": {
+        "version": "7.0.6",
+        "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+        "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
+        "dev": true,
+        "license": "MIT",
+        "dependencies": {
+          "path-key": "^3.1.0",
+          "shebang-command": "^2.0.0",
+          "which": "^2.0.1"
+        },
+        "engines": {
+          "node": ">= 8"
+        }
+      },
+      "after": {
+        "version": "7.1.1",
+        "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.1.tgz",
+        "integrity": "sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==",
+        "dev": true,
+        "license": "MIT",
+        "dependencies": {
+          "which": "^2.0.1",
+          "path-key": "^3.1.0",
+          "shebang-command": "^2.0.0"
+        },
+        "engines": {
+          "node": ">= 8"
+        }
+      }
+    }
+  ]
+}

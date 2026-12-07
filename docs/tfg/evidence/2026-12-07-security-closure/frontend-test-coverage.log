@@ -1,0 +1,37 @@
+
+> imperator-decision-review-workspace@0.1.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.12 D:/Imperator/build/worktrees/tfg-local-hygiene-20261126/frontend
+      Coverage enabled with v8
+
+
+ Test Files  10 passed (10)
+      Tests  44 passed (44)
+   Start at  12:24:23
+   Duration  8.92s (transform 1.35s, setup 8.34s, import 4.14s, tests 6.40s, environment 37.42s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.47 |     77.7 |   95.53 |   97.95 |                   
+ ...ecision-review |   93.75 |     74.7 |   93.82 |   96.77 |                   
+  ...on-dialog.tsx |   95.58 |     87.5 |     100 |     100 | ...17,368,428-429 
+  ...bootstrap.tsx |   89.65 |       75 |      90 |   96.15 | 129               
+  ...workspace.tsx |   90.56 |    65.35 |   89.65 |      92 | 74,192-202        
+  presenters.ts    |   93.75 |    88.88 |     100 |   93.33 | 30                
+  use-workspace.ts |   95.94 |       84 |      95 |   98.48 | 190               
+ services/api      |    98.9 |    96.87 |     100 |     100 |                   
+  client.ts        |   98.38 |    96.87 |     100 |     100 | 122               
+ services/auth     |   97.77 |       85 |     100 |     100 |                   
+  session.tsx      |   97.77 |       85 |     100 |     100 | 103-119           
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.47% ( 359/376 )
+Branches     : 77.7% ( 237/305 )
+Functions    : 95.53% ( 107/112 )
+Lines        : 97.95% ( 335/342 )
+================================================================================

@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "artifactBuildSourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711",
+  "publicationTechnicalSourceSha": "2b6ae56ba3c5c865a972fba19db14b98e8c6c566",
+  "changedFiles": [
+    "infra/aws/images/migration/Dockerfile"
+  ],
+  "change": "Only verified download transport URLs; same existing versions and SHA256",
+  "frontendAndPostgresBuildInputsUnchanged": true,
+  "backendAndMigrationRuntimeBytesNotRebuilt": true,
+  "ciArtifactsAreSeparate": true
+}

@@ -1,0 +1,33 @@
+{
+  "originalSourcesDeleted": false,
+  "evidenceReportsOrArchivesDeleted": false,
+  "bytesRemoved": 381940104,
+  "generatedDirectories": [
+    {
+      "files": 1945,
+      "bytes": 154720476,
+      "recoveryArchive": "D:\\Imperator\\output\\tfg\\security-20261207\\source.tar",
+      "archiveSha256": "65d7a4ff822381671ca267688798be9ff2c73fc3f70ed40735f3ef06b2243fac",
+      "path": "D:\\Imperator\\output\\tfg\\security-20261207\\source"
+    },
+    {
+      "files": 1945,
+      "bytes": 154720600,
+      "recoveryArchive": "D:\\Imperator\\output\\tfg\\security-20261207\\verified\\source.tar",
+      "archiveSha256": "7491506f69341f802d6563f9f1b760e549de75e85ae2a3d3fbc842a3ea16acf4",
+      "path": "D:\\Imperator\\output\\tfg\\security-20261207\\verified\\source"
+    },
+    {
+      "files": 22,
+      "bytes": 33512562,
+      "path": "D:\\Imperator\\build\\worktrees\\tfg-local-hygiene-20261126\\frontend\\.next\\cache"
+    },
+    {
+      "files": 22,
+      "bytes": 38986466,
+      "path": "D:\\Imperator\\build\\worktrees\\tfg-local-hygiene-20261126\\frontend\\.next\\dev\\cache"
+    }
+  ],
+  "result": "PASS",
+  "nodeModulesDeleted": false
+}
