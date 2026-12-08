@@ -63,3 +63,11 @@ Destino existente: HTTPS ALB/ACM, ECS/Fargate para Next.js y Spring Boot, RDS Po
 [Guía breve PDF](IMPERATOR_Guia_operativa_AWS.pdf) · [Estado autorizado](../project/PROJECT_STATUS.md) · [Artefactos y límites de seguridad](../tfg/evidence/2026-12-07-security-closure/README.md).
 
 `validation.json` conserva el control anterior a estas aprobaciones. El registro actual es `local-certification.json`; los resultados y decisiones anteriores no se reescriben.
+
+## Publicación segura antes de pasar de fase
+
+[Auditoría actual](publication-security-audit.json): se revisan archivos versionados, historial, cuatro imágenes exactas y retirada del último runtime. Las reglas cubren `*.env`, credenciales, variables Terraform JSON, planes y copias de base de datos. Se mantienen visibles `.env.example`, migraciones SQL, lockfiles, código y documentos públicos.
+
+Hay logs sintéticos versionados como evidencia histórica: su presencia es deliberada y se verifica con el scanner; `.gitignore` no los retira automáticamente. Los generados y secretos locales pertenecen a `build/`, `output/tfg/` o directorios privados ignorados. No añadirlos en bloque ni usar `--force` para introducir material privado.
+
+Verificaciones reproducibles: `python -m unittest discover -s scripts/tests -v` y `python scripts/verify-publication-contexts.py`. El segundo exporta archivos desde scratch sin red, prueba canarios inertes, no construye imágenes del MVP y conserva el inventario Docker. Ningún check autoriza AWS o sustituye la defensa humana.

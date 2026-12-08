@@ -1,0 +1,152 @@
+{
+  "checkedAt": "2026-12-08T20:35:44.672490+00:00",
+  "auditedMainSha": "563a341eccb23c232a068594a8e690ff9f66c04e",
+  "functionalCertificationUnchanged": "7cfc02eb1af903450eb42d073026ee9804ce027e",
+  "github": {
+    "dependabotOpen": 0,
+    "codeScanningOpen": 0,
+    "secretScanningOpen": 0,
+    "latestMainChecksPassed": 10,
+    "securityRun": 48151839080,
+    "attempt": 2,
+    "priorFailure": "Maven wrapper distribution download failed in backend build; retry passed without version/hash changes"
+  },
+  "repository": {
+    "auditedBaseTrackedFiles": 2029,
+    "sensitiveFilenameMatches": [],
+    "trackedGeneratedRoots": [],
+    "intentionallyTrackedIgnoredEvidenceFiles": 186,
+    "trackedIgnoredOutsideEvidence": 0,
+    "gitleaksMainHistory": {
+      "commitsScanned": 140,
+      "findings": 0
+    },
+    "gitleaksAllAvailableRefs": {
+      "commitsScanned": 196,
+      "findings": 0,
+      "scope": "Includes fetched remote refs and local branches; not only main"
+    },
+    "historicalEvidenceByteIdentical": 1359
+  },
+  "exclusionTests": {
+    "passed": 18,
+    "gitSensitiveCases": 18,
+    "publicSourceExamples": 11,
+    "dockerContextProfiles": [
+      {
+        "profile": "backend",
+        "privateCanariesExcluded": 8,
+        "publicInputsPresent": true
+      },
+      {
+        "profile": "frontend",
+        "privateCanariesExcluded": 8,
+        "publicInputsPresent": true
+      },
+      {
+        "profile": "migration",
+        "privateCanariesExcluded": 8,
+        "publicInputsPresent": true
+      },
+      {
+        "profile": "postgres",
+        "privateCanariesExcluded": 8,
+        "publicInputsPresent": true
+      }
+    ],
+    "mvpImageInventoryUnchanged": true
+  },
+  "temporaryCleanup": {
+    "project": "imperator-local-20261208-191451",
+    "composeContainers": 0,
+    "fixtureContainers": 0,
+    "projectNetworks": 0,
+    "remainingPrivateFiles": 0,
+    "previousSyntheticVolumePreserved": true,
+    "checksPassed": true,
+    "awsOperations": false
+  },
+  "imageSecurity": {
+    "technicalGate": "PASS",
+    "network": "none",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+      "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+      "DownloadedAt": "2026-12-07T11:18:26.47124076Z"
+    },
+    "javaDatabase": {
+      "Version": 1,
+      "NextUpdate": "2026-12-10T01:00:23.190710354Z",
+      "UpdatedAt": "2026-12-07T01:00:23.190710995Z",
+      "DownloadedAt": "2026-12-07T11:20:11.518030646Z"
+    },
+    "images": [
+      {
+        "component": "backend",
+        "id": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "frontend",
+        "id": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "migration",
+        "id": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "postgres",
+        "id": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      }
+    ],
+    "scope": "Recorded cached databases; not proof of the latest online advisory state or full native binary coverage"
+  },
+  "risk": {
+    "r20Accepted": true,
+    "r20ExclusiveExpiry": "2026-12-15T00:00:00+01:00",
+    "r20RenewedOrTransferred": false,
+    "highCriticalCves": 35,
+    "conservativeCves": 40,
+    "r23": "OPEN / DISPOSITION REVIEWED; unchanged"
+  },
+  "legacyCheckout": {
+    "priorModifiedFiles": 24,
+    "other23FilesPreserved": true,
+    "existingGitignoreContentPreserved": true,
+    "gitignoreSafetyBlockAppendedLocally": true,
+    "stagingUnchanged": true
+  },
+  "memory": {
+    "path": "IMPERATOR_Memoria_TFG_Local_Revisada.pdf",
+    "sha256": "5a6a4fb5982221905e00fd10b894035d53c9291f3deaf8034403e92a8680733d",
+    "pages": 29,
+    "allPagesRendered": true,
+    "unchangedPagesPixelIdentical": 27,
+    "updatedPagesVisuallyReviewed": [
+      23,
+      25
+    ],
+    "frozenCertifiedPdfAndReceiptUnchanged": true
+  },
+  "publicationSnapshotSecrets": 0,
+  "limits": [
+    "Filename exclusions complement scanning/review; they do not detect all sensitive content or remove already tracked files.",
+    "Image scan uses cached 7 December databases, not a refreshed online advisory verdict; native/Medium limits remain.",
+    "No claim that 35 H/C / 40 conservative residual CVEs are fixed or inexploitable."
+  ],
+  "gates": {
+    "A-S3": "Certified frozen local version remains unchanged",
+    "A-S4": "PENDING human rehearsal/narration/academic review",
+    "TFG-A": "IN PROGRESS",
+    "AWS": "NOT AUTHORIZED"
+  },
+  "publicationSnapshotScope": "Exact staged public tree; final metadata delta checked separately"
+}

@@ -2,7 +2,7 @@
 
 Autor: **Daniel Millan Perez**, DAM. Proyecto local con datos sintéticos. Portada sin tutor ni fecha de entrega. Revisión académica pendiente.
 
-La [memoria editable](08_LOCAL_MVP_MEMORY.md) se actualiza al 8/12 y a la fuente funcional `7cfc02e`. La nueva edición PDF incorpora seguridad, decisiones y ensayo actuales; el PDF histórico del 14/10 y sus receipts no se modifican. El encaje de una aplicación web en DAM debe ser confirmado por el centro; no se presume aprobación.
+La [memoria editable](08_LOCAL_MVP_MEMORY.md) se actualiza al 8/12 y a la fuente funcional `7cfc02e`. La [edición PDF revisada](../operations/IMPERATOR_Memoria_TFG_Local_Revisada.pdf) incorpora la auditoría de publicación, seguridad, decisiones y ensayo actuales; el PDF histórico del 14/10 y sus receipts no se modifican. El encaje de una aplicación web en DAM debe ser confirmado por el centro; no se presume aprobación.
 
 | Área académica | Material |
 | --- | --- |
