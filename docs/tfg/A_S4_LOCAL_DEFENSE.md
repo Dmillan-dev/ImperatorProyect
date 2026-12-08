@@ -4,7 +4,7 @@
 
 ## Material para usar
 
-- [Memoria editable actual](08_LOCAL_MVP_MEMORY.md) y edición PDF actual en `docs/operations/IMPERATOR_Memoria_TFG_Local.pdf`.
+- [Memoria editable actual](08_LOCAL_MVP_MEMORY.md) y edición PDF actual en `docs/operations/IMPERATOR_Memoria_TFG_Local_Revisada.pdf`.
 - [Guion inglés de doce minutos](09_DEFENSE_SCRIPT_12_MIN.md). Los 720 segundos son planificación, no una medición humana.
 - [Cinco capturas y clip técnico actual](evidence/2026-12-08-local-certification/). Proceden de API/UI reales del 8/12. El clip no tiene narración y no sustituye la defensa.
 - [Trazabilidad](03_TRACEABILITY_MATRIX.md), [mapa DAM](11_DAM_MEMORY_DELIVERY.md) y [formulario humano](../operations/human-defense-review.md).

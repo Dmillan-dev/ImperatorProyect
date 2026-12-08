@@ -44,6 +44,9 @@ crash.log
 # Logs and local runtime output
 *.log
 logs/
+!docs/rnd/logs/
+docs/rnd/logs/*
+!docs/rnd/logs/README.md
 tmp/
 temp/
 
@@ -80,3 +83,18 @@ output/pdf/
 # Local scan logs, OCI archives and rehearsal output; curated evidence lives in docs/tfg/evidence
 /output/tfg/
 /frontend/tsconfig.tsbuildinfo
+
+# Local runtime configuration, JSON Terraform variables/plans and database backups.
+*.env
+postgres-owner-password
+postgres-app-password
+*.tfvars.json
+*.tfplan.*
+tfplan
+tfplan.*
+/backups/
+*.dump
+*.dump.gz
+*.backup
+*.sql.gz
+*.sql.zip

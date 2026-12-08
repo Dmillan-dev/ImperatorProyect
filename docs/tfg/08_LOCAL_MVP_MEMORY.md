@@ -1,6 +1,6 @@
 # IMPERATOR - Memoria del TFG local
 
-Edición de revisión: 8 diciembre 2026. Fuente funcional certificada: `7cfc02eb1af903450eb42d073026ee9804ce027e`. [Certificación local](../operations/local-certification.json), [R-20 aprobado](../operations/r20-decision.json) y [material de defensa](A_S4_LOCAL_DEFENSE.md). El PDF del 14/10 y sus receipts se conservan como historia.
+Edición de revisión: 8 diciembre 2026. Fuente funcional certificada: `7cfc02eb1af903450eb42d073026ee9804ce027e`. [Certificación local](../operations/local-certification.json), [R-20 aprobado](../operations/r20-decision.json) y [material de defensa](A_S4_LOCAL_DEFENSE.md). [PDF de la memoria con revisión de publicación](../operations/IMPERATOR_Memoria_TFG_Local_Revisada.pdf). El PDF certificado anterior y el del 14/10 conservan sus bytes y receipts.
 
 Autor: Daniel Millan Perez. DAM. Proyecto local con datos sintéticos.
 
@@ -265,6 +265,8 @@ Main 7cfc02e tiene 11 checks finales correctos tras repetir el run de seguridad.
 | CI main 7cfc02e | 11 checks finales PASS; fallo inicial preservado |
 | Defensa humana / revisión académica | PENDING |
 
+La revisión de publicación añade 18 pruebas de guards/exclusiones y comprueba cuatro contextos Docker con canarios inertes. No se detectan secretos en el historial disponible. `.gitignore` no elimina archivos ya versionados; se revisan las evidencias públicas de forma explícita.
+
 Estas pruebas acreditan su alcance e inputs; no demuestran disponibilidad cloud, ausencia de toda vulnerabilidad ni conformidad de un IdP externo.
 
 ## 21 Persistencia y recuperación local
@@ -294,6 +296,8 @@ Antes de iniciar deben comprobarse fecha y caducidad de R-20, identidad de índi
 Los secretos se generan en un directorio privado bajo build y se inyectan mediante archivos. La clave del fixture permanece en memoria y llega por stdin; los tokens llegan al helper por stdin y no se imprimen ni se guardan en el informe. Los comandos genéricos de Compose del manual técnico contienen build contexts; por eso no sustituyen el preflight revisado del ensayo.
 
 La instalación académica usa datos sintéticos y no añade un proveedor externo. Al caducar la aceptación, los archivos de evidencia siguen siendo consultables como historia, mientras una nueva ejecución exige decisión vigente.
+
+Antes de publicar se revisa el staging, el historial y los contextos Docker. Entornos privados, credenciales, estado/variables Terraform y dumps no se incluyen en el repositorio público. La auditoría no renueva R-20 ni transfiere su aceptación a imágenes futuras.
 
 ## 23 Manual del flujo por roles
 

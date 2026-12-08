@@ -4,6 +4,8 @@
 
 **A-S3 COMPLETE for frozen functional source `7cfc02e` and the four accepted retained image identities. A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
 
+[Publication security audit](../operations/publication-security-audit.json) reviews merged main `563a341`, strengthens Git/Docker exclusions, scans history and verifies that the last rehearsal has no remaining containers, networks or private fixture files. The certified source/images and R-20/R-23 decisions remain unchanged. Current public release documentation requires its own CI/review.
+
 [Current certification](../operations/local-certification.json) links the 11 successful main checks, exact images and real API/UI rehearsal. The first Jackson download-integrity failure is historical; HTTP/hash verification and security run attempt 2 passed without source/hash/version changes.
 
 [R-20 approved explicitly](../operations/r20-decision.json) for local/synthetic use only until **15 December 2026 00:00 Europe/Madrid (UTC+01:00)**, no automatic renewal/transfer. Residuals: 35 H/C CVEs / 40 conservative; cached 7 December DB scans report 0 fixable H/C and 0 secrets, with native/Medium limits visible. [R-23](../operations/r23-disposition.json) remains OPEN / DISPOSITION REVIEWED independently.

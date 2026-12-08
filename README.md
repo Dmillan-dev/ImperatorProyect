@@ -59,10 +59,16 @@ The first command checks local artifacts and the owner decision. The second scan
 ## Current stage - 8 December 2026
 
 - **Local version certified:** main `7cfc02e`, real API/UI rehearsal, four roles, Flyway V1-V3, append-only permissions, persistence and recovery PASS. [Exact version and artifacts](docs/operations/local-certification.json).
-- **CI recovered:** all 11 latest main checks PASS; Jackson downloads verified against unchanged hashes and security run attempt 2 passed.
+- **Repository publication:** #101 merged as `563a341`; the certified functional source remains `7cfc02e`. Its evidence and accepted image identities are preserved.
 - Four retained image identities: **0 fixable H/C and 0 secrets**, with stored 7 December databases. Residuals remain visible: 35 H/C CVEs / 40 conservative, including native-runtime and Medium limitations.
 - **R-20 explicitly accepted until 15 December 2026 00:00 Europe/Madrid**, local/synthetic only; no automatic renewal or transfer. R-23 remains open with independently approved disposition.
 - **A-S3 COMPLETE for that frozen version; A-S4 PENDING; TFG-A IN PROGRESS.** The human English rehearsal, narrated recording and academic review remain. AWS deployment requires separate readiness and authorization.
+
+## Public repository safety
+
+Private environment files, credentials, Terraform state/JSON variables/plans and database backups are excluded from Git and Docker build contexts. The publication audit checks tracked files and history, the four exact local images and removal of temporary runtime secrets. [.gitignore and security audit](docs/operations/publication-security-audit.json).
+
+Curated synthetic evidence is deliberately public. `.gitignore` does not remove tracked files; review the staged diff and secret-scan results before publishing. The frozen A-S3 record remains unchanged; A-S4 human work is still pending.
 
 ## Architecture and AWS direction
 
