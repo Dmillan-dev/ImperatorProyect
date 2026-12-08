@@ -1,0 +1,60 @@
+# Operar IMPERATOR
+
+**Una entrada: `scripts/imperator.ps1`.** El producto conecta evidencia, recomendación determinista, revisión humana y un Ledger append-only. El caso DRC-AOA-001 permite explicar quién decidió, con qué pruebas y qué valor simulado se validó. No añade una app móvil ni otro backend.
+
+## Estado del 08/12/2026
+
+- Main `4f9077a`: #96 integrada y alerta Dependabot #42 cerrada automáticamente como `fixed`. Cero alertas Dependabot abiertas en la consulta.
+- Imágenes locales exactas 4/4 presentes; reescaneo offline: 0 H/C corregibles y 0 secretos, con base almacenada del 07/12. Inventario residual: 35 CVE H/C / 40 conservadores; no se declaran corregidos o inexplotables.
+- Regresión del 07/12: 174 unitarios, 35 integración sobre PostgreSQL nuevo y 44 frontend. El ensayo completo actual sigue pendiente de R-20.
+- R-03 ECR corregido offline; R-04 IAM, R-05 aprobación del plan, identidad y coste todavía impiden desplegar. No se ha ejecutado AWS.
+
+## Tres comandos
+
+Desde el checkout limpio de entrega:
+
+```powershell
+.\scripts\imperator.ps1 -Mode Status
+.\scripts\imperator.ps1 -Mode Offline
+.\scripts\imperator.ps1 -Mode Rehearse -DecisionPath <decision-R20-aprobada.json>
+```
+
+`Status` lee las imágenes y la decisión: no arranca servicios. `Offline` reescanea las cuatro imágenes con Trivy sin red y su base almacenada; después comprueba formato, esquema y planes mock de Terraform con el proveedor ya almacenado, sin backend remoto, credenciales ni descargas. Un PASS de esas pruebas no autoriza desplegar.
+
+`Rehearse` exige R-20 aceptado, aprobador/fecha, caducidad exclusiva con zona y los cuatro índices/manifiestos exactos. Rechaza una aceptación caducada o transferida. Después verifica DRC-AOA-001 con API/UI reales y cuatro roles, Flyway V1-V3, permisos append-only, persistencia tras recreación y readiness/recovery. Usa imágenes existentes, `--no-build --pull never`, secretos efímeros y proveedores desactivados. Al terminar retira sus contenedores/fixture y material privado, conservando el volumen sintético y resultados públicos en `build/imperator-local-*/`.
+
+El runner está preparado, pero **no se presenta como ensayado** hasta que exista una ejecución PASS con decisión vigente. Por defecto lee el draft pendiente; una aprobación nueva se conserva en `r20-decision.json` o se pasa por `-DecisionPath`. No editar una evidencia antigua para convertirla en aprobada.
+
+Prerrequisitos locales: Docker Desktop, Python 3.10+; para el ensayo, `cryptography`, Node 24 y herramientas Playwright de frontend. Si no están instaladas, solo se permite usar una caché existente:
+
+```powershell
+cd frontend
+npm ci --offline --ignore-scripts --no-audit --fund=false
+```
+
+No descargar paquetes, imágenes o proveedores al ejecutar estas operaciones offline. Terraform requiere 1.16.3 y el mirror local de AWS 6.65.0. Puede indicarse con `IMPERATOR_TF_PROVIDER_MIRROR`. Trivy necesita su imagen fijada y base ya locales (`IMPERATOR_TRIVY_CACHE` si no se autodetecta). El operador no configura una cuenta AWS.
+
+## Qué carpeta usar
+
+| Ruta | Utilidad |
+| --- | --- |
+| `backend-java/` | Dominio, casos de uso y adaptadores Java existentes. |
+| `frontend/` | Workspace de revisión de decisiones. |
+| `database/migrations/` | Esquema PostgreSQL/Flyway. |
+| `src/test/` | Tests activos; no son código duplicado para borrar. |
+| `infra/docker/` | Runtime local. |
+| `infra/aws/terraform/` | Infraestructura futura y pruebas offline. |
+| `scripts/imperator.ps1` | Puerta operativa única. |
+| `docs/tfg/evidence/` | Historia y receipts; se conservan. |
+| `build/`, `output/`, `tmp/` | Generados/locales ignorados; no añadir en bloque. |
+
+## AWS cuando corresponda
+
+Destino existente: HTTPS ALB/ACM, ECS/Fargate para Next.js y Spring Boot, RDS PostgreSQL privado, ECR por digest, Secrets Manager, CloudWatch e IAM/OIDC. Conserva SQL, reglas de negocio y autorización. Lambda/DynamoDB supondrían una migración distinta.
+
+1. Decisión R-20 local con caducidad, ensayo completo y cierre formal A-S3.
+2. Memoria/defensa A-S4: doce minutos humanos en inglés, grabación con voz/QA y revisión académica.
+3. Antes de AWS: reducir/verificar IAM (R-04), aprobar exactamente el plan que se aplicará y proteger publicación (R-05), validar identidad D101/D095, cuenta/región/DNS/TLS, presupuesto y teardown.
+4. Autorizar preparación/publicación/plan de manera acotada; revisar el plan real y autorizar el piloto por separado. Esta guía no ejecuta esos pasos.
+
+[Guía breve PDF](IMPERATOR_Guia_operativa_AWS.pdf) · [Estado autorizado](../project/PROJECT_STATUS.md) · [Artefactos y límites de seguridad](../tfg/evidence/2026-12-07-security-closure/README.md).

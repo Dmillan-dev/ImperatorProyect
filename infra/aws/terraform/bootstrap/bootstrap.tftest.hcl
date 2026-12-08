@@ -40,6 +40,14 @@ run "bootstrap_plan" {
   }
 
   assert {
+    condition = alltrue([
+      for name, repository in aws_ecr_repository.application :
+      repository.name == "imperator/pilot/${name}"
+    ])
+    error_message = "Bootstrap ECR names must match the immutable paths used by publish/deploy workflows."
+  }
+
+  assert {
     condition     = aws_iam_role.github_build.max_session_duration == 3600
     error_message = "GitHub build credentials must remain short lived."
   }
