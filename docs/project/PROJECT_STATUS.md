@@ -1,5 +1,24 @@
 # IMPERATOR Project Status
 
+## Active control - 8 December 2026
+
+**LOCAL / OFFLINE ONLY. A-S3 BLOCKED; A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
+
+Main `4f9077a4c149a0a5c17258677ba24e58e35d2562` includes #96. Dependabot #42 is `fixed` automatically; zero dependency alerts open in the query. No new risk acceptance follows from merge.
+
+Four retained exact images remain present. Offline re-scan on 8 December with cached 7 December databases: 0 fixable H/C and 0 secrets; 35 H/C CVEs / 40 conservative. R-20 remains `accepted:false`; an owner decision and exclusive expiry are required before the full rehearsal. Medium/native-runtime limits remain documented; R-23 is independent.
+
+The 7 December regression retains its date: 174 unit, 35 integration on the exact new PostgreSQL, 44 frontend PASS. Current complete same-image rehearsal is pending; no fresh A-S3 closure is claimed. A-S4 requires the measured English human defense, narrated recording/QA and academic review.
+
+**Operate:** [single guide](../operations/README.md) and `scripts/imperator.ps1 -Mode Status / Offline / Rehearse`. R-03 ECR naming is corrected and mock-tested offline. R-04 IAM scope and R-05 approved-plan/publication binding remain OPEN; D101/D095, current cost and separate operational approvals remain mandatory.
+
+The preparation uses existing local tools and mock providers. It does not initialize remote state, assume an AWS role, publish images or create resources. Historical documentation below preserves decisions in their original date and does not override this control.
+
+<details>
+<summary>Historical project controls through 7 December 2026</summary>
+
+# IMPERATOR Project Status
+
 ## Control vigente — 07/12/2026
 
 **A-S3 BLOCKED; A-S4 PENDING; TFG-A IN PROGRESS; R-20 NO CURRENT ACCEPTANCE; AWS NOT AUTHORIZED.** Main sigue en `90a6af8`. El [parche acotado de #96](../tfg/evidence/2026-12-07-security-closure/README.md) corrige minimatch/cross-spawn y los paquetes Debian PAM/Zstandard/zlib, manteniendo versiones de la pila y recuperando descargas Ubuntu con hashes idénticos. La alerta #42 permanece abierta en main hasta merge y recálculo; no se descarta manualmente.
@@ -520,3 +539,5 @@ was added. See [the security assessment](../tfg/R17_SECURITY_REVIEW.md).
 The historical 06/10 owner dispositions are registered in the [A-S2 acceptance pack](../tfg/evidence/2026-10-06-a-s2-acceptance/README.md). R20 exact current binding is accepted temporarily until the original exclusive expiry; R23 independently remains OPEN/no-fix with approved disposition. A-S3 evidence/versioning is active. No new hosted/external/institutional approval is claimed.
 
 A-S2 is formally closed for the exact bounded security record. A-S3 evidence/versioning is authorized; A-S4 remains later and TFG-B/AWS remain blocked; no general update or PR #57–59 merge. The [earlier R-19 checkpoint](../tfg/evidence/2026-10-06-r19/README.md) remains dated historical evidence, not the current technical gate. D101 and narrated defense remain separate prerequisites.
+
+</details>

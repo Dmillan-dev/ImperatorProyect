@@ -3,6 +3,7 @@ data "aws_partition" "current" {}
 
 locals {
   name_prefix = "imperator-${var.environment}"
+  ecr_prefix  = "imperator/${var.environment}"
   repositories = toset([
     "backend",
     "frontend",
@@ -125,7 +126,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "terraform_state" {
 resource "aws_ecr_repository" "application" {
   for_each = local.repositories
 
-  name                 = "${local.name_prefix}/${each.key}"
+  name                 = "${local.ecr_prefix}/${each.key}"
   image_tag_mutability = "IMMUTABLE"
 
   encryption_configuration {

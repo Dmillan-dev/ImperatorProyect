@@ -1,0 +1,136 @@
+{
+  "checkedAt": "2026-12-08T18:02:57.432843+00:00",
+  "scope": "LOCAL / OFFLINE; no AWS operations",
+  "baseMainSha": "4f9077a4c149a0a5c17258677ba24e58e35d2562",
+  "pullRequest96": "MERGED",
+  "dependabot42": "fixed automatically; not dismissed",
+  "openDependabotAtQuery": 0,
+  "r20": {
+    "accepted": false,
+    "ownerDecisionRequired": true,
+    "residualUniqueHighCriticalCves": 35,
+    "conservativeCves": 40,
+    "limit": "No claim of corrected or unreachable residuals; native-runtime and Medium limitations remain visible"
+  },
+  "localImages": [
+    {
+      "component": "candidate-backend",
+      "id": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+      "platformManifest": "sha256:29b0a506bfe8068570ca776d3b18e0edf02741c755cda35a55c3cc59df784c1d"
+    },
+    {
+      "component": "candidate-frontend",
+      "id": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+      "platformManifest": "sha256:8c180db1aff302c48cbc239aafa51b67abcfd48fc4093e767b320d2dccb362b7"
+    },
+    {
+      "component": "candidate-migration",
+      "id": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+      "platformManifest": "sha256:d210653084c26d243e913447b084bf5b9a0a4c908c4b7eb5694055e098f3efab"
+    },
+    {
+      "component": "candidate-postgres",
+      "id": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+      "platformManifest": "sha256:78a1ddc5ac4c3a20f98c6b03c6eb312aa1bfd4d9930cd0785b6226d500c380b3"
+    }
+  ],
+  "offlineTrivy": {
+    "technicalGate": "PASS",
+    "network": "none",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+      "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+      "DownloadedAt": "2026-12-07T11:18:26.47124076Z"
+    },
+    "javaDatabase": {
+      "Version": 1,
+      "NextUpdate": "2026-12-10T01:00:23.190710354Z",
+      "UpdatedAt": "2026-12-07T01:00:23.190710995Z",
+      "DownloadedAt": "2026-12-07T11:20:11.518030646Z"
+    },
+    "images": [
+      {
+        "component": "backend",
+        "id": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "frontend",
+        "id": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "migration",
+        "id": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      },
+      {
+        "component": "postgres",
+        "id": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+        "fixableHighCritical": 0,
+        "secrets": 0
+      }
+    ],
+    "scope": "Recorded cached databases; not proof of the latest online advisory state or full native binary coverage"
+  },
+  "terraform": {
+    "format": "PASS",
+    "bootstrapValidate": "PASS",
+    "bootstrapMockPlan": "PASS",
+    "pilotValidate": "PASS",
+    "pilotMockPlan": "PASS",
+    "remoteBackend": false,
+    "providerDownloaded": false,
+    "R03": "ECR names aligned and all four asserted",
+    "R04": "OPEN; IAM scope review required",
+    "R05": "OPEN; approved-plan/publication binding required"
+  },
+  "operationGuardTests": {
+    "passed": 16,
+    "dockerOrAwsCalls": false
+  },
+  "fullCurrentRehearsal": "NOT EXECUTED; blocked by pending R-20",
+  "gates": {
+    "A-S3": "BLOCKED",
+    "A-S4": "PENDING",
+    "TFG-A": "IN PROGRESS",
+    "AWS": "NOT AUTHORIZED"
+  },
+  "dockerCleanup": {
+    "uniqueImages": 28,
+    "protectedPriorIdsPreserved": 25,
+    "otherProjectOrSharedImages": 3,
+    "eligible": 0,
+    "removed": 0,
+    "volumesOrCacheDeleted": false
+  },
+  "historicalEvidence": {
+    "unchangedBytes": 1347,
+    "changed": 0,
+    "base": "4f9077a4c149a0a5c17258677ba24e58e35d2562"
+  },
+  "originalCheckout": {
+    "modifiedTrackedFilesPreserved": 24,
+    "untrackedEntriesPreserved": 2,
+    "stagingChanged": false
+  },
+  "pdf": {
+    "path": "IMPERATOR_Guia_operativa_AWS.pdf",
+    "pages": 2,
+    "sha256": "bf52bca1d64cfa6cafff43150bb404c7b56e64638daedb6875caa427f6796e89",
+    "renderedAndVisuallyReviewedPages": 2
+  },
+  "localRawReports": "build/offline-operations (ignored); retained 7 December security evidence remains versioned",
+  "publicationChecks": {
+    "gitleaksFindings": 0,
+    "scannedBytes": 157311629,
+    "ordinaryWhitespaceExit": 0,
+    "localMarkdownLinksChecked": 47,
+    "brokenLinks": 0,
+    "powerShellSyntax": "PASS"
+  }
+}
