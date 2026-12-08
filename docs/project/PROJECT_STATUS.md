@@ -2,17 +2,17 @@
 
 ## Active control - 8 December 2026
 
-**LOCAL / OFFLINE ONLY. A-S3 BLOCKED; A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
+**A-S3 COMPLETE for frozen functional source `7cfc02e` and the four accepted retained image identities. A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
 
-Main `4f9077a4c149a0a5c17258677ba24e58e35d2562` includes #96. Dependabot #42 is `fixed` automatically; zero dependency alerts open in the query. No new risk acceptance follows from merge.
+[Current certification](../operations/local-certification.json) links the 11 successful main checks, exact images and real API/UI rehearsal. The first Jackson download-integrity failure is historical; HTTP/hash verification and security run attempt 2 passed without source/hash/version changes.
 
-Four retained exact images remain present. Offline re-scan on 8 December with cached 7 December databases: 0 fixable H/C and 0 secrets; 35 H/C CVEs / 40 conservative. R-20 remains `accepted:false`; an owner decision and exclusive expiry are required before the full rehearsal. Medium/native-runtime limits remain documented; R-23 is independent.
+[R-20 approved explicitly](../operations/r20-decision.json) for local/synthetic use only until **15 December 2026 00:00 Europe/Madrid (UTC+01:00)**, no automatic renewal/transfer. Residuals: 35 H/C CVEs / 40 conservative; cached 7 December DB scans report 0 fixable H/C and 0 secrets, with native/Medium limits visible. [R-23](../operations/r23-disposition.json) remains OPEN / DISPOSITION REVIEWED independently.
 
-The 7 December regression retains its date: 174 unit, 35 integration on the exact new PostgreSQL, 44 frontend PASS. Current complete same-image rehearsal is pending; no fresh A-S3 closure is claimed. A-S4 requires the measured English human defense, narrated recording/QA and academic review.
+The 8 December real rehearsal passes four roles, Flyway V1-V3, append-only permissions, 30 Evidence/three Ledger facts, container replacement and PostgreSQL readiness/recovery. Temporary runtime/private material are removed; the synthetic volume is preserved. Original build provenance is retained; CI-built/future images are excluded from this acceptance.
 
-**Operate:** [single guide](../operations/README.md) and `scripts/imperator.ps1 -Mode Status / Offline / Rehearse`. R-03 ECR naming is corrected and mock-tested offline. R-04 IAM scope and R-05 approved-plan/publication binding remain OPEN; D101/D095, current cost and separate operational approvals remain mandatory.
+A-S4 still requires measured English human narration, final recording/QA and academic review. The [updated memory and defence](../tfg/A_S4_LOCAL_DEFENSE.md) remain preparation until those results exist. New documentation publication needs its own CI/review.
 
-The preparation uses existing local tools and mock providers. It does not initialize remote state, assume an AWS role, publish images or create resources. Historical documentation below preserves decisions in their original date and does not override this control.
+AWS remains blocked by R-04 IAM, R-05 approved-plan/publication binding, D101/D095, current cost and separate operational approvals. The user-facing path `D:/01_Development/ImperatorProyect` is a junction to `D:/Imperator`; old checkout changes are preserved. [Operate](../operations/README.md).
 
 <details>
 <summary>Historical project controls through 7 December 2026</summary>

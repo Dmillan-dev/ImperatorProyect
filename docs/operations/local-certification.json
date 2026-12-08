@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-12-08T19:22:42.481065+00:00",
+  "status": "A-S3 COMPLETE / EXACT LOCAL VERSION",
+  "functionalSourceSha": "7cfc02eb1af903450eb42d073026ee9804ce027e",
+  "sourceWasCleanAtRuntime": true,
+  "r20Decision": "r20-decision.json",
+  "r20ExclusiveExpiry": "2026-12-15T00:00:00+01:00",
+  "r23Disposition": "OPEN / DISPOSITION REVIEWED; independent",
+  "scope": "LOCAL / SYNTHETIC ONLY",
+  "ciMain": {
+    "latestChecks": 11,
+    "allSuccessful": true,
+    "source": "../tfg/evidence/2026-12-08-local-certification/ci-main.json"
+  },
+  "runtime": {
+    "result": "PASS",
+    "source": "../tfg/evidence/2026-12-08-local-certification/rehearsal.json",
+    "browser": "../tfg/evidence/2026-12-08-local-certification/browser.json",
+    "fourRoles": true,
+    "realApi": true,
+    "apiInterception": false,
+    "flywayVersions": [
+      1,
+      2,
+      3
+    ],
+    "evidenceRows": 30,
+    "ledgerRows": 3,
+    "persistedAfterRecreation": true,
+    "recovery": {
+      "healthy": {
+        "readyz": 200,
+        "livez": 200
+      },
+      "databaseStopped": {
+        "readyz": 503,
+        "livez": 200
+      },
+      "recovered": {
+        "readyz": 200,
+        "livez": 200
+      }
+    },
+    "runtimeStopped": true,
+    "privateMaterialRemoved": true,
+    "volumesDeleted": false
+  },
+  "security": {
+    "result": "PASS WITH CACHED 7 DECEMBER DATABASES",
+    "fixableHighCritical": 0,
+    "secrets": 0,
+    "highCriticalCves": 35,
+    "conservativeCves": 40,
+    "fullNativeCoverageClaimed": false,
+    "summary": "../tfg/evidence/2026-12-08-local-certification/security-summary.json"
+  },
+  "images": [
+    {
+      "component": "candidate-backend",
+      "id": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+      "platformManifest": "sha256:29b0a506bfe8068570ca776d3b18e0edf02741c755cda35a55c3cc59df784c1d",
+      "sourceSha": "e30c16a7b7d5741dc3626fe11f850b6e9366bfbc"
+    },
+    {
+      "component": "candidate-frontend",
+      "id": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+      "platformManifest": "sha256:8c180db1aff302c48cbc239aafa51b67abcfd48fc4093e767b320d2dccb362b7",
+      "sourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711"
+    },
+    {
+      "component": "candidate-migration",
+      "id": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+      "platformManifest": "sha256:d210653084c26d243e913447b084bf5b9a0a4c908c4b7eb5694055e098f3efab",
+      "sourceSha": "e30c16a7b7d5741dc3626fe11f850b6e9366bfbc"
+    },
+    {
+      "component": "candidate-postgres",
+      "id": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+      "platformManifest": "sha256:78a1ddc5ac4c3a20f98c6b03c6eb312aa1bfd4d9930cd0785b6226d500c380b3",
+      "sourceSha": "78dc5831a3a7723da570464c767eab9c4aeff711"
+    }
+  ],
+  "imageBinding": "Actual runtime IDs match accepted retained indices; original build-source provenance and December 7 input correspondence remain authoritative. No identity transfer to CI-built/future images.",
+  "applicationRegression": {
+    "date": "2026-12-07",
+    "unit": 174,
+    "integration": 35,
+    "frontend": 44,
+    "playwrightPassed": 9,
+    "playwrightIntentionalSkips": 6,
+    "apiIntercepted": true
+  },
+  "humanDefense": {
+    "oralRehearsal": "PENDING",
+    "narratedRecording": "PENDING",
+    "academicReview": "PENDING",
+    "form": "human-defense-review.md"
+  },
+  "gates": {
+    "A-S3": "COMPLETE for frozen functional source/images",
+    "A-S4": "PENDING",
+    "TFG-A": "IN PROGRESS",
+    "AWS": "NOT AUTHORIZED"
+  },
+  "publication": "This documentation publication requires its own CI/review; it does not change or rebuild the frozen runtime.",
+  "artifactsSha256": {
+    "../tfg/evidence/2026-12-08-local-certification/01-deterministic-recommendation.png": "aee48d3bb7d7118259d60d11bfb03564211d4bbc97cfa4143d6a37e51d287aec",
+    "../tfg/evidence/2026-12-08-local-certification/02-human-approval.png": "25f6894b46ce1ca96301dc29d3406f77b05fe1d3d518f0f0e40edce74731c07e",
+    "../tfg/evidence/2026-12-08-local-certification/03-implementation.png": "279bea105b76905ff8a64ebb2fc48c256574190a3a95cb4d5b6338b398c2e8e6",
+    "../tfg/evidence/2026-12-08-local-certification/04-realized-business-value.png": "3efbf18bd6027ce432658f00f3e3c767dd6ba1ef6c66e58a3bab3d8139b95b67",
+    "../tfg/evidence/2026-12-08-local-certification/05-auditor-ledger.png": "9acedd97a2dda3574b47f0e0277498570f8b76a178ebaf69e962f5265b5b087b",
+    "../tfg/evidence/2026-12-08-local-certification/browser.json": "3383e394665c244f1af8cdba9a24d07c6e72a280f360770e2fec8af40f2bbf3d",
+    "../tfg/evidence/2026-12-08-local-certification/ci-main.json": "dde7b5c75727115659d2dfa12c4a2b75cd1838c3b61a91abb5bd6ee4340d7ca2",
+    "../tfg/evidence/2026-12-08-local-certification/maven-download-verification.json": "91129945e1bdf7277dd424a3821e4ed4993bdee10387323417e4562e5bc756f7",
+    "../tfg/evidence/2026-12-08-local-certification/rehearsal.json": "c7a30ae1208aa098b12021f37e5afeac68cde659ace378f6ec3fabb4ba50526a",
+    "../tfg/evidence/2026-12-08-local-certification/security-summary.json": "a625d9280ef0db9236d3103bbf060296689b238943c7cef2a31bccdb5f14354b",
+    "../tfg/evidence/2026-12-08-local-certification/tfg-a-docker-demo.webm": "02c8d33fe7f5b3adfb7a042632999d28ba4c066c44ed59219a6acb63600103bb",
+    "../tfg/evidence/2026-12-08-local-certification/video-qa.json": "76ad02e0cc641e5970ab596ee9a176c0dc5c3dd4dc1a637ccafde50fd22ca9b2",
+    "IMPERATOR_Memoria_TFG_Local.pdf": "fef67e4d9b9a9d4749dd4ab241af4e184f0ad3a081b3eb2c84ff91390f25be82",
+    "IMPERATOR_Guia_operativa_AWS.pdf": "1d6db2bd952fd88170d95d5120c2f2bca99392a209559fb70d8c6c588b219da9",
+    "r20-decision.json": "bd396f59a1c02c09da2daface64eda40da0e1172363c123e938556dd57f52e69",
+    "r23-disposition.json": "54089d9e34ebff7205e6b8cf82b426c17f2b37111babf3a4772b83f37b17a92d"
+  },
+  "historicalEvidence": {
+    "byteIdenticalFiles": 1347,
+    "changed": 0,
+    "base": "7cfc02eb1af903450eb42d073026ee9804ce027e"
+  },
+  "originalCheckout": {
+    "trackedModifiedFilesPreserved": 24,
+    "stagingPreserved": true,
+    "userPath": "D:/01_Development/ImperatorProyect",
+    "physicalJunctionTarget": "D:/Imperator"
+  },
+  "documents": {
+    "memoryPages": 29,
+    "memoryRenderedReviewedPages": 29,
+    "bodyFont": "Arial 11",
+    "bodyLeading": 16.5,
+    "guidePages": 2,
+    "guideRenderedReviewedPages": 2,
+    "markdownLinksChecked": 148,
+    "brokenLinks": 0
+  }
+}

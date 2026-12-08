@@ -2,5 +2,9 @@
 *.sh text eol=lf
 # Prettier checks LF; keep the frontend checkout reproducible on Windows.
 frontend/** text=auto eol=lf
+# PDF byte offsets and compressed streams must not undergo text conversion.
+*.pdf binary
+# Canonical hashes of current decisions must survive Windows checkouts.
+docs/operations/*.json text eol=lf
 # Preserve approved raw evidence hashes on Windows and Linux checkouts.
 docs/tfg/evidence/** -text

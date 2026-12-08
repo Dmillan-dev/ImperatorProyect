@@ -1,8 +1,8 @@
 # IMPERATOR Twelve minute local TFG defence
 
-Language: English. Updated 16/10/2026. Prepared for student narration. The oral rehearsal, recording and academic review remain pending.
+Language: English. Updated 08/12/2026. Prepared for student narration. The oral rehearsal, recording and academic review remain pending.
 
-Source 30a03da; same four accepted image indices; R-20 expires 19/10/2026 00:00 Europe/Madrid. AWS remains blocked.
+Certified functional source 7cfc02e; exact four retained image indices; R-20 expires 15/12/2026 00:00 Europe/Madrid (UTC+01:00). AWS remains blocked.
 
 ## 00:00 to 01:00 Problem and scope
 
@@ -42,15 +42,15 @@ Visual: 05-auditor-ledger.png. Identify the source as recorded technical evidenc
 
 ## 08:00 to 09:00 Verification and recovery
 
-The historical functional regression records one hundred and seventy-four backend unit tests, thirty-five PostgreSQL integration tests and forty-one frontend tests passing. Playwright records nine passed cases and six intentional skips. The skips are not counted as passes. The new local technical rehearsal uses the real API and the same accepted images, with a new synthetic volume and credentials. Flyway versions one to three and application privileges pass. Replacing the three service containers preserves thirty evidence rows, three Ledger facts and the same projections. When PostgreSQL stops, readiness becomes unavailable while liveness remains healthy. After restart, readiness recovers and the facts remain intact.
+The December seventh functional regression records one hundred and seventy-four backend unit tests, thirty-five PostgreSQL integration tests and forty-four frontend tests passing. Playwright records nine passed cases and six intentional skips. The skips are not counted as passes. The December eighth local technical rehearsal uses the real API and the same accepted images, with a new synthetic volume and credentials. Flyway versions one to three and application privileges pass. Replacing the three service containers preserves thirty evidence rows, three Ledger facts and the same projections. When PostgreSQL stops, readiness becomes unavailable while liveness remains healthy. After restart, readiness recovers and the facts remain intact.
 
 Visual: verification. Identify the source as recorded technical evidence; never show tokens.
 
 ## 09:00 to 10:15 Security and temporary risk decision
 
-Security approval and scanning are separate facts. On October sixteenth, the owner explicitly accepted twenty-six conservative residual C V Es for four exact local image indices, using synthetic data only. The independent scan measures zero fixable High or Critical vulnerabilities and zero secrets. Twenty-four C V Es are currently High or Critical. A util-linux partition-parser finding has moved from Medium to High; it requires crafted disk metadata to reach the affected parser. No ordinary product entry was identified in the limited static review. That does not prove it is inexploitable. An upstream correction exists, while the installed Bookworm branch has no fixed package listed. Two known Gnu TLS C V Es remain below High, with severity varying by distribution. Other Medium and Low observations remain visible in the full reports. The acceptance expires on October nineteenth at midnight Europe Madrid, without automatic renewal or transfer. R twenty-three remains open independently. AWS, production and real data remain excluded.
+Security approval and scanning are separate facts. On December eighth, the owner explicitly accepted thirty-five High or Critical C V Es and a conservative set of forty for four exact local image identities, using synthetic data only. The offline re-scan uses stored December seventh databases and reports zero fixable High or Critical findings and zero secrets. The residuals are not declared repaired or inexploitable. Medium findings and a native Zstandard coverage limitation in Node remain documented. The patched Debian package does not prove a fix in Node's bundled copy. The acceptance expires on December fifteenth at midnight Europe Madrid, U T C plus one, without automatic renewal or transfer. New fixes, findings or changed artifacts require review. R twenty-three remains open with a separately approved disposition after advisory withdrawal; no speculative braces change is claimed. AWS, production and real data remain excluded.
 
-Visual: security. Identify the source as recorded technical evidence; never show tokens.
+Visual: current certification and dated security summary. Never show tokens.
 
 ## 10:15 to 11:15 AI and cloud limits
 
@@ -60,7 +60,7 @@ Visual: limits. Identify the source as recorded technical evidence; never show t
 
 ## 11:15 to 12:00 Conclusion and remaining gate
 
-The implemented result links evidence, deterministic policy, human responsibility, persistent history and validated simulated value. The evidence and version gate is complete for the accepted local scope. The memory, this English script and the silent technical clip support the next human rehearsal. The student still needs to measure a real twelve-minute oral presentation, review the final recording and obtain academic feedback. Those results are not fabricated by generating a script or video. T F G A remains in progress until every formal criterion is verified. No product expansion or AWS deployment is needed for the authorized local work.
+The implemented result links evidence, deterministic policy, human responsibility, persistent history and validated simulated value. The evidence and version gate is complete for the accepted local scope. The updated memory, this English script and the December eighth silent technical clip support the next human rehearsal. The student still needs to measure a real twelve-minute oral presentation, review the final recording and obtain academic feedback. Those results are not fabricated by generating a script or video. T F G A remains in progress until every formal criterion is verified. No product expansion or AWS deployment is needed for the authorized local work.
 
 Visual: conclusion. Identify the source as recorded technical evidence; never show tokens.
 
@@ -69,3 +69,5 @@ Visual: conclusion. Identify the source as recorded technical evidence; never sh
 Record actual duration, deviations by block, delivery mode, source SHA and image identities. The scheduled 720 seconds are planning, not a measurement of the student.
 
 Final spoken delivery, student narration and academic review: PENDING. No narrated recording has been produced. The existing silent technical clip is preparation evidence.
+
+Use the current five screenshots and clip in docs/tfg/evidence/2026-12-08-local-certification/. The footage is a recorded technical rehearsal, not a narrated twelve-minute human defence. Record your actual duration and final QA in docs/operations/human-defense-review.md.

@@ -7,7 +7,7 @@
 [![Java CI](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml)
 [![Security](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml)
 
-**[Operate locally](docs/operations/README.md) · [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) · [Current status](docs/project/PROJECT_STATUS.md)**
+**[Operate locally](docs/operations/README.md) · [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) · [Memory and defence](docs/tfg/A_S4_LOCAL_DEFENSE.md) · [Current status](docs/project/PROJECT_STATUS.md)**
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
 
@@ -58,10 +58,11 @@ The first command checks local artifacts and the owner decision. The second scan
 
 ## Current stage - 8 December 2026
 
-- **#96 merged** into main `4f9077a`; Dependabot #42 closed automatically as fixed. Latest GitHub query: zero open dependency alerts.
-- 7 December regression: **174 unit +35 PostgreSQL integration +44 frontend tests PASS**; Playwright 9 PASS / 6 intentional skips with intercepted API.
-- Four exact images rescanned offline on 8 December using the stored 7 December database: **0 fixable H/C and 0 secrets**. Residual risk remains visible: 35 unique H/C CVEs / 40 conservative. [Security evidence](docs/tfg/evidence/2026-12-07-security-closure/README.md).
-- **A-S3 blocked pending applicable R-20 and full rehearsal; A-S4 pending; TFG-A in progress.** No acceptance is inferred from merge or CI.
+- **Local version certified:** main `7cfc02e`, real API/UI rehearsal, four roles, Flyway V1-V3, append-only permissions, persistence and recovery PASS. [Exact version and artifacts](docs/operations/local-certification.json).
+- **CI recovered:** all 11 latest main checks PASS; Jackson downloads verified against unchanged hashes and security run attempt 2 passed.
+- Four retained image identities: **0 fixable H/C and 0 secrets**, with stored 7 December databases. Residuals remain visible: 35 H/C CVEs / 40 conservative, including native-runtime and Medium limitations.
+- **R-20 explicitly accepted until 15 December 2026 00:00 Europe/Madrid**, local/synthetic only; no automatic renewal or transfer. R-23 remains open with independently approved disposition.
+- **A-S3 COMPLETE for that frozen version; A-S4 PENDING; TFG-A IN PROGRESS.** The human English rehearsal, narrated recording and academic review remain. AWS deployment requires separate readiness and authorization.
 
 ## Architecture and AWS direction
 

@@ -1,0 +1,14 @@
+{
+  "durationSeconds": 25.72,
+  "width": 1440,
+  "height": 900,
+  "audioStreams": 0,
+  "technicalOnly": true,
+  "humanDefense": false,
+  "visualSampleFramesReviewed": 25,
+  "sampleIntervalSeconds": 1,
+  "screenshotsReviewed": 5,
+  "credentialInput": "password masked; no token persisted in report/video URL",
+  "secretsVisibleInReviewedFrames": false,
+  "limitation": "Sampled visual QA is not a guarantee of absence in every video frame; final narrated recording still needs complete human QA."
+}
