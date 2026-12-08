@@ -1,19 +1,16 @@
-# IMPERATOR — Memoria del TFG local
+# IMPERATOR - Memoria del TFG local
 
-> Actualización de seguridad 16/10: [R-20 aceptado para 26 CVE y cuatro imágenes locales](evidence/2026-10-16-r20-local-acceptance/README.md), hasta 19/10/2026 00:00 Europe/Madrid. El cuerpo y el PDF conservan su corte histórico del 14/10. Adjuntar este registro al revisarlos; la aprobación no cambia los resultados históricos ni acredita una defensa humana.
-
-
-[PDF maquetado, con diagramas y fragmentos de código](evidence/2026-10-14-a-s4-runtime/IMPERATOR_Memoria_TFG_Local.pdf). Este archivo conserva el texto editable; el PDF contiene las figuras y la paginación revisada.
+Edición de revisión: 8 diciembre 2026. Fuente funcional certificada: `7cfc02eb1af903450eb42d073026ee9804ce027e`. [Certificación local](../operations/local-certification.json), [R-20 aprobado](../operations/r20-decision.json) y [material de defensa](A_S4_LOCAL_DEFENSE.md). El PDF del 14/10 y sus receipts se conservan como historia.
 
 Autor: Daniel Millan Perez. DAM. Proyecto local con datos sintéticos.
 
 ## Resumen
 
-IMPERATOR conecta hechos operativos con recomendaciones deterministas, revisión humana y un resultado validado. El MVP utiliza Java/Spring Boot, una interfaz Next.js y PostgreSQL para un caso sintético con treinta evidencias y cuatro roles. Su contribución es conservar la relación entre justificación, responsabilidad y valor observado. Se han verificado autenticación, autorización por actor, Flyway, privilegios, persistencia y recuperación local. La evaluación histórica contiene 174 tests unitarios, 35 integración y 41 frontend; la nueva ejecución técnica local y los escaneos del 14/10 se registran por separado. El conjunto de 25 CVE aceptado temporalmente conserva los mismos digests y vence 16/10/2026 00:00 Europe/Madrid. A-S3 de evidencia/versionado queda cerrado; memoria, defensa oral y revisión académica completan A-S4. AWS, producción, datos reales y proveedores externos permanecen fuera del alcance autorizado.
+IMPERATOR conecta hechos operativos con recomendaciones deterministas, revisión humana y un resultado validado. El MVP utiliza Java/Spring Boot, Next.js y PostgreSQL para un caso sintético con treinta evidencias y cuatro roles. Conserva la relación entre justificación, responsabilidad y valor observado. La regresión del 7/12 acredita 174 tests unitarios, 35 de integración PostgreSQL y 44 frontend. El ensayo real del 8/12 verifica API/UI, autenticación, permisos append-only, Flyway V1-V3, persistencia y recuperación. R-20 acepta temporalmente 35 CVE H/C / 40 conservadores para cuatro digests exactos, hasta el 15/12/2026 a las 00:00 Europe/Madrid. El escaneo offline del 8/12 usa bases del 7/12 y da 0 H/C corregibles y 0 secretos; no demuestra seguridad absoluta. A-S3 queda cerrado para esa versión local. La defensa humana en inglés, su grabación narrada y la revisión académica siguen pendientes. AWS, producción y datos reales permanecen excluidos.
 
 ## Abstract
 
-IMPERATOR links operational evidence to deterministic recommendations, human review and a validated outcome. The local academic MVP combines a Java/Spring Boot modular backend, a Next.js workspace and PostgreSQL persistence. One synthetic case uses thirty evidence records and four roles. Evaluation covers authentication, actor authority, Flyway, append-only application privileges, persistence and dependency recovery. Historical unit, integration and frontend results are distinguished from the new technical rehearsal and independent scans. Residual risk is explicitly and temporarily accepted for four immutable local image indices; it is neither repaired nor declared inexploitable. The evidence/version gate is complete, while the final oral rehearsal and academic review remain pending. No live AWS deployment, real data or provider validation is claimed.
+IMPERATOR links operational evidence to deterministic recommendations, human review and a validated outcome. The local academic MVP combines a Java/Spring Boot modular backend, a Next.js workspace and PostgreSQL persistence. One synthetic case uses thirty evidence records and four roles. The December eighth rehearsal uses real API/UI services and four immutable image identities. It verifies actor authority, Flyway, append-only application privileges, persistence and dependency recovery. The dated functional regression records 174 backend unit, 35 PostgreSQL integration and 44 frontend tests. The owner temporarily accepts 35 High/Critical CVEs and a conservative set of 40 for these exact local images until December fifteenth at midnight Europe/Madrid. Residuals are neither repaired nor declared inexploitable. Cached scans report zero fixable High/Critical findings and zero secrets within their documented coverage. A-S3 is complete for the frozen local version; measured human narration, final recording and academic review remain pending. No AWS deployment, real data or external identity validation is claimed.
 
 ## 1 Contexto y objetivo del proyecto
 
@@ -21,7 +18,7 @@ IMPERATOR trata la trazabilidad de una decisión operativa. Los equipos suelen d
 
 El objetivo es conectar esos elementos en una aplicación local reproducible: hechos normalizados, decisión, recomendación determinista, revisión humana, historial y valor validado. El caso elegido permite comprobar el contrato de principio a fin con datos sintéticos. La utilidad se evalúa por la coherencia del recorrido y la posibilidad de reconstruirlo, sin atribuir ahorros reales a una organización.
 
-La versión revisada procede de main 30a03da. El backend, la interfaz y la persistencia ya existen; esta fase final organiza evidencias y defensa. R-20 tiene una aceptación temporal para cuatro imágenes locales concretas. AWS y la validación real de proveedores continúan bloqueados. El cierre académico requiere todavía revisión y una defensa oral medida.
+La versión funcional revisada procede de main 7cfc02e, con #96 y #100 integradas. El backend, la interfaz y la persistencia ya existen; esta fase final organiza evidencias y defensa. R-20 tiene una aceptación temporal para cuatro imágenes locales concretas. AWS y la validación real de proveedores continúan bloqueados. El cierre académico requiere todavía revisión y una defensa oral medida.
 
 ## 2 Alcance y usuarios
 
@@ -32,15 +29,10 @@ ADMIN importa y compone el caso y es el aprobador asignado en esta demostración
 Quedan fuera datos reales, exposición pública, multitenencia, nuevos casos, nuevos servicios y automatización autónoma. No se añade un sistema comercial de acceso ni se sustituye el IdP externo mediante el fixture JWT local. El adaptador de explicación puede fallar sin alterar el resultado de negocio.
 
 | Rol | Responsabilidad |
-
 | --- | --- |
-
 | ADMIN | Importación, composición y aprobación asignada |
-
 | PLATFORM_ENGINEER | Hecho de implementación |
-
 | FINANCE | Validación financiera con evidencia posterior |
-
 | AUDITOR | Consulta y reconstrucción sin escritura |
 
 ## 3 Requisitos funcionales
@@ -50,23 +42,14 @@ La matriz de requisitos enlaza cada comportamiento con pruebas o evidencias conc
 La aprobación por interfaz y los comandos de implementación/validación por API están identificados en la captura técnica. No se presenta como probado el selector UI de evidencias posteriores todavía no vinculadas. Esta distinción preserva el alcance de lo observado.
 
 | ID | Resultado requerido |
-
 | --- | --- |
-
 | RF01 | Importar hechos normalizados y conservar referencias |
-
 | RF02 | Componer una decisión trazable para el caso canónico |
-
 | RF03 | Calcular una recomendación e importe deterministas |
-
 | RF04 | Exigir revisión y autoridad humana |
-
 | RF05 | Conservar hechos ordenados del Ledger |
-
 | RF06 | Proyectar valor desde resultados validados |
-
 | RF07 | Consultar el caso en el workspace por rol |
-
 | RF08 | Explicar opcionalmente sin autoridad de negocio |
 
 ## 4 Requisitos no funcionales
@@ -78,21 +61,13 @@ Reproducibilidad significa identificar entradas, fuente, artefactos y resultados
 Los tests de interfaz con interceptores se separan del ensayo contra la API real. La disponibilidad cloud, la identidad externa y la recuperación de desastre no se infieren de un contenedor local saludable.
 
 | ID | Criterio |
-
 | --- | --- |
-
 | NFR01 | Dependencias hexagonales y dominio independiente |
-
 | NFR02 | JWT, RBAC, actor y transición fail closed |
-
 | NFR03 | Redacción de datos y ausencia de secretos |
-
 | NFR04 | Persistencia, transacciones y migración |
-
 | NFR05 | Liveness, readiness, métricas y logs acotados |
-
 | NFR06 | Imágenes endurecidas e identificables |
-
 | NFR07 | Checks de suministro y evidencia versionada |
 
 ## 5 Metodología y reducción de alcance
@@ -114,15 +89,10 @@ Para mostrar un método de presupuesto se utiliza un escenario académico explí
 No se han contratado recursos AWS en esta fase. El equipo y las herramientas existentes no se valoran como si se hubieran comprado para el proyecto. El total estimado de trabajo no equivale al importe económico simulado del caso.
 
 | Escenario académico | Horas asumidas | Coste a15 EUR/h |
-
 | --- | --- | --- |
-
 | Desarrollo | 120h | 1800 EUR |
-
 | Validación | 24h | 360 EUR |
-
 | Memoria y defensa | 24h | 360 EUR |
-
 | Total estimado | 168h | 2520 EUR |
 
 ## 7 Licencia y marco de datos
@@ -147,26 +117,19 @@ Los adaptadores GitHub/AWS son de lectura acotada. El proveedor opcional de expl
 
 El pom raíz compila producción desde backend-java y pruebas desde src/test/java. No se crea otro backend ni se reorganizan paquetes para esta entrega. frontend contiene el workspace; database/migrations contiene las migraciones; infra/docker define el runtime; docs conserva contratos, decisiones y evidencias.
 
-Java 21, Spring Boot4.1.1, Next 16.3.8 y PostgreSQL 18.6 corresponden a las fuentes verificadas. Los números son contexto de la versión, no una instrucción para actualizarlos. La configuración de npm mantiene Node 24 y npm 11. Los lockfiles y digests ayudan a identificar las entradas usadas.
+Java 21, Spring Boot 4.1.1, Next 16.4.5 y PostgreSQL 18.6 corresponden a las fuentes verificadas. Los números son contexto de la versión, no una instrucción para actualizarlos. La configuración de npm mantiene Node 24 y npm 11. Los lockfiles y digests ayudan a identificar las entradas usadas.
 
 JDBC permite controlar transacciones y SQL explícitos. La infraestructura está detrás de puertos, para que las pruebas puedan evaluar políticas e invariantes por separado. Docker concentra una reproducción local; GitHub Actions y CodeQL aportan verificación del SHA integrado.
 
 backend-python, services y otros directorios de preparación no constituyen servicios ejecutados del MVP. La guía de estructura del proyecto distingue código funcional, contratos y material auxiliar.
 
 | Ruta | Responsabilidad |
-
 | --- | --- |
-
 | backend-java | Dominio, casos de uso, puertos y adaptadores |
-
 | src/test | Tests y fixtures sintéticas |
-
 | frontend | Workspace, contratos UI y tests |
-
 | database/migrations | SQL V1 a V3 |
-
 | infra/docker | Imágenes y Compose local |
-
 | docs/tfg | Requisitos, riesgos, memoria y evidencias |
 
 ## 10 Modelo conceptual de datos
@@ -188,19 +151,12 @@ La columna metadata de Evidence es TEXT con validación mediante conversión a J
 Business Value se calcula leyendo hechos de implementación y validación. El esquema no contiene una tabla financiera paralela para inventar un resultado independiente.
 
 | Grupo físico | Contenido |
-
 | --- | --- |
-
 | evidence | Hechos normalizados y sensibilidad |
-
 | decisions | Caso, actores y revisión |
-
 | recommendations | Resultado determinista y valor estimado |
-
 | ledger_entries | Hechos ordenados y enlace anterior |
-
 | Tablas puente | Evidencias asociadas y snapshots |
-
 | V3 explicaciones | Intentos y referencias independientes |
 
 ## 12 Migraciones y privilegios
@@ -214,15 +170,10 @@ En el ensayo local se verifican SELECT e INSERT permitidos y UPDATE/DELETE deneg
 La persistencia se verifica reemplazando contenedores y conservando el volumen sintético del ensayo. El objetivo es demostrar que los hechos sobreviven al ciclo de vida de procesos, no simular una restauración de desastre físico o una operación RDS.
 
 | Versión | Propósito |
-
 | --- | --- |
-
 | V1 | Esquema inicial y restricciones |
-
 | V2 | Unicidad de case_id |
-
 | V3 | Intentos de explicación y referencias |
-
 | Verificación | Migrate, validate, no-op y privilegios |
 
 ## 13 Implementación del backend
@@ -237,7 +188,7 @@ Los repositorios JDBC realizan SQL parametrizado y los nombres de ordenación se
 
 El workspace muestra contexto, coste actual, coste proyectado, recomendación, justificación, roles y valor realizado. Los contratos de lectura se validan con esquemas TypeScript. Una explicación no disponible permanece visible como estado de proveedor; el resultado determinista sigue siendo utilizable.
 
-La captura procede del nuevo ensayo contra los contenedores reales. El token de sesión es efímero y está enmascarado. Las fechas del caso pertenecen a la fixture sintética; no son la fecha de captura. La navegación no afirma un sistema comercial de identidad o una sesión de producción.
+La captura del 8/12 procede del ensayo contra los contenedores reales. El token de sesión es efímero y está enmascarado. Las fechas del caso pertenecen a la fixture sintética; no son la fecha de captura. La navegación no afirma un sistema comercial de identidad o una sesión de producción.
 
 La aprobación se realizó por UI. Para implementación y validación se usaron comandos API autenticados y luego lecturas UI. El selector de evidencias posteriores no se presenta como demostrado para registros inicialmente no vinculados. Los tests con mocks se citan aparte del ensayo real.
 
@@ -268,19 +219,12 @@ Estas cantidades permiten probar cálculo y proyección con resultados exactos. 
 Business Value requiere un hecho de implementación y una validación posterior bajo las responsabilidades correctas. Una aprobación sin resultado no basta para afirmar valor realizado. La diferenciación entre expectativa y resultado es una de las utilidades principales del sistema.
 
 | Magnitud del caso | Valor sintético |
-
 | --- | --- |
-
 | Coste mensual actual simulado | 2340 EUR |
-
 | Coste mensual proyectado | 720 EUR |
-
 | Recuperación mensual estimada | 1620 EUR |
-
 | Anualización estimada | 19440 EUR |
-
 | Anualización validada sintética | 18960 EUR |
-
 | Variación | -480 EUR |
 
 ## 18 Autenticación y autorización
@@ -295,37 +239,33 @@ El control se complementa con redacción de Evidence según sensibilidad. Un tok
 
 ## 19 Seguridad y decisión temporal R20
 
-La aceptación del 14/10 se limita a los cuatro digests locales inspeccionados, al entorno local y a datos sintéticos. Conserva 25 CVE / 119 combinaciones de paquete y versión con la clasificación conservadora del 13/10. Caduca de forma exclusiva el 16/10/2026 a 00:00 Europe/Madrid, equivalente a 15/10/2026 22:00 UTC. No se renueva ni transfiere a imágenes futuras o de CI.
+Daniel Millan Perez ha aprobado explícitamente R-20 el 8/12 para los cuatro índices y manifiestos de plataforma conservados del 7/12. El alcance es local y con datos sintéticos. Se aceptan como riesgo condicionado 35 CVE H/C / 108 asociaciones y un conjunto conservador de 40 CVE / 193 asociaciones. Son métricas distintas. La caducidad exclusiva es 15/12/2026 00:00 Europe/Madrid (UTC+01:00), equivalente a 14/12/2026 23:00 UTC. No existe renovación ni transferencia automática a futuras imágenes o a las construidas por CI.
 
-Aceptar riesgo no corrige un componente ni demuestra inexplotabilidad. El nuevo escaneo independiente 14/10 mantiene 0 High/Critical corregibles y 0 secretos. Dos CVE conocidas de GnuTLS siguen affected sin fix y pasan de HIGH a LOW en el scanner. Se conservan 23 CVE H/C y las dos LOW dentro del mismo conjunto aprobado; no se retiran del registro aceptado.
+El reescaneo offline del 8/12 mantiene 0 H/C corregibles y 0 secretos utilizando las bases almacenadas del 7/12. No se refresca la base ni se declara que los componentes sean inexplotables. Permanecen visibles los findings Medium y el límite de cobertura nativa de Zstandard en Node. La copia Debian corregida no demuestra un backport en la copia incluida por Node.
 
-El diagnóstico inicial comparaba únicamente H/C y detectó un delta. La revisión posterior confirmó todas las identidades aprobadas, sin nuevos paquetes, versiones o CVE de alto riesgo. Se preservan ambos registros. Nuevos riesgos, fixes aplicables, cambios de configuración/digest o caducidad mantienen la obligación de detener y revisar.
+Se exige loopback, datos sintéticos, controles de usuario/red/capabilities y rechazo de entradas comprimidas o extensiones nativas no confiables. Un nuevo fix/finding, cambio de imagen, configuración, entradas o caducidad obliga a revisar antes de otra ejecución. AWS, producción, exposición pública, datos reales e imágenes futuras están excluidos.
 
-R-23 es independiente: braces permanece en el tooling, no se identificó como paquete de producción y el advisory no publica versión corregida. npm propone un cambio mayor de eslint-config-next; no se aplica ni se presenta como fix del paquete.
+R-23 conserva una decisión independiente aprobada: OPEN / DISPOSITION REVIEWED tras la retirada del advisory GHSA-vfj7-8cjw-p6xm. No se modifica braces ni se declara corregido. Se revisará ante un advisory nuevo/reinstalado, cambios en la cadena o inclusión en producción. Los registros anteriores se conservan.
 
 ## 20 Pruebas y límites de evidencia
 
-La regresión funcional conservada del 09/10 registra 174 unitarios backend, 35 integración PostgreSQL y 41 frontend aprobados. Lint, tipos, formato y build también pasan. Playwright tiene 9 casos aprobados y 6 skips intencionales; los skips no se cuentan como éxito.
+La regresión funcional del 7/12 registra 174 unitarios backend, 35 integración sobre el PostgreSQL nuevo y 44 frontend PASS. Formato, lint, tipos y build configurado pasan. Playwright conserva 9 PASS y 6 omisiones intencionales con API interceptada; no se cuentan las omisiones como éxitos ni se confunden con el ensayo real.
 
-El ensayo Docker del 14/10 se ha ejecutado de nuevo con la API real, las cuatro imágenes aceptadas, fixture local, credenciales y volumen sintéticos nuevos. No se reconstruyen imágenes ni se llama a AWS o proveedores. La fuente del helper de captura coincide byte a byte con la de la versión revisada.
+El 8/12 se ejecuta el recorrido Docker con API/UI reales, cuatro roles, las cuatro imágenes aceptadas, una base sintética nueva y credenciales efímeras. Flyway V1-V3, permisos, persistencia y recuperación pasan. Se retiran contenedores y material privado al finalizar; se conserva el volumen sintético. El clip técnico no contiene narración humana.
 
-La CI del SHA 30a03da tiene 10 checks correctos. Sus imágenes reconstruidas tienen identidades propias y no se confunden con el runtime local. El resultado CI no aprueba por sí mismo el riesgo residual ni constituye revisión académica.
+Main 7cfc02e tiene 11 checks finales correctos tras repetir el run de seguridad. El primer intento falló por un digest de descarga Jackson incorrecto; las tres respuestas verificadas posteriormente son HTTP 200 y coinciden con los hashes originales. El reintento pasa sin modificar versiones, checksums o código. Las imágenes de CI tienen identidades propias y quedan fuera de la aceptación local.
 
-El conjunto de pruebas apoya las afirmaciones dentro de sus entradas y alcance. No demuestra cumplimiento global, resistencia a cualquier atacante ni disponibilidad cloud. Los informes originales, los fallos de configuración históricos y las fechas se conservan.
-
-| Control | Resultado y fecha |
-
+| Control | Resultado / fecha |
 | --- | --- |
+| Regresión backend / integración / frontend | 174 / 35 / 44 PASS, 7/12 |
+| Playwright interceptado | 9 PASS / 6 omisiones previstas, 7/12 |
+| Guards operativos | 16 PASS, 8/12 |
+| Escaneo de cuatro IDs exactos | 0 H/C corregibles / 0 secretos; base 7/12 |
+| Runtime real | PASS, 8/12; API/UI, RBAC, Flyway, persistencia/recovery |
+| CI main 7cfc02e | 11 checks finales PASS; fallo inicial preservado |
+| Defensa humana / revisión académica | PENDING |
 
-| Unitarios / integración / frontend | 174 / 35 / 41 PASS históricos 09/10 |
-
-| Playwright | 9 PASS /6 skips intencionales |
-
-| Escaneo independiente 14/10 | 0 corregibles H/C y 0 secretos |
-
-| npm producción / tooling | 0 / 5 High R-23 |
-
-| Runtime 14/10 | API/UI real, mismos digests y datos sintéticos |
+Estas pruebas acreditan su alcance e inputs; no demuestran disponibilidad cloud, ausencia de toda vulnerabilidad ni conformidad de un IdP externo.
 
 ## 21 Persistencia y recuperación local
 
@@ -338,17 +278,11 @@ Para comprobar readiness se detiene únicamente PostgreSQL de ese ensayo aislado
 La intervención afecta solo recursos creados para esta ejecución. No se reinicializa una base normal del proyecto, no se podan imágenes ni se eliminan volúmenes previos. Estas pruebas son de recuperación local por dependencia y recreación de procesos, no de restauración cloud o desastre físico.
 
 | Situación | Observación |
-
 | --- | --- |
-
 | Estado saludable | readyz 200 / livez 200 |
-
 | PostgreSQL detenido | readyz 503 / livez 200 |
-
 | Recuperación | readyz 200 / livez 200 |
-
 | Datos conservados | 30 evidencias / 3 Ledger |
-
 | Artefactos | Mismos cuatro índices aceptados |
 
 ## 22 Instalación y preflight
@@ -357,7 +291,7 @@ La reproducción requiere Docker en modo Linux, herramientas compatibles y las c
 
 Antes de iniciar deben comprobarse fecha y caducidad de R-20, identidad de índice/plataforma/origen/capas, gates de escaneo y ausencia de secretos. El frontend se publica exclusivamente en 127.0.0.1; el emisor local no tiene puerto público. Los proveedores externos permanecen desactivados.
 
-Los secretos se generan en un directorio privado bajo build y se inyectan mediante archivos. Los tokens llegan al helper por stdin y no se imprimen ni se guardan en el informe. Los comandos genéricos de Compose delmanual técnico contienen build contexts; por eso no sustituyen el preflight revisado del ensayo.
+Los secretos se generan en un directorio privado bajo build y se inyectan mediante archivos. La clave del fixture permanece en memoria y llega por stdin; los tokens llegan al helper por stdin y no se imprimen ni se guardan en el informe. Los comandos genéricos de Compose del manual técnico contienen build contexts; por eso no sustituyen el preflight revisado del ensayo.
 
 La instalación académica usa datos sintéticos y no añade un proveedor externo. Al caducar la aceptación, los archivos de evidencia siguen siendo consultables como historia, mientras una nueva ejecución exige decisión vigente.
 
@@ -377,18 +311,13 @@ La bitácora se reconstruye a partir de registros versionados y evidencias fecha
 
 Los hitos reflejan mantenimiento acotado, separación de riesgo técnico/humano y consolidación de una defensa local. Las discrepancias de finales de línea se documentan sin alterar los bytes de evidencias aprobadas. El SHA histórico b02e3e2 y sus receipts se mantienen, aunque la entrega actual usa otra fuente documental.
 
-La planificación restante conserva dependencia de ensayo oral y revisión académica. La duración real del ensayo humano y cualquier corrección posterior se incorporarán con fecha y resultado verificables; no se sustituyen por los 720 segundos planificados del guion.
+El 8/12 se recupera CI sin cambios de versiones/hashes, se aprueban R-20 y la disposición independiente R-23 y pasa el ensayo completo de main 7cfc02e. La planificación restante conserva dependencia de ensayo oral y revisión académica. La duración real del ensayo humano y cualquier corrección posterior se incorporarán con fecha y resultado verificables; no se sustituyen por los 720 segundos planificados del guion.
 
 | Hito documentado | Resultado / siguiente evidencia |
-
 | --- | --- |
-
 | Semana 40 | Regresión local y remediación original R-17; registros01-02/10 |
-
 | Semana 41 | R-19/R-21/R-22, revisión residual, Go 1.26.9 y ensayo 09/10 |
-
 | Semana 42 | Integración main, presentación, aprobación R-20 y revalidación 14/10 |
-
 | Pendiente | Ensayo oral humano y revisión académica |
 
 ## 25 Resultados y límites
@@ -403,7 +332,7 @@ La finalización de TFG-A se declarará solo después de comprobar la Definition
 
 ## 26 Bibliografía y fuentes verificables
 
-Repositorio de implementación: https://github.com/Dmillan-dev/ImperatorProyect. Fuente revisada: 30a03dab7d26c1ddf3b30c4ea052614efe39c405. Contratos, requisitos y decisiones se encuentran en docs/tfg, docs/architecture y docs/decisions.
+Repositorio de implementación: https://github.com/Dmillan-dev/ImperatorProyect. Fuente funcional revisada: 7cfc02eb1af903450eb42d073026ee9804ce027e. Certificación actual y decisiones: docs/operations/local-certification.json, r20-decision.json y r23-disposition.json; recorrido real: docs/tfg/evidence/2026-12-08-local-certification/. Contratos, requisitos y decisiones se encuentran en docs/tfg, docs/architecture y docs/decisions.
 
 Evidencias funcionales históricas: docs/tfg/evidence/2026-10-09-gosu-security-closure. Aprobación y revalidación 14/10: docs/tfg/evidence/2026-10-14-r20-acceptance. El acta A-S3 y el JSON de decisión enlazan digests, bases de scanner y hashes.
 
@@ -413,4 +342,4 @@ BOE, Ley Orgánica 3/2018: https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673
 
 Criterios institucionales aportados: diapositivas 20260311 PI 10ª sesión, tareas 0 a 6; extracto de PLANTILLA_MemoriaProyecto. Requisitos de maquetación: Arial 11, interlineado 1,5 y 20-40 páginas sin anexos.
 
-Componentes externos: Java/OpenJDK, Spring Boot, Next.js/React, PostgreSQL/Flyway, Playwright/Vitest, Trivy/Gitleaks/CodeQL y bibliotecas delpom/lockfile. Sus licencias y versiones se verifican en los manifiestos/SBOM; no se atribuye su código al autor.
+Componentes externos: Java/OpenJDK, Spring Boot, Next.js/React, PostgreSQL/Flyway, Playwright/Vitest, Trivy/Gitleaks/CodeQL y bibliotecas del pom/lockfile. Sus licencias y versiones se verifican en los manifiestos/SBOM; no se atribuye su código al autor.

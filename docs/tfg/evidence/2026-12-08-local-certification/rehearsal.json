@@ -1,0 +1,91 @@
+{
+  "syntheticOnly": true,
+  "awsOperations": false,
+  "buildOrPull": false,
+  "productSourceSha": "7cfc02eb1af903450eb42d073026ee9804ce027e",
+  "project": "imperator-local-20261208-191451",
+  "startedUtc": "2026-12-08T19:14:51.486598+00:00",
+  "result": "PASS",
+  "images": {
+    "backend": {
+      "containerId": "768fcfba96325fc6909a55563fddf22b677d4f5172d1f24cd3e9251898587963",
+      "actualImage": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+      "state": "running",
+      "exitCode": 0
+    },
+    "frontend": {
+      "containerId": "351ecb4db36a7e7ad4693b07505a0e7268f0951933c628f2374d2b2749486d26",
+      "actualImage": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+      "state": "running",
+      "exitCode": 0
+    },
+    "postgres": {
+      "containerId": "c1c89917116b3562419f28aa8a3289b7df062bb8c51bb2b12d7e9a7778ab085a",
+      "actualImage": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+      "state": "running",
+      "exitCode": 0
+    },
+    "postgres-permissions": {
+      "containerId": "929bae03bf704b88081f2ded0424ab0bb400d48ad6466290ccab53a4e7df3e84",
+      "actualImage": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+      "state": "exited",
+      "exitCode": 0
+    },
+    "flyway-migrate": {
+      "containerId": "692bfa46f2dd2bf3521b5f34f495a7f5d63c6ce50b14f997ea4137455b1e6919",
+      "actualImage": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+      "state": "exited",
+      "exitCode": 0
+    },
+    "flyway-validate": {
+      "containerId": "9b0e3e5452a7bff1b8ccc48df80a2ce33ad5d2460ee606e3b1bb9f733e211412",
+      "actualImage": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+      "state": "exited",
+      "exitCode": 0
+    }
+  },
+  "imageIdsVerified": true,
+  "identity": {
+    "decisionId": "5cf7719e-255a-4bfc-9b2e-7cd7ad3debf4",
+    "recommendationId": "a2a88479-8635-40f6-b103-f6cb692929c4",
+    "actors": {
+      "ADMIN": "13c9314f-3a2a-4979-8055-bb9b363cff4e",
+      "PLATFORM_ENGINEER": "4f7d792a-516c-42fb-95ba-9210c440c201",
+      "FINANCE": "51a8a991-bb0a-47fb-96c9-8640abe07788",
+      "AUDITOR": "b826860b-eb2b-488a-9ded-ffb38f3d62cc"
+    }
+  },
+  "databaseChecks": [
+    "1|t",
+    "2|t",
+    "3|t",
+    "evidence|30",
+    "ledger|3",
+    "ledger_entries|t|t|f|f",
+    "recommendation_explanation_assumptions|t|t|f|f",
+    "recommendation_explanation_evidence|t|t|f|f",
+    "recommendation_explanations|t|t|f|f"
+  ],
+  "unchangedValueAfterRecreation": true,
+  "unchangedLedgerAfterRecreation": true,
+  "recovery": {
+    "healthy": {
+      "readyz": 200,
+      "livez": 200
+    },
+    "databaseStopped": {
+      "readyz": 503,
+      "livez": 200
+    },
+    "recovered": {
+      "readyz": 200,
+      "livez": 200
+    }
+  },
+  "humanDefense": false,
+  "finishedUtc": "2026-12-08T19:17:04.634843+00:00",
+  "runtimeStopped": true,
+  "privateMaterialRemoved": true,
+  "volumesDeleted": false,
+  "cleanupErrors": []
+}
