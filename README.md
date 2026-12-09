@@ -7,11 +7,11 @@
 [![Java CI](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml)
 [![Security](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml)
 
-**[Operate locally](docs/operations/README.md) · [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) · [Memory and defence](docs/tfg/A_S4_LOCAL_DEFENSE.md) · [Current status](docs/project/PROJECT_STATUS.md)**
+**[Operate locally](docs/operations/README.md) Â· [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) Â· [Memory and defence](docs/tfg/A_S4_LOCAL_DEFENSE.md) Â· [Current status](docs/project/PROJECT_STATUS.md)**
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
 
-**Current security revalidation: NO-GO.** CI identified two fixable High Debian CVEs on 9 December; the affected package versions also exist in the retained Bookworm images. Historical cached PASS/R-20 does not clear these findings. [Evidence, proposed minimal patch and readiness](docs/operations/aws-readiness.json). No additional package upgrade has been applied.
+**Current security revalidation: NO-GO.** CI identified two fixable High Debian CVEs on 9 December; the affected package versions also exist in the retained Bookworm images. Historical cached PASS/R-20 does not clear these findings. [Evidence, proposed minimal patch and readiness](docs/operations/aws-readiness.json). The owner-authorized glibc/util-linux patch is applied to the candidate; final artifact validation and risk disposition remain pending.
 
 ## Why it is useful
 
@@ -77,10 +77,10 @@ Curated synthetic evidence is deliberately public. `.gitignore` does not remove 
 
 Local: Next.js workspace, Java 21/Spring Boot modular monolith with hexagonal boundaries, PostgreSQL/JDBC/FlywayV1-V3, hardened Docker runtime.
 
-AWS target: HTTPS ALB → private ECS/Fargate tasks for frontend/backend → private RDS PostgreSQL. ECR, Secrets Manager, CloudWatch and IAM/OIDC support delivery and operations. Readiness still requires IAM/approved-plan/identity/cost review. An API Gateway/Lambda/DynamoDB rewrite is not needed to finish this MVP.
+AWS target: HTTPS ALB â†’ private ECS/Fargate tasks for frontend/backend â†’ private RDS PostgreSQL. ECR, Secrets Manager, CloudWatch and IAM/OIDC support delivery and operations. Readiness still requires IAM/approved-plan/identity/cost review. An API Gateway/Lambda/DynamoDB rewrite is not needed to finish this MVP.
 
 ## Project map
 
-`backend-java/` application · `frontend/` workspace · `database/` SQL · `src/test/` active tests · `infra/docker/` local runtime · `infra/aws/` future cloud · `scripts/` operations.
+`backend-java/` application Â· `frontend/` workspace Â· `database/` SQL Â· `src/test/` active tests Â· `infra/docker/` local runtime Â· `infra/aws/` future cloud Â· `scripts/` operations.
 
-[Backend](backend-java/README.md) · [Frontend](frontend/README.md) · [Architecture](docs/tfg/05_ARCHITECTURE.md) · [Requirements/traceability](docs/tfg/03_TRACEABILITY_MATRIX.md). Historical reports remain in `docs/tfg/evidence/`; generated `build/` and `output/` are local and ignored.
+[Backend](backend-java/README.md) Â· [Frontend](frontend/README.md) Â· [Architecture](docs/tfg/05_ARCHITECTURE.md) Â· [Requirements/traceability](docs/tfg/03_TRACEABILITY_MATRIX.md). Historical reports remain in `docs/tfg/evidence/`; generated `build/` and `output/` are local and ignored.

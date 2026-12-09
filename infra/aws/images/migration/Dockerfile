@@ -9,10 +9,10 @@ ADD --checksum=sha256:70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71
 
 # Scoped security patch; keep the pinned Flyway base unchanged.
 ADD --checksum=sha256:219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797 \
-    https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb \
+    https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb \
     /tmp/imperator-libssl3t64.deb
 ADD --checksum=sha256:675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f \
-    https://snapshot.ubuntu.com/ubuntu/20261120T000000Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb \
+    https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb \
     /tmp/imperator-openssl.deb
 ADD --checksum=sha256:8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c \
     https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar \

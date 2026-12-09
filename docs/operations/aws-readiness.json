@@ -481,11 +481,12 @@
       "mitigations": "Task definitions retain non-root users, dropped capabilities and read-only roots. Local rehearsal additionally uses no-new-privileges. These facts do not waive the zero-fixable gate or prove inexploitable."
     },
     "proposedMinimalRemediation": {
-      "applied": false,
-      "authorizationRequired": true,
+      "applied": true,
+      "authorizationRequired": false,
       "glibc": "Only installed source-family packages, 2.36-9+deb12u14 -> 2.36-9+deb12u15",
       "utilLinux": "Only installed source-family packages, 2.38.1-5+deb12u3 -> 2.38.1-5+deb12u4; preserve the bsdutils epoch",
-      "scope": "Bookworm frontend/PostgreSQL only; determine matching-package set/checksums before changes; no base/Node/PostgreSQL/Java/Spring upgrade; rebuild/regression/same-image scans required"
+      "scope": "Bookworm frontend/PostgreSQL only; determine matching-package set/checksums before changes; no base/Node/PostgreSQL/Java/Spring upgrade; rebuild/regression/same-image scans required",
+      "authorization": "Explicit owner approval on 2026-12-09: only affected Bookworm glibc/util-linux packages; stack/base versions unchanged"
     },
     "applicationCiBlock": {
       "reason": "Pinned Ubuntu libssl3 download returned digest mismatch; direct requests reproduced HTTP 502; original version/hash preserved",
@@ -495,5 +496,260 @@
     "r20Modified": false,
     "acceptedAsResidual": false,
     "automaticUpgradeApplied": false
+  },
+  "authorizedRemediation": {
+    "status": "PATCH APPLIED / FINAL SOURCE BUILD AND RISK DECISION PENDING",
+    "date": "2026-12-09",
+    "appliedPackages": [
+      {
+        "component": "frontend",
+        "base": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+        "candidate": "imperator/frontend:debian-patch-20261209",
+        "added": [],
+        "removed": [],
+        "changes": [
+          {
+            "package": "bsdutils",
+            "from": "1:2.38.1-5+deb12u3",
+            "to": "1:2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libblkid1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libc-bin",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "libc6:amd64",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "libmount1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libsmartcols1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libuuid1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "mount",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "util-linux",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "util-linux-extra",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          }
+        ]
+      },
+      {
+        "component": "postgres",
+        "base": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+        "candidate": "imperator/postgres:debian-patch-20261209",
+        "added": [],
+        "removed": [],
+        "changes": [
+          {
+            "package": "bsdutils",
+            "from": "1:2.38.1-5+deb12u3",
+            "to": "1:2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libblkid1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libc-bin",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "libc-l10n",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "libc6:amd64",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "libmount1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libsmartcols1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "libuuid1:amd64",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "locales",
+            "from": "2.36-9+deb12u14",
+            "to": "2.36-9+deb12u15"
+          },
+          {
+            "package": "mount",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "util-linux",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          },
+          {
+            "package": "util-linux-extra",
+            "from": "2.38.1-5+deb12u3",
+            "to": "2.38.1-5+deb12u4"
+          }
+        ]
+      }
+    ],
+    "preliminaryImageScans": {
+      "images": [
+        {
+          "component": "frontend",
+          "id": "sha256:6dbfdd0d4417581f62fe60d9fb7f32634667010e4fa851e1a0ccb680f47e5977",
+          "fixableHighCritical": 0,
+          "secrets": 0,
+          "targetCvesRemaining": 0,
+          "residualCves": [
+            "CVE-2023-45853",
+            "CVE-2025-69720",
+            "CVE-2026-16742",
+            "CVE-2026-41992",
+            "CVE-2026-54369",
+            "CVE-2026-9538"
+          ]
+        },
+        {
+          "component": "postgres",
+          "id": "sha256:418044d59152326e95205d547d802caac918c0990761bae61537cbd896240123",
+          "fixableHighCritical": 0,
+          "secrets": 0,
+          "targetCvesRemaining": 0,
+          "residualCves": [
+            "CVE-2023-2953",
+            "CVE-2023-45853",
+            "CVE-2025-69720",
+            "CVE-2025-7458",
+            "CVE-2026-107364",
+            "CVE-2026-112315",
+            "CVE-2026-112316",
+            "CVE-2026-112317",
+            "CVE-2026-112318",
+            "CVE-2026-112319",
+            "CVE-2026-112320",
+            "CVE-2026-112321",
+            "CVE-2026-112322",
+            "CVE-2026-112323",
+            "CVE-2026-11822",
+            "CVE-2026-11824",
+            "CVE-2026-118380",
+            "CVE-2026-119079",
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-16742",
+            "CVE-2026-41992",
+            "CVE-2026-54369",
+            "CVE-2026-6653",
+            "CVE-2026-71199",
+            "CVE-2026-71200",
+            "CVE-2026-74860",
+            "CVE-2026-86138",
+            "CVE-2026-86140",
+            "CVE-2026-86142",
+            "CVE-2026-86143",
+            "CVE-2026-86144",
+            "CVE-2026-9538"
+          ]
+        }
+      ],
+      "database": {
+        "Version": 2,
+        "NextUpdate": "2026-12-10T07:28:19.76672439Z",
+        "UpdatedAt": "2026-12-09T07:28:19.76672458Z",
+        "DownloadedAt": "2026-12-09T13:32:27.460451332Z"
+      },
+      "riskAccepted": false
+    },
+    "sourceAuthentication": {
+      "releaseSha256": "484fb8dc80e67077af2285f4b82bce868a1a0b603609bb24265e82d7820dec1f",
+      "packagesIndexSha256": "92bf210bc207ae3ec6bf1e519d577fb815ab4fdda3156391b4344ed98c0e0969",
+      "gpgvExitCode": 0,
+      "signingFingerprints": [
+        "ED541312A33F1128F10B1C6C54404762BBB6E853",
+        "B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8"
+      ]
+    },
+    "ubuntuArtifactRecovery": {
+      "scope": "URL-only repair for existing backend/migration OpenSSL bytes; versions and all four original checksums unchanged",
+      "verifiedDownloads": [
+        {
+          "url": "https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb",
+          "sha256": "d1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc",
+          "matches": true,
+          "bytes": 1907006
+        },
+        {
+          "url": "https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.30_amd64.deb",
+          "sha256": "a5b9484a287aba47096fa9ea9821c5c98cf95b8dd726786e7c3a3311fb8eb3b4",
+          "matches": true,
+          "bytes": 1185522
+        },
+        {
+          "url": "https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797",
+          "matches": true,
+          "bytes": 1945300
+        },
+        {
+          "url": "https://mirror.ucu.ac.ug/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f",
+          "matches": true,
+          "bytes": 1003702
+        }
+      ],
+      "mirror": "Ubuntu replica at mirror.ucu.ac.ug; no availability guarantee; checksum verification remains mandatory"
+    },
+    "regression": {
+      "backendUnit": 174,
+      "frontendTests": 44,
+      "frontendLint": "PASS",
+      "frontendTypes": "PASS",
+      "frontendFormat": "PASS",
+      "frontendBuild": "PASS",
+      "pythonTests": 35
+    },
+    "riskAccepted": false,
+    "r20Transferred": false,
+    "awsExecuted": false,
+    "limits": "Preliminary builds identify dirty-worktree diagnostics, not a frozen release. Final source commit/images/scans and remaining regression must be bound separately. Retained vulnerable image hold remains in force."
   }
 }

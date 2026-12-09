@@ -150,6 +150,8 @@ $securityFamilies = @{
     pam = "libpam-modules,libpam-modules-bin,libpam-runtime,libpam0g"
     zstd = "libzstd1,zstd"
     zlib = "zlib1g"
+    glibc = "libc-bin,libc-l10n,libc6,locales"
+    utilLinux = "bsdutils,libblkid1,libmount1,libsmartcols1,libuuid1,mount,util-linux,util-linux-extra"
 }
 $bookwormSecurityPackages = @()
 $bookwormSecurityFixedCves = @()
@@ -162,7 +164,12 @@ foreach ($family in $securityFamilies.Keys) {
     $bookwormSecurityPackages += @($patch.packages)
     $bookwormSecurityFixedCves += @($patch.fixedCves)
     foreach ($package in @($patch.packages)) {
-        if ($package.version -ne $patch.version -or
+        $expectedVersion = if ($family -eq "utilLinux" -and $package.package -eq "bsdutils") {
+            "1:$($patch.version)"
+        } else {
+            $patch.version
+        }
+        if ($package.version -ne $expectedVersion -or
             $package.architecture -notin @("amd64", "all") -or
             $package.sourceSha256 -notmatch "^[0-9a-f]{64}$" -or
             -not $package.sourceUrl.StartsWith("https://security.debian.org/debian-security/")) {
