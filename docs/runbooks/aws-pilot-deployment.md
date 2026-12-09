@@ -5,14 +5,21 @@ The [readiness record](../operations/aws-readiness.json) distinguishes local
 checks from live proof. No AWS account operation was executed. Local R-20
 expires 15 December 2026 00:00 Europe/Madrid and excludes AWS and new images.
 
-CI subsequently identified two fixable High CVEs: glibc CVE-2026-136270 and
-util-linux CVE-2026-53613 (12 PostgreSQL package occurrences). Retained
-Bookworm images have matching affected versions. The current local security
-gate also blocks: unchanged R-20/cached database results cannot waive known
-fixable findings. Proposed source-family patches are glibc deb12u15 and
-util-linux deb12u4, without changing base/stack versions; separate authorization
-is required. The Ubuntu libssl3 build download also needs recovery with its
-original checksum. No new package upgrade or residual acceptance was applied.
+The owner-authorized Bookworm glibc/util-linux patch is verified on the new
+frontend/PostgreSQL candidates: zero fixable H/C and zero secrets. D094 passes
+its independent no-cache rebuild after removing a timestamped install log.
+Regression passes 174 backend unit, 35 integration and 44 frontend tests;
+Flyway V1-V3 and the integration/scanned PostgreSQL ID agree. Ubuntu OpenSSL
+mirror recovery preserves all original versions/checksums.
+
+Application CI remains blocked by the same glibc CVE-2026-136270 in Ubuntu:
+backend requires libc-bin/libc6/locales 2.35-0ubuntu3.19 (Jammy); migration
+requires those packages at 2.39-0ubuntu8.13 (Noble). These six package updates
+are outside the frontend/PostgreSQL authorization and are not applied.
+[Ubuntu advisory](https://ubuntu.com/security/CVE-2026-136270).
+The retained old images also have affected versions; current local rehearsal
+stays held. Historical R-20 is unchanged and never clears new/fixable findings.
+New candidate approval and full-MVP rehearsal remain separate gates.
 
 ## Architecture and services
 

@@ -11,7 +11,7 @@
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
 
-**Current security revalidation: NO-GO.** CI identified two fixable High Debian CVEs on 9 December; the affected package versions also exist in the retained Bookworm images. Historical cached PASS/R-20 does not clear these findings. [Evidence, proposed minimal patch and readiness](docs/operations/aws-readiness.json). The owner-authorized glibc/util-linux patch is applied to the candidate; final artifact validation and risk disposition remain pending.
+**Current security revalidation: NO-GO.** The authorized Bookworm patch clears the two target CVEs in the new frontend/PostgreSQL candidates (0 fixable H/C, 0 secrets); D094 reproducibility passes. The same glibc CVE remains fixable in Ubuntu backend/migration and requires separate authorization. Historical R-20 does not cover new images. [Exact artifacts, tests and remaining patch](docs/operations/aws-readiness.json).
 
 ## Why it is useful
 
