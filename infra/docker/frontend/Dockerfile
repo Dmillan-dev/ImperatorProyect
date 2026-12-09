@@ -107,6 +107,69 @@ RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
         /tmp/imperator-zlib1g.deb \
         /var/log/dpkg.log /var/cache/ldconfig/aux-cache
 
+# Authorized Bookworm-only fixes: CVE-2026-136270 (glibc), CVE-2026-53613 (util-linux).
+ADD --checksum=sha256:3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f \
+    https://security.debian.org/debian-security/pool/updates/main/g/glibc/libc-bin_2.36-9+deb12u15_amd64.deb \
+    /tmp/imperator-libc-bin.deb
+ADD --checksum=sha256:292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064 \
+    https://security.debian.org/debian-security/pool/updates/main/g/glibc/libc6_2.36-9+deb12u15_amd64.deb \
+    /tmp/imperator-libc6.deb
+ADD --checksum=sha256:2bb15378c26a9f49594838ce8cfa060716db686ad5c2f19948544885d4c1e4f0 \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/bsdutils_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-bsdutils.deb
+ADD --checksum=sha256:20d0e4391f05a7223e446cc119ef32d5c94c8de0428ce670f46596bf21f7cc32 \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libblkid1_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-libblkid1.deb
+ADD --checksum=sha256:95d66e64efcc91e3fb727d566e6e2c5d4eff03384bf9d18ccd64b21488e4d0cb \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libmount1_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-libmount1.deb
+ADD --checksum=sha256:ddfca769625cfe74ff5f5ee7382caba0c9818e5a207b8cf36f6a242b537a806e \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libsmartcols1_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-libsmartcols1.deb
+ADD --checksum=sha256:315500f13c5e74bffd953a7aa4ee5a524dfc3e01f385556953f68eac2f5d13eb \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libuuid1_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-libuuid1.deb
+ADD --checksum=sha256:ffb73d361b2761e273051eac749c924740f5c8023d2fefa18382ebc3be05f823 \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/mount_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-mount.deb
+ADD --checksum=sha256:8ebae6da0fee123e5204defcf0726459b8b7780eebe51a2d9c0c7d7389674485 \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-util-linux.deb
+ADD --checksum=sha256:21b3b3e3cab69fa0eb0a0d7ff77845b66e0fc3aa7a685c289ad003e8077b0178 \
+    https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u4_amd64.deb \
+    /tmp/imperator-util-linux-extra.deb
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-libc6.deb /tmp/imperator-libc-bin.deb \
+        /tmp/imperator-libblkid1.deb /tmp/imperator-libmount1.deb \
+        /tmp/imperator-libsmartcols1.deb /tmp/imperator-libuuid1.deb \
+    && DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-bsdutils.deb /tmp/imperator-mount.deb \
+        /tmp/imperator-util-linux-extra.deb /tmp/imperator-util-linux.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show libc-bin)" = "2.36-9+deb12u15" \
+    && test "$(dpkg-query --showformat='${Version}' --show libc6)" = "2.36-9+deb12u15" \
+    && test "$(dpkg-query --showformat='${Version}' --show bsdutils)" = "1:2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show libblkid1)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show libmount1)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show libsmartcols1)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show libuuid1)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show mount)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show util-linux)" = "2.38.1-5+deb12u4" \
+    && test "$(dpkg-query --showformat='${Version}' --show util-linux-extra)" = "2.38.1-5+deb12u4" \
+    && dpkg --audit > /tmp/imperator-dpkg-audit \
+    && test ! -s /tmp/imperator-dpkg-audit \
+    && rm -f /tmp/imperator-dpkg-audit \
+        /tmp/imperator-libc-bin.deb \
+        /tmp/imperator-libc6.deb \
+        /tmp/imperator-bsdutils.deb \
+        /tmp/imperator-libblkid1.deb \
+        /tmp/imperator-libmount1.deb \
+        /tmp/imperator-libsmartcols1.deb \
+        /tmp/imperator-libuuid1.deb \
+        /tmp/imperator-mount.deb \
+        /tmp/imperator-util-linux.deb \
+        /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/log/alternatives.log /var/cache/ldconfig/aux-cache
+
 LABEL org.opencontainers.image.title="IMPERATOR Decision Review Workspace" \
       org.opencontainers.image.description="IMPERATOR pre-pilot Next.js runtime" \
       org.opencontainers.image.source="https://github.com/Dmillan-dev/ImperatorProyect" \
@@ -124,6 +187,10 @@ WORKDIR /app
 
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+
+# ECS/Fargate copies these directory permissions into its task-scoped volume.
+RUN chown 1000:1000 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
 
 USER 1000:1000
 

@@ -110,6 +110,14 @@ resource "aws_s3_bucket_lifecycle_configuration" "terraform_state" {
   bucket = aws_s3_bucket.terraform_state.id
 
   rule {
+    id     = "expire-private-reviewed-plans"
+    status = "Enabled"
+    filter { prefix = "approved-plans/" }
+    expiration { days = 7 }
+    noncurrent_version_expiration { noncurrent_days = 7 }
+  }
+
+  rule {
     id     = "expire-noncurrent-state"
     status = "Enabled"
 
@@ -182,7 +190,7 @@ data "aws_iam_policy_document" "build_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_owner}/${var.github_repository}:ref:refs/heads/main"]
+      values   = ["repo:${var.github_owner}/${var.github_repository}:environment:${var.environment}"]
     }
   }
 }
@@ -263,8 +271,16 @@ data "aws_iam_policy_document" "deploy" {
     ]
     resources = [
       aws_s3_bucket.terraform_state.arn,
-      "${aws_s3_bucket.terraform_state.arn}/*",
+      "${aws_s3_bucket.terraform_state.arn}/imperator/${var.environment}/terraform.tfstate",
+      "${aws_s3_bucket.terraform_state.arn}/imperator/${var.environment}/terraform.tfstate.tflock",
+      "${aws_s3_bucket.terraform_state.arn}/approved-plans/${var.environment}/*",
     ]
+  }
+
+  statement {
+    sid       = "ReadExactReviewedPlanVersion"
+    actions   = ["s3:GetObjectVersion"]
+    resources = ["${aws_s3_bucket.terraform_state.arn}/approved-plans/${var.environment}/*"]
   }
 
   statement {
@@ -282,10 +298,11 @@ data "aws_iam_policy_document" "deploy" {
     sid = "PilotInfrastructure"
     actions = [
       "acm:DescribeCertificate",
-      "budgets:CreateBudget",
-      "budgets:DeleteBudget",
-      "budgets:DescribeBudget",
       "budgets:ModifyBudget",
+      "budgets:ViewBudget",
+      "budgets:ListTagsForResource",
+      "budgets:TagResource",
+      "budgets:UntagResource",
       "cloudwatch:DeleteAlarms",
       "cloudwatch:DescribeAlarms",
       "cloudwatch:ListTagsForResource",
@@ -333,8 +350,6 @@ data "aws_iam_policy_document" "deploy" {
       "ec2:ReleaseAddress",
       "ec2:RevokeSecurityGroupEgress",
       "ec2:RevokeSecurityGroupIngress",
-      "ecs:*",
-      "elasticloadbalancing:*",
       "logs:CreateLogGroup",
       "logs:DeleteLogGroup",
       "logs:DeleteRetentionPolicy",
@@ -450,10 +465,23 @@ data "aws_iam_policy_document" "deploy" {
     }
   }
 
+  # RDS-managed owner-password creation needs these caller permissions.
+  # The deploy role cannot read credential values; execution roles do so.
+  statement {
+    sid       = "CreateRdsManagedOwnerCredential"
+    actions   = ["secretsmanager:CreateSecret", "secretsmanager:TagResource"]
+    resources = ["arn:${data.aws_partition.current.partition}:secretsmanager:${var.aws_region}:${data.aws_caller_identity.current.account_id}:secret:rds!db-*"]
+  }
+
+  statement {
+    sid       = "DescribeRegionalSecretEncryptionKeys"
+    actions   = ["kms:DescribeKey"]
+    resources = ["arn:${data.aws_partition.current.partition}:kms:${var.aws_region}:${data.aws_caller_identity.current.account_id}:key/*"]
+  }
+
   statement {
     sid = "ManagePilotRuntimeRoles"
     actions = [
-      "iam:AttachRolePolicy",
       "iam:CreateRole",
       "iam:DeleteRole",
       "iam:DeleteRolePolicy",
@@ -463,13 +491,51 @@ data "aws_iam_policy_document" "deploy" {
       "iam:ListAttachedRolePolicies",
       "iam:ListInstanceProfilesForRole",
       "iam:ListRolePolicies",
-      "iam:PassRole",
       "iam:PutRolePolicy",
       "iam:TagRole",
       "iam:UntagRole",
-      "iam:UpdateAssumeRolePolicy",
     ]
-    resources = ["arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:role/${local.name_prefix}-*"]
+    resources = local.runtime_role_arns
+
+    condition {
+      test     = "ArnEqualsIfExists"
+      variable = "iam:PermissionsBoundary"
+      values   = [aws_iam_policy.runtime_boundary.arn]
+    }
+  }
+
+  statement {
+    sid       = "RequireRuntimeBoundaryOnCreate"
+    effect    = "Deny"
+    actions   = ["iam:CreateRole"]
+    resources = local.runtime_role_arns
+    condition {
+      test     = "ArnNotEquals"
+      variable = "iam:PermissionsBoundary"
+      values   = [aws_iam_policy.runtime_boundary.arn]
+    }
+  }
+
+  statement {
+    sid       = "AttachOnlyEcsExecutionPolicy"
+    actions   = ["iam:AttachRolePolicy"]
+    resources = local.runtime_role_arns
+    condition {
+      test     = "ArnEquals"
+      variable = "iam:PolicyARN"
+      values   = ["arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"]
+    }
+  }
+
+  statement {
+    sid       = "PassOnlyRuntimeRolesToTasks"
+    actions   = ["iam:PassRole"]
+    resources = local.runtime_role_arns
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["ecs-tasks.amazonaws.com"]
+    }
   }
 
   statement {

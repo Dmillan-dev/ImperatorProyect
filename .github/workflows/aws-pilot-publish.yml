@@ -15,6 +15,7 @@ on:
 permissions:
   contents: read
   id-token: write
+  actions: read
 
 jobs:
   publish:
@@ -22,6 +23,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLISH_IMPERATOR_PILOT'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    environment: pilot
 
     steps:
       - name: Check out requested revision
@@ -39,9 +41,19 @@ jobs:
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
-          git merge-base --is-ancestor "$SOURCE_SHA" origin/main
+          test "$SOURCE_SHA" = "$GITHUB_SHA"
+
+      - name: Verify the external pilot approval protection
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/pilot"             | jq -e 'any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and (.reviewers | length) > 0) and .deployment_branch_policy.custom_branch_policies == true' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/pilot/deployment-branch-policies"             | jq -e '.branch_policies | length == 1 and .[0].name == "main" and .[0].type == "branch"' >/dev/null
 
       - name: Configure short-lived AWS credentials
+        # The environment must also be protected externally; see the runbook.
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           aws-region: ${{ vars.AWS_REGION }}
@@ -93,6 +105,29 @@ jobs:
             --tag "${prefix}/database-admin:${SOURCE_SHA}" \
             infra/docker/postgresql
 
+      - name: Scan the exact builds before publishing
+        shell: bash
+        env:
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          scanner=aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+          docker pull "$scanner"
+          mkdir -p build/aws-pilot/security
+          directory="$(pwd)/build/aws-pilot/security"
+          for image in backend frontend migration database-admin; do
+            ref="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/imperator/pilot/${image}:${SOURCE_SHA}"
+            docker image inspect "$ref" > "$directory/$image-image.json"
+            docker run --rm \
+              --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
+              --mount "type=bind,source=$directory,target=/work" \
+              "$scanner" --cache-dir /work/cache image --image-src docker \
+              --scanners vuln,secret --format json --output "/work/$image.json" "$ref"
+          done
+          python scripts/check_pilot_security.py build/aws-pilot/security
+
       - name: Publish immutable images and record digests
         shell: bash
         env:
@@ -122,6 +157,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aws-pilot-images-${{ inputs.source_sha }}
-          path: build/aws-pilot/image-manifest.json
+          path: |
+            build/aws-pilot/image-manifest.json
+            build/aws-pilot/security/*.json
           if-no-files-found: error
           retention-days: 30

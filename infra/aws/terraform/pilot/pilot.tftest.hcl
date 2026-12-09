@@ -1,4 +1,5 @@
 mock_provider "aws" {
+  override_during = plan
   mock_data "aws_availability_zones" {
     defaults = {
       names = ["eu-west-1a", "eu-west-1b", "eu-west-1c"]
@@ -87,13 +88,15 @@ run "inactive_pilot_plan" {
     migration_image_uri      = "123456789012.dkr.ecr.eu-west-1.amazonaws.com/imperator/pilot/migration@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     database_admin_image_uri = "123456789012.dkr.ecr.eu-west-1.amazonaws.com/imperator/pilot/database-admin@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
 
-    application_database_secret_arn = "arn:aws:secretsmanager:eu-west-1:123456789012:secret:imperator/pilot/database-app-Test"
+    application_database_secret_arn  = "arn:aws:secretsmanager:eu-west-1:123456789012:secret:imperator/pilot/database-app-Test"
+    runtime_permissions_boundary_arn = "arn:aws:iam::123456789012:policy/imperator-pilot-runtime-boundary"
 
     jwt_issuer_uri  = "https://identity.example.com/realms/imperator"
     jwt_jwk_set_uri = "https://identity.example.com/realms/imperator/protocol/openid-connect/certs"
 
-    bedrock_enabled  = true
-    bedrock_model_id = "eu.anthropic.claude-sonnet-test-v1:0"
+    bedrock_enabled      = true
+    aws_evidence_enabled = true
+    bedrock_model_id     = "eu.anthropic.claude-sonnet-test-v1:0"
     bedrock_invoke_resource_arns = [
       "arn:aws:bedrock:eu-west-1:123456789012:application-inference-profile/test-profile",
     ]
@@ -116,5 +119,20 @@ run "inactive_pilot_plan" {
   assert {
     condition     = aws_ecs_service.backend.network_configuration[0].assign_public_ip == false
     error_message = "Backend tasks must not receive public IP addresses."
+  }
+
+  assert {
+    condition = alltrue([for task in [aws_ecs_task_definition.backend, aws_ecs_task_definition.frontend, aws_ecs_task_definition.migration, aws_ecs_task_definition.database_permissions] :
+      length(task.volume) == 1 && alltrue([for container in jsondecode(task.container_definitions) :
+        container.readonlyRootFilesystem && container.user != "0" && container.user != "root" && !can(container.linuxParameters.tmpfs) &&
+        container.mountPoints[0].sourceVolume == "temporary" && container.mountPoints[0].containerPath == "/tmp"
+      ])
+    ])
+    error_message = "All four non-root, read-only Fargate tasks require supported writable /tmp volumes."
+  }
+
+  assert {
+    condition     = alltrue([for role in aws_iam_role.task_execution : role.permissions_boundary == var.runtime_permissions_boundary_arn]) && aws_iam_role.backend_task.permissions_boundary == var.runtime_permissions_boundary_arn
+    error_message = "Execution and application roles must retain the bootstrap-owned permissions boundary."
   }
 }

@@ -136,6 +136,15 @@ variable "application_database_secret_arn" {
   }
 }
 
+variable "runtime_permissions_boundary_arn" {
+  description = "Bootstrap-owned runtime boundary; the deployment role cannot edit or remove it."
+  type        = string
+  validation {
+    condition     = var.runtime_permissions_boundary_arn == "arn:aws:iam::${var.expected_account_id}:policy/imperator-${var.environment}-runtime-boundary"
+    error_message = "Use the exact runtime boundary output from this account's bootstrap."
+  }
+}
+
 variable "application_database_kms_key_arn" {
   description = "Optional customer-managed KMS key ARN used by the application password secret."
   type        = string
@@ -173,17 +182,24 @@ variable "jwt_jwk_set_uri" {
 variable "bedrock_enabled" {
   description = "Enable the optional audited explanation provider."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "bedrock_model_id" {
   description = "Approved Bedrock model or inference profile ID used by the application."
   type        = string
+  default     = ""
+
+  validation {
+    condition     = !var.bedrock_enabled || length(trimspace(var.bedrock_model_id)) > 0
+    error_message = "Enabled Bedrock requires an explicitly approved model/profile ID."
+  }
 }
 
 variable "bedrock_invoke_resource_arns" {
   description = "Exact model and/or inference-profile ARNs allowed for InvokeModel."
   type        = list(string)
+  default     = []
 
   validation {
     condition = (
@@ -199,7 +215,7 @@ variable "bedrock_invoke_resource_arns" {
 variable "aws_evidence_enabled" {
   description = "Enable the existing read-only AWS Evidence connector."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "database_instance_class" {

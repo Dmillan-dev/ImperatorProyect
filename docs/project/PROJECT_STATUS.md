@@ -1,8 +1,12 @@
 # IMPERATOR Project Status
 
-## Active control - 8 December 2026
+## Active control - 9 December 2026
 
 **A-S3 COMPLETE for frozen functional source `7cfc02e` and the four accepted retained image identities. A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
+
+**Current candidate image security gates PASS:** the owner-authorized Bookworm patch and the three Ubuntu glibc packages in backend/migration are verified. All four exact local images have 0 fixable H/C and 0 secrets with the 9 December database; 34 unique non-fixable H/C CVEs / 92 package occurrences remain in the Trivy inventory (not an exploitability or conservative-inventory conclusion). The Ubuntu code source `f1554c8` has 12/12 CI checks PASS, including application scanning and D094 reproducibility; frontend/PostgreSQL retain their exact verified `b6f7ef7` identities. Repeated regression: 174 unit and 35 integration tests; unchanged frontend previously passed 44 tests, lint/types/format/build. New-image Flyway migrate/validate, append-only grants, non-root/read-only backend, unauthenticated 401 and database readiness/recovery pass in an isolated synthetic smoke. This does not substitute a complete four-role API/UI rehearsal. The old retained images remain held, and R-20/R-23/historical receipts are byte-identical; no acceptance transfers. A-S4 and AWS gates remain pending. [Exact record](../operations/aws-readiness.json).
+
+[AWS readiness](../operations/aws-readiness.json) starts from merged main `f04eab2` (10 successful checks). The bounded offline candidate replaces unsupported Fargate tmpfs with task volumes/non-root permissions, disables optional providers, narrows ECS/ALB and runtime IAM, and binds separate inactive/activation approvals to private versioned plans. Local storage probes and mock/configuration tests do not close R-04, D095/D101, live networking/cost or cloud artifact certification. No account operation or risk acceptance was performed. [Operational sequence and cost assumptions](../runbooks/aws-pilot-deployment.md).
 
 [Publication security audit](../operations/publication-security-audit.json) reviews merged main `563a341`, strengthens Git/Docker exclusions, scans history and verifies that the last rehearsal has no remaining containers, networks or private fixture files. The certified source/images and R-20/R-23 decisions remain unchanged. Current public release documentation requires its own CI/review.
 

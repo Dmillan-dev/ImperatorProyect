@@ -7,9 +7,11 @@
 [![Java CI](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/java-ci.yml)
 [![Security](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml/badge.svg)](https://github.com/Dmillan-dev/ImperatorProyect/actions/workflows/security.yml)
 
-**[Operate locally](docs/operations/README.md) · [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) · [Memory and defence](docs/tfg/A_S4_LOCAL_DEFENSE.md) · [Current status](docs/project/PROJECT_STATUS.md)**
+**[Operate locally](docs/operations/README.md) Â· [Two-page guide](docs/operations/IMPERATOR_Guia_operativa_AWS.pdf) Â· [Memory and defence](docs/tfg/A_S4_LOCAL_DEFENSE.md) Â· [Current status](docs/project/PROJECT_STATUS.md)**
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
+
+**Current image security gates: PASS for the exact technical candidates.** The authorized Bookworm and Ubuntu patches leave all four scanned images with 0 fixable H/C and 0 secrets; CI image checks and D094 reproducibility pass on `f1554c8`. Residual findings still require a decision for these exact artifacts; historical R-20 does not transfer. AWS remains NO-GO. [Exact artifacts, tests and remaining gates](docs/operations/aws-readiness.json).
 
 ## Why it is useful
 
@@ -56,13 +58,14 @@ From the clean delivery checkout:
 
 The first command checks local artifacts and the owner decision. The second scans the exact images with cached Trivy databases and runs Terraform validation/mock tests with no AWS credentials, remote backend or downloads. To rehearse the real local API/UI, follow the [single operating guide](docs/operations/README.md); the command refuses to start without valid R-20 approval.
 
-## Current stage - 8 December 2026
+## Current stage - 9 December 2026
 
 - **Local version certified:** main `7cfc02e`, real API/UI rehearsal, four roles, Flyway V1-V3, append-only permissions, persistence and recovery PASS. [Exact version and artifacts](docs/operations/local-certification.json).
-- **Repository publication:** #101 merged as `563a341`; the certified functional source remains `7cfc02e`. Its evidence and accepted image identities are preserved.
+- **Repository publication:** #102 merged as `f04eab2`, with 10 successful main checks. The certified functional source remains `7cfc02e`; its evidence and accepted image identities are preserved.
 - Four retained image identities: **0 fixable H/C and 0 secrets**, with stored 7 December databases. Residuals remain visible: 35 H/C CVEs / 40 conservative, including native-runtime and Medium limitations.
 - **R-20 explicitly accepted until 15 December 2026 00:00 Europe/Madrid**, local/synthetic only; no automatic renewal or transfer. R-23 remains open with independently approved disposition.
 - **A-S3 COMPLETE for that frozen version; A-S4 PENDING; TFG-A IN PROGRESS.** The human English rehearsal, narrated recording and academic review remain. AWS deployment requires separate readiness and authorization.
+- **AWS preparation:** supported Fargate temporary volumes, optional providers off and separately reviewed saved plans are prepared locally. [Pilot prerequisites, costs and execution sequence](docs/runbooks/aws-pilot-deployment.md). Deployment remains **NO-GO** pending identity, IAM review, networking, current artifact certification and explicit approvals.
 
 ## Public repository safety
 
@@ -74,10 +77,10 @@ Curated synthetic evidence is deliberately public. `.gitignore` does not remove 
 
 Local: Next.js workspace, Java 21/Spring Boot modular monolith with hexagonal boundaries, PostgreSQL/JDBC/FlywayV1-V3, hardened Docker runtime.
 
-AWS target: HTTPS ALB → private ECS/Fargate tasks for frontend/backend → private RDS PostgreSQL. ECR, Secrets Manager, CloudWatch and IAM/OIDC support delivery and operations. Readiness still requires IAM/approved-plan/identity/cost review. An API Gateway/Lambda/DynamoDB rewrite is not needed to finish this MVP.
+AWS target: HTTPS ALB â†’ private ECS/Fargate tasks for frontend/backend â†’ private RDS PostgreSQL. ECR, Secrets Manager, CloudWatch and IAM/OIDC support delivery and operations. Readiness still requires IAM/approved-plan/identity/cost review. An API Gateway/Lambda/DynamoDB rewrite is not needed to finish this MVP.
 
 ## Project map
 
-`backend-java/` application · `frontend/` workspace · `database/` SQL · `src/test/` active tests · `infra/docker/` local runtime · `infra/aws/` future cloud · `scripts/` operations.
+`backend-java/` application Â· `frontend/` workspace Â· `database/` SQL Â· `src/test/` active tests Â· `infra/docker/` local runtime Â· `infra/aws/` future cloud Â· `scripts/` operations.
 
-[Backend](backend-java/README.md) · [Frontend](frontend/README.md) · [Architecture](docs/tfg/05_ARCHITECTURE.md) · [Requirements/traceability](docs/tfg/03_TRACEABILITY_MATRIX.md). Historical reports remain in `docs/tfg/evidence/`; generated `build/` and `output/` are local and ignored.
+[Backend](backend-java/README.md) Â· [Frontend](frontend/README.md) Â· [Architecture](docs/tfg/05_ARCHITECTURE.md) Â· [Requirements/traceability](docs/tfg/03_TRACEABILITY_MATRIX.md). Historical reports remain in `docs/tfg/evidence/`; generated `build/` and `output/` are local and ignored.

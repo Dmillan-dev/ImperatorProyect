@@ -38,8 +38,11 @@ resource "aws_ecs_task_definition" "backend" {
   network_mode             = "awsvpc"
   cpu                      = 512
   memory                   = 1024
-  execution_role_arn       = aws_iam_role.task_execution["backend"].arn
-  task_role_arn            = aws_iam_role.backend_task.arn
+  volume {
+    name = "temporary"
+  }
+  execution_role_arn = aws_iam_role.task_execution["backend"].arn
+  task_role_arn      = aws_iam_role.backend_task.arn
 
   runtime_platform {
     cpu_architecture        = "X86_64"
@@ -90,12 +93,9 @@ resource "aws_ecs_task_definition" "backend" {
     linuxParameters = {
       initProcessEnabled = true
       capabilities       = { drop = ["ALL"] }
-      tmpfs = [{
-        containerPath = "/tmp"
-        size          = 64
-        mountOptions  = ["rw", "noexec", "nosuid", "nodev"]
-      }]
     }
+
+    mountPoints = [{ sourceVolume = "temporary", containerPath = "/tmp", readOnly = false }]
 
     healthCheck = {
       command     = ["CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/8080; printf \"GET /readyz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3; head -n 1 <&3 | grep -q \" 200 \"'"]
@@ -122,8 +122,11 @@ resource "aws_ecs_task_definition" "frontend" {
   network_mode             = "awsvpc"
   cpu                      = 256
   memory                   = 512
-  execution_role_arn       = aws_iam_role.task_execution["frontend"].arn
-  task_role_arn            = aws_iam_role.frontend_task.arn
+  volume {
+    name = "temporary"
+  }
+  execution_role_arn = aws_iam_role.task_execution["frontend"].arn
+  task_role_arn      = aws_iam_role.frontend_task.arn
 
   runtime_platform {
     cpu_architecture        = "X86_64"
@@ -158,12 +161,9 @@ resource "aws_ecs_task_definition" "frontend" {
     linuxParameters = {
       initProcessEnabled = true
       capabilities       = { drop = ["ALL"] }
-      tmpfs = [{
-        containerPath = "/tmp"
-        size          = 32
-        mountOptions  = ["rw", "noexec", "nosuid", "nodev"]
-      }]
     }
+
+    mountPoints = [{ sourceVolume = "temporary", containerPath = "/tmp", readOnly = false }]
 
     healthCheck = {
       command     = ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
@@ -190,8 +190,11 @@ resource "aws_ecs_task_definition" "migration" {
   network_mode             = "awsvpc"
   cpu                      = 256
   memory                   = 512
-  execution_role_arn       = aws_iam_role.task_execution["database-job"].arn
-  task_role_arn            = aws_iam_role.database_job_task.arn
+  volume {
+    name = "temporary"
+  }
+  execution_role_arn = aws_iam_role.task_execution["database-job"].arn
+  task_role_arn      = aws_iam_role.database_job_task.arn
 
   runtime_platform {
     cpu_architecture        = "X86_64"
@@ -203,6 +206,7 @@ resource "aws_ecs_task_definition" "migration" {
     image     = var.migration_image_uri
     essential = true
     command   = ["migrate"]
+    user      = "10001:10001"
 
     readonlyRootFilesystem = true
 
@@ -221,12 +225,9 @@ resource "aws_ecs_task_definition" "migration" {
 
     linuxParameters = {
       capabilities = { drop = ["ALL"] }
-      tmpfs = [{
-        containerPath = "/tmp"
-        size          = 32
-        mountOptions  = ["rw", "noexec", "nosuid", "nodev"]
-      }]
     }
+
+    mountPoints = [{ sourceVolume = "temporary", containerPath = "/tmp", readOnly = false }]
 
     logConfiguration = {
       logDriver = "awslogs"
@@ -245,8 +246,11 @@ resource "aws_ecs_task_definition" "database_permissions" {
   network_mode             = "awsvpc"
   cpu                      = 256
   memory                   = 512
-  execution_role_arn       = aws_iam_role.task_execution["database-job"].arn
-  task_role_arn            = aws_iam_role.database_job_task.arn
+  volume {
+    name = "temporary"
+  }
+  execution_role_arn = aws_iam_role.task_execution["database-job"].arn
+  task_role_arn      = aws_iam_role.database_job_task.arn
 
   runtime_platform {
     cpu_architecture        = "X86_64"
@@ -282,12 +286,9 @@ resource "aws_ecs_task_definition" "database_permissions" {
 
     linuxParameters = {
       capabilities = { drop = ["ALL"] }
-      tmpfs = [{
-        containerPath = "/tmp"
-        size          = 16
-        mountOptions  = ["rw", "noexec", "nosuid", "nodev"]
-      }]
     }
+
+    mountPoints = [{ sourceVolume = "temporary", containerPath = "/tmp", readOnly = false }]
 
     logConfiguration = {
       logDriver = "awslogs"

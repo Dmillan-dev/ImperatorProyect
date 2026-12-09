@@ -27,3 +27,8 @@ output "ecr_repository_urls" {
   description = "Immutable application image repositories."
   value       = { for name, repository in aws_ecr_repository.application : name => repository.repository_url }
 }
+
+output "runtime_permissions_boundary_arn" {
+  description = "Protected pilot variable RUNTIME_PERMISSIONS_BOUNDARY_ARN."
+  value       = aws_iam_policy.runtime_boundary.arn
+}

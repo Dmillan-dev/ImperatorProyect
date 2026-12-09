@@ -16,17 +16,16 @@ migration_image_uri      = "000000000000.dkr.ecr.eu-west-1.amazonaws.com/imperat
 database_admin_image_uri = "000000000000.dkr.ecr.eu-west-1.amazonaws.com/imperator/pilot/database-admin@sha256:0000000000000000000000000000000000000000000000000000000000000000"
 
 application_database_secret_arn = "arn:aws:secretsmanager:eu-west-1:000000000000:secret:imperator/pilot/database-app-ReplaceMe"
+runtime_permissions_boundary_arn = "arn:aws:iam::000000000000:policy/imperator-pilot-runtime-boundary"
 
 jwt_issuer_uri  = "https://identity.example.com/realms/imperator"
 jwt_jwk_set_uri = "https://identity.example.com/realms/imperator/protocol/openid-connect/certs"
 
-bedrock_enabled  = true
-bedrock_model_id = "replace-with-approved-model-or-inference-profile-id"
-bedrock_invoke_resource_arns = [
-  "arn:aws:bedrock:eu-west-1:000000000000:application-inference-profile/replace-me",
-]
+bedrock_enabled              = false
+bedrock_model_id             = ""
+bedrock_invoke_resource_arns = []
 
-aws_evidence_enabled = true
+aws_evidence_enabled = false
 monthly_budget_usd   = 130
 budget_alert_email   = "operator@example.com"
 
