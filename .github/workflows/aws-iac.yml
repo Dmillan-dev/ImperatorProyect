@@ -8,7 +8,9 @@ on:
       - "infra/aws/terraform/**"
       - "scripts/aws_plan_receipt.py"
       - "scripts/check_pilot_security.py"
-      - "scripts/tests/test_aws*.py"
+      - "scripts/operations.py"
+      - "scripts/tfg/rehearse-local.py"
+      - "scripts/tests/test_*.py"
   push:
     branches:
       - main
@@ -18,7 +20,9 @@ on:
       - "infra/aws/terraform/**"
       - "scripts/aws_plan_receipt.py"
       - "scripts/check_pilot_security.py"
-      - "scripts/tests/test_aws*.py"
+      - "scripts/operations.py"
+      - "scripts/tfg/rehearse-local.py"
+      - "scripts/tests/test_*.py"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Test reviewed-plan substitution and expiry guards
-        run: python3 -m unittest discover -s scripts/tests -p 'test_aws*.py' -v
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 
       - name: Install checksum-pinned Terraform
         shell: bash

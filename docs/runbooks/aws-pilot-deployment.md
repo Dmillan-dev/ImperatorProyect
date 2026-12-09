@@ -5,6 +5,15 @@ The [readiness record](../operations/aws-readiness.json) distinguishes local
 checks from live proof. No AWS account operation was executed. Local R-20
 expires 15 December 2026 00:00 Europe/Madrid and excludes AWS and new images.
 
+CI subsequently identified two fixable High CVEs: glibc CVE-2026-136270 and
+util-linux CVE-2026-53613 (12 PostgreSQL package occurrences). Retained
+Bookworm images have matching affected versions. The current local security
+gate also blocks: unchanged R-20/cached database results cannot waive known
+fixable findings. Proposed source-family patches are glibc deb12u15 and
+util-linux deb12u4, without changing base/stack versions; separate authorization
+is required. The Ubuntu libssl3 build download also needs recovery with its
+original checksum. No new package upgrade or residual acceptance was applied.
+
 ## Architecture and services
 
 Browser -> Route 53 / ACM / public ALB -> private ECS/Fargate frontend and
@@ -57,6 +66,8 @@ publication exclusions. `python scripts/verify-fargate-storage.py` uses only
 retained local images, no pull/network, and removes temporary derivatives and
 containers. These are storage probes, not complete candidate builds or Fargate
 acceptance. New full builds and complete regression/security remain required.
+The operator status/rehearsal command checks known findings before it can
+create private keys or containers; an older cached PASS cannot override them.
 
 Fargate does not support `linuxParameters.tmpfs`. Tasks now mount task-scoped
 ephemeral volumes at `/tmp`. Dockerfiles declare `VOLUME /tmp`, owned by each

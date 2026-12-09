@@ -6,7 +6,7 @@
     "successful": 10
   },
   "branch": "fix/aws-pilot-readiness-20261209",
-  "offlinePreparation": "PASS / bounded configuration and storage checks",
+  "offlinePreparation": "PASS / bounded configuration and storage checks; security closure NO-GO",
   "deploymentReadiness": "NO-GO",
   "awsAccountOperationsExecuted": false,
   "publicAwsPricingRead": true,
@@ -18,7 +18,7 @@
   "historicalEvidenceByteIdentical": 1359,
   "historicalEvidenceChanged": 0,
   "checks": {
-    "pythonTests": 33,
+    "pythonTests": 35,
     "pythonFailures": 0,
     "terraformMockPlans": 4,
     "terraformFailures": 0,
@@ -104,6 +104,8 @@
     "TFG_A": "IN PROGRESS"
   },
   "remaining": [
+    "Two newly confirmed fixable High CVEs in Bookworm glibc/util-linux; separate minimal patch authorization required; cached PASS is blocked",
+    "Pinned Ubuntu OpenSSL download availability/checksum-protected application build",
     "R-04 remaining IAM global-scope exceptions, policy quotas and authorized live validation",
     "D095/D101 external Keycloak hosting/TLS/four-role matrix",
     "Dynamic endpoint/ALB CIDRs, private egress and DNS proof",
@@ -279,5 +281,219 @@
       "Retained resource costs"
     ],
     "note": "Budget model only; NAT rate and full Calculator estimate require confirmation; alerts do not cap spending"
+  },
+  "knownSecurityFindings": {
+    "date": "2026-12-09",
+    "gate": "NO-GO / KNOWN FIXABLE HIGH",
+    "hostedRun": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/48306629613",
+    "artifact": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/48306629613/artifacts/16287535134",
+    "artifactSha256": "9fc7ea557da63c4af5a7a58c8f369206fbba7adc0949918fbddc728cff24692c",
+    "hostedImageId": "sha256:98be1ab486ed183e96df0d731f78a1e553edafc47867c2482faf96cfcefd342d",
+    "hostedBuildSource": "f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (GitHub PR merge ref, not the retained local certification)",
+    "uniqueHighCriticalCves": 2,
+    "packageOccurrences": 12,
+    "secrets": 0,
+    "findings": [
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "bsdutils",
+        "version": "1:2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "libblkid1",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-136270",
+        "pkg": "libc-bin",
+        "version": "2.36-9+deb12u14",
+        "fixed": "2.36-9+deb12u15",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
+        "title": "The OUTPUT_CHARSET environment variable is not sanitized and is passed ..."
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-136270",
+        "pkg": "libc-l10n",
+        "version": "2.36-9+deb12u14",
+        "fixed": "2.36-9+deb12u15",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
+        "title": "The OUTPUT_CHARSET environment variable is not sanitized and is passed ..."
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-136270",
+        "pkg": "libc6",
+        "version": "2.36-9+deb12u14",
+        "fixed": "2.36-9+deb12u15",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
+        "title": "The OUTPUT_CHARSET environment variable is not sanitized and is passed ..."
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "libmount1",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "libsmartcols1",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "libuuid1",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-136270",
+        "pkg": "locales",
+        "version": "2.36-9+deb12u14",
+        "fixed": "2.36-9+deb12u15",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
+        "title": "The OUTPUT_CHARSET environment variable is not sanitized and is passed ..."
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "mount",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "util-linux",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      },
+      {
+        "target": "imperator/postgres:f1c98a9d14e6bcd4d58538dac62d19ff4a83fa1b (debian 12.15)",
+        "id": "CVE-2026-53613",
+        "pkg": "util-linux-extra",
+        "version": "2.38.1-5+deb12u3",
+        "fixed": "2.38.1-5+deb12u4",
+        "severity": "HIGH",
+        "status": "fixed",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-53613",
+        "title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path"
+      }
+    ],
+    "retainedImages": [
+      {
+        "component": "candidate-frontend",
+        "imageId": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+        "packages": [
+          "bsdutils\t1:2.38.1-5+deb12u3",
+          "libblkid1:amd64\t2.38.1-5+deb12u3",
+          "libc-bin\t2.36-9+deb12u14",
+          "libc-l10n\t",
+          "libc6:amd64\t2.36-9+deb12u14",
+          "libmount1:amd64\t2.38.1-5+deb12u3",
+          "libsmartcols1:amd64\t2.38.1-5+deb12u3",
+          "libuuid1:amd64\t2.38.1-5+deb12u3",
+          "locales\t",
+          "mount\t2.38.1-5+deb12u3",
+          "util-linux\t2.38.1-5+deb12u3",
+          "util-linux-extra\t2.38.1-5+deb12u3"
+        ],
+        "notInstalledMessages": [],
+        "knownFixableHighCritical": true,
+        "assessment": "Installed package versions match the affected Bookworm source versions confirmed by Debian; not a fresh local image scan"
+      },
+      {
+        "component": "candidate-postgres",
+        "imageId": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+        "packages": [
+          "bsdutils\t1:2.38.1-5+deb12u3",
+          "libblkid1:amd64\t2.38.1-5+deb12u3",
+          "libc-bin\t2.36-9+deb12u14",
+          "libc-l10n\t2.36-9+deb12u14",
+          "libc6:amd64\t2.36-9+deb12u14",
+          "libmount1:amd64\t2.38.1-5+deb12u3",
+          "libsmartcols1:amd64\t2.38.1-5+deb12u3",
+          "libuuid1:amd64\t2.38.1-5+deb12u3",
+          "locales\t2.36-9+deb12u14",
+          "mount\t2.38.1-5+deb12u3",
+          "util-linux\t2.38.1-5+deb12u3",
+          "util-linux-extra\t2.38.1-5+deb12u3"
+        ],
+        "notInstalledMessages": [],
+        "knownFixableHighCritical": true,
+        "assessment": "Installed package versions match the affected Bookworm source versions confirmed by Debian; not a fresh local image scan"
+      }
+    ],
+    "officialSources": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+      "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+    ],
+    "reachabilityReview": {
+      "glibc": "Escalation requires attacker-controlled environment and execution of privileged setuid programs; this is not evidence of remote exploitation of IMPERATOR.",
+      "utilLinux": "The advisory concerns authorized non-root mounts combined with a writable ancestor of the configured target; no such business path is implemented.",
+      "mitigations": "Task definitions retain non-root users, dropped capabilities and read-only roots. Local rehearsal additionally uses no-new-privileges. These facts do not waive the zero-fixable gate or prove inexploitable."
+    },
+    "proposedMinimalRemediation": {
+      "applied": false,
+      "authorizationRequired": true,
+      "glibc": "Only installed source-family packages, 2.36-9+deb12u14 -> 2.36-9+deb12u15",
+      "utilLinux": "Only installed source-family packages, 2.38.1-5+deb12u3 -> 2.38.1-5+deb12u4; preserve the bsdutils epoch",
+      "scope": "Bookworm frontend/PostgreSQL only; determine matching-package set/checksums before changes; no base/Node/PostgreSQL/Java/Spring upgrade; rebuild/regression/same-image scans required"
+    },
+    "applicationCiBlock": {
+      "reason": "Pinned Ubuntu libssl3 download returned digest mismatch; direct requests reproduced HTTP 502; original version/hash preserved",
+      "expectedSha256": "d1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc",
+      "rerunsRequested": 1
+    },
+    "r20Modified": false,
+    "acceptedAsResidual": false,
+    "automaticUpgradeApplied": false
   }
 }

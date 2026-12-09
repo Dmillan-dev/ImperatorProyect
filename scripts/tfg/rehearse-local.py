@@ -14,7 +14,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from operations import DEFAULT_DECISION, IMAGES, decision_gate, image_gate, load, scan_offline
+from operations import DEFAULT_DECISION, IMAGES, decision_gate, image_gate, known_security_gate, load, scan_offline
 
 
 def require(condition, message):
@@ -28,7 +28,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=3108)
     args = parser.parse_args(argv)
     images = load(IMAGES)
-    errors = decision_gate(load(args.decision), images)
+    errors = decision_gate(load(args.decision), images) + known_security_gate(images)
     if errors:
         print("STOP: " + "; ".join(errors), file=sys.stderr)
         return 2
@@ -45,7 +45,7 @@ def main(argv=None):
     if not node or not subprocess.check_output([node, "--version"], text=True).startswith("v24."):
         raise RuntimeError("Node24 must already be installed locally")
     scan_offline(images, ROOT / "build/offline-operations")
-    require(not decision_gate(load(args.decision), images), "R-20 no longer valid after scanning")
+    require(not decision_gate(load(args.decision), images) and not known_security_gate(images), "R-20/security gate no longer satisfied after scanning")
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding, rsa

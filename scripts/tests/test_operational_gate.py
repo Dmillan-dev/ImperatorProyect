@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from operations import decision_gate
+from operations import decision_gate, known_security_gate
 
 NOW = dt.datetime(2026, 12, 8, 12, tzinfo=dt.timezone.utc)
 IMAGES = [{"id": "sha256:" + str(i)*64, "platformManifest": "sha256:" + str(i+4)*64} for i in range(4)]
@@ -89,6 +89,24 @@ class DecisionGateTest(unittest.TestCase):
             path = Path(directory)/"decision.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(module, "image_gate") as docker, patch("builtins.print"):
+                self.assertEqual(2, module.main(["--decision", str(path)]))
+                docker.assert_not_called()
+
+    def test_known_fixable_findings_block_only_the_affected_ids(self):
+        record = {"knownSecurityFindings": {"retainedImages": [
+            {"imageId": IMAGES[0]["id"], "component": "frontend", "knownFixableHighCritical": True}
+        ]}}
+        self.assertTrue(known_security_gate(IMAGES, record))
+        self.assertEqual([], known_security_gate([dict(IMAGES[0], id="different")], record))
+
+    def test_known_findings_stop_rehearsal_before_docker_or_keys(self):
+        spec = importlib.util.spec_from_file_location("local_rehearsal_hold", ROOT / "scripts/tfg/rehearse-local.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory(dir=ROOT/"build") as directory:
+            path = Path(directory)/"decision.json"
+            path.write_text(json.dumps(approved()), encoding="utf-8")
+            with patch.object(module, "known_security_gate", return_value=["Known fixable finding"]), patch.object(module, "image_gate") as docker, patch("builtins.print"):
                 self.assertEqual(2, module.main(["--decision", str(path)]))
                 docker.assert_not_called()
 

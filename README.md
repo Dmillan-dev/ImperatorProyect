@@ -11,6 +11,8 @@
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
 
+**Current security revalidation: NO-GO.** CI identified two fixable High Debian CVEs on 9 December; the affected package versions also exist in the retained Bookworm images. Historical cached PASS/R-20 does not clear these findings. [Evidence, proposed minimal patch and readiness](docs/operations/aws-readiness.json). No additional package upgrade has been applied.
+
 ## Why it is useful
 
 | User | Result |

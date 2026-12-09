@@ -81,11 +81,23 @@ def image_gate(images: list) -> tuple[list, list]:
     return present, errors
 
 
+def known_security_gate(images: list, record=None) -> list[str]:
+    """A historical acceptance/cached scan cannot clear known fixable findings."""
+    path = ROOT / "docs/operations/aws-readiness.json"
+    if record is None:
+        record = load(path) if path.is_file() else {}
+    expected_ids = {image["id"] for image in images}
+    affected = [row for row in record.get("knownSecurityFindings", {}).get("retainedImages", [])
+                if row.get("imageId") in expected_ids and row.get("knownFixableHighCritical") is True]
+    return ["Known fixable High/Critical findings affect retained " + row["component"] +
+            "; historical R-20/cached DB results do not clear them" for row in affected]
+
+
 def status(decision_path: Path) -> dict:
     images = load(IMAGES)
     decision = load(decision_path)
     present, image_errors = image_gate(images)
-    errors = decision_gate(decision, images) + image_errors
+    errors = decision_gate(decision, images) + known_security_gate(images) + image_errors
     return {"scope": "LOCAL / OFFLINE", "imagesPresent": len(present), "images": present,
             "localRehearsalAuthorized": not errors, "blockers": errors,
             "awsDeploymentAuthorized": False, "awsBlockers": ["R-04 IAM scope", "R-05 reviewed-plan binding", "D101/D095 identity", "Account/region/cost/apply approval"],
@@ -94,6 +106,9 @@ def status(decision_path: Path) -> dict:
 
 def scan_offline(images: list, report: Path) -> dict:
     """Use a locally stored scanner and DB only; never refresh or contact a registry."""
+    known_errors = known_security_gate(images)
+    if known_errors:
+        raise RuntimeError("; ".join(known_errors))
     common = Path(subprocess.check_output(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True).strip())
     if not common.is_absolute():
         common = (ROOT / common).resolve()
