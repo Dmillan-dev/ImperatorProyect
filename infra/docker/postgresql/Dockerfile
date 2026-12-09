@@ -190,7 +190,7 @@ RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
         /tmp/imperator-libuuid1.deb \
         /tmp/imperator-mount.deb \
         /tmp/imperator-util-linux.deb \
-        /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+        /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/log/alternatives.log /var/cache/ldconfig/aux-cache
 
 LABEL org.opencontainers.image.title="IMPERATOR PostgreSQL Runtime" \
       org.opencontainers.image.description="PostgreSQL 18.6 with rebuilt gosu and a pinned Debian security patch" \

@@ -168,7 +168,7 @@ RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
         /tmp/imperator-libuuid1.deb \
         /tmp/imperator-mount.deb \
         /tmp/imperator-util-linux.deb \
-        /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+        /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/log/alternatives.log /var/cache/ldconfig/aux-cache
 
 LABEL org.opencontainers.image.title="IMPERATOR Decision Review Workspace" \
       org.opencontainers.image.description="IMPERATOR pre-pilot Next.js runtime" \
