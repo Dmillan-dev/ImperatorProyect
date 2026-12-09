@@ -103,10 +103,11 @@ class DecisionGateTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("local_rehearsal_hold", ROOT / "scripts/tfg/rehearse-local.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        (ROOT / "build").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/"build") as directory:
             path = Path(directory)/"decision.json"
             path.write_text(json.dumps(approved()), encoding="utf-8")
-            with patch.object(module, "known_security_gate", return_value=["Known fixable finding"]), patch.object(module, "image_gate") as docker, patch("builtins.print"):
+            with patch.object(module, "decision_gate", return_value=[]), patch.object(module, "known_security_gate", return_value=["Known fixable finding"]), patch.object(module, "image_gate") as docker, patch("builtins.print"):
                 self.assertEqual(2, module.main(["--decision", str(path)]))
                 docker.assert_not_called()
 
