@@ -2,6 +2,26 @@
 
 FROM flyway/flyway:13.7.0@sha256:e613cab576abcaf09d64b652fbd5e6fd6df9057e0933a35d508e793caf91352a
 
+# CVE-2026-136270: owner-authorized patch of these three installed glibc packages only.
+ADD --checksum=sha256:e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.39-0ubuntu8.13_amd64.deb \
+    /tmp/imperator-libc6.deb
+ADD --checksum=sha256:12b06e00f91375635149b5f6a20da4bb85da6f916a57128dbb429653764fb18b \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.39-0ubuntu8.13_amd64.deb \
+    /tmp/imperator-libc-bin.deb
+ADD --checksum=sha256:235236bc5c63de7e79a1ae940a808b3e3418ea631fb9ecbe8dab7358965e64aa \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.39-0ubuntu8.13_all.deb \
+    /tmp/imperator-locales.deb
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-libc6.deb /tmp/imperator-libc-bin.deb /tmp/imperator-locales.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show libc6)" = "2.39-0ubuntu8.13" \
+    && test "$(dpkg-query --showformat='${Version}' --show libc-bin)" = "2.39-0ubuntu8.13" \
+    && test "$(dpkg-query --showformat='${Version}' --show locales)" = "2.39-0ubuntu8.13" \
+    && test -z "$(dpkg --audit)" \
+    && rm -f /tmp/imperator-libc6.deb /tmp/imperator-libc-bin.deb /tmp/imperator-locales.deb \
+        /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
 # CVE-2026-111497: patch only the installed Brotli runtime library.
 ADD --checksum=sha256:70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71ac61de \
     https://security.ubuntu.com/ubuntu/pool/main/b/brotli/libbrotli1_1.1.0-2ubuntu0.1_amd64.deb \

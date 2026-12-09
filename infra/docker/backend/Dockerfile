@@ -20,6 +20,26 @@ RUN sed -i 's/\r$//' mvnw \
 
 FROM eclipse-temurin:21-jre-jammy@sha256:e9aaf73145bbd1f9f6ec7f6867dd75a44f34b1a6c32a813504bf4129be2d09d7 AS runtime
 
+# CVE-2026-136270: owner-authorized patch of these three installed glibc packages only.
+ADD --checksum=sha256:9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb \
+    /tmp/imperator-libc6.deb
+ADD --checksum=sha256:5b5178221c28a21b9b9a5e7e2c0f47b09c616bd7a66890a472397e2c6e1586b5 \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.35-0ubuntu3.19_amd64.deb \
+    /tmp/imperator-libc-bin.deb
+ADD --checksum=sha256:cb6b1c892b9df76ba6dc4676b87d70bc48d84021f20be7816146064d62f12702 \
+    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.35-0ubuntu3.19_all.deb \
+    /tmp/imperator-locales.deb
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
+        /tmp/imperator-libc6.deb /tmp/imperator-libc-bin.deb /tmp/imperator-locales.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show libc6)" = "2.35-0ubuntu3.19" \
+    && test "$(dpkg-query --showformat='${Version}' --show libc-bin)" = "2.35-0ubuntu3.19" \
+    && test "$(dpkg-query --showformat='${Version}' --show locales)" = "2.35-0ubuntu3.19" \
+    && test -z "$(dpkg --audit)" \
+    && rm -f /tmp/imperator-libc6.deb /tmp/imperator-libc-bin.deb /tmp/imperator-locales.deb \
+        /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
 # CVE-2026-111497: patch only the installed Brotli runtime library.
 ADD --checksum=sha256:908295e77a65219a62114c3c79690a3c99712274d1317c3ba47ffa2f8ea52ca5 \
     https://security.ubuntu.com/ubuntu/pool/main/b/brotli/libbrotli1_1.0.9-2ubuntu0.1_amd64.deb \
