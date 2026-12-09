@@ -70,6 +70,10 @@ RUN rm -f \
     && /flyway/flyway -v \
     && chmod 0555 /opt/imperator/entrypoint.sh \
     && chmod -R a-w /flyway/sql
+# ECS/Fargate copies these directory permissions into its task-scoped volume.
+RUN chown 10001:10001 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
+
 USER 10001:10001
 
 ENTRYPOINT ["/opt/imperator/entrypoint.sh"]

@@ -4,13 +4,21 @@ on:
   pull_request:
     paths:
       - ".github/workflows/aws-iac.yml"
+      - ".github/workflows/aws-pilot-*.yml"
       - "infra/aws/terraform/**"
+      - "scripts/aws_plan_receipt.py"
+      - "scripts/check_pilot_security.py"
+      - "scripts/tests/test_aws*.py"
   push:
     branches:
       - main
     paths:
       - ".github/workflows/aws-iac.yml"
+      - ".github/workflows/aws-pilot-*.yml"
       - "infra/aws/terraform/**"
+      - "scripts/aws_plan_receipt.py"
+      - "scripts/check_pilot_security.py"
+      - "scripts/tests/test_aws*.py"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +38,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Test reviewed-plan substitution and expiry guards
+        run: python3 -m unittest discover -s scripts/tests -p 'test_aws*.py' -v
 
       - name: Install checksum-pinned Terraform
         shell: bash

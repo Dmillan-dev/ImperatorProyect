@@ -1,0 +1,283 @@
+{
+  "checkedDate": "2026-12-09",
+  "baseMainSha": "f04eab235015e6dd2338a706d3fcb09bccd4f62a",
+  "baseMainChecks": {
+    "completed": 10,
+    "successful": 10
+  },
+  "branch": "fix/aws-pilot-readiness-20261209",
+  "offlinePreparation": "PASS / bounded configuration and storage checks",
+  "deploymentReadiness": "NO-GO",
+  "awsAccountOperationsExecuted": false,
+  "publicAwsPricingRead": true,
+  "remoteBackendInitialized": false,
+  "livePlanOrApplyExecuted": false,
+  "localCertificationUnchanged": true,
+  "r20Unchanged": true,
+  "r23Unchanged": true,
+  "historicalEvidenceByteIdentical": 1359,
+  "historicalEvidenceChanged": 0,
+  "checks": {
+    "pythonTests": 33,
+    "pythonFailures": 0,
+    "terraformMockPlans": 4,
+    "terraformFailures": 0,
+    "terraformVersion": "1.16.3",
+    "awsProviderVersion": "6.65.0",
+    "terraformMirrorOnly": true,
+    "actionlintVersion": "1.7.12",
+    "actionlintExitCode": 0,
+    "storage": {
+      "scope": "LOCAL STORAGE PROBES ONLY",
+      "awsExecuted": false,
+      "fullCandidateBuild": false,
+      "retainedImagesUnchanged": true,
+      "probes": [
+        {
+          "component": "candidate-backend",
+          "baseId": "sha256:1de68d8ccd597d11cf83549c542fd79f0dff54596c4859f53a9d1cb0b195f3ee",
+          "user": "10001:10001",
+          "rootReadOnly": true,
+          "tmpMode": "0700",
+          "tmpWritable": true,
+          "result": "PASS"
+        },
+        {
+          "component": "candidate-frontend",
+          "baseId": "sha256:3f2894adcc134a20af19dffde8c9f7bd0fa1081b1b9e34bd3c3188b3431bef88",
+          "user": "1000:1000",
+          "rootReadOnly": true,
+          "tmpMode": "0700",
+          "tmpWritable": true,
+          "result": "PASS"
+        },
+        {
+          "component": "candidate-migration",
+          "baseId": "sha256:cb87d9906327e7670108363308994894687ab6ec1b87a7821d0f60f99c280325",
+          "user": "10001:10001",
+          "rootReadOnly": true,
+          "tmpMode": "0700",
+          "tmpWritable": true,
+          "result": "PASS"
+        },
+        {
+          "component": "candidate-postgres",
+          "baseId": "sha256:41d22b6262bdbe98e0d3ded1d8469b8f97cd3db80ff0473a726633383fcc2412",
+          "user": "999:999",
+          "rootReadOnly": true,
+          "tmpMode": "0700",
+          "tmpWritable": true,
+          "result": "PASS"
+        }
+      ]
+    },
+    "sourceTrivy": {
+      "version": "0.74.0",
+      "scanners": [
+        "misconfig",
+        "secret"
+      ],
+      "network": "none",
+      "highCriticalFindings": 0,
+      "limits": [
+        "Embedded checks, not refreshed policy bundle",
+        "Dockerfile.dockerignore files produced parser errors; ignore rules are independently tested",
+        "No full new-image build or vulnerability scan claimed"
+      ]
+    },
+    "publicationSecretScan": {
+      "tool": "Gitleaks 8.30.1",
+      "scope": "Complete staged publication snapshot, about 159.8 MB",
+      "findings": 0
+    }
+  },
+  "controls": {
+    "Fargate": "Four task volumes /tmp; image-declared UID-owned 0700 directories; root read-only; non-root; local storage probes only",
+    "storageDifference": "Disk-backed shared task ephemeral capacity; no per-mount RAM bound or noexec/nosuid/nodev equivalence",
+    "optionalProviders": "Default off in pilot and bootstrap permissions boundary",
+    "R04": "HARDENED / REVIEW REQUIRED: ECS and ALB action/resource scopes, six exact runtime roles, restricted PassRole and boundary; existing global EC2/KMS/RDS/etc scopes still need exception review and Access Analyzer; added scoped RDS-managed secret creation caller permissions without credential reads; corrected Budgets API-to-IAM action mapping",
+    "R05": "IMPLEMENTED OFFLINE / HOSTED PROOF REQUIRED: pilot environment checks; separate private versioned inactive and activation plans; exact hashes/revisions/variables/run binding; six-hour expiry; no replan in apply jobs",
+    "R20": "Local/synthetic only until 2026-12-15T00:00:00+01:00; excludes AWS and new images",
+    "R23": "OPEN / DISPOSITION REVIEWED, unchanged",
+    "A_S3": "COMPLETE only for frozen local source 7cfc02e and retained artifacts",
+    "A_S4": "PENDING human English narration/recording and academic review",
+    "TFG_A": "IN PROGRESS"
+  },
+  "remaining": [
+    "R-04 remaining IAM global-scope exceptions, policy quotas and authorized live validation",
+    "D095/D101 external Keycloak hosting/TLS/four-role matrix",
+    "Dynamic endpoint/ALB CIDRs, private egress and DNS proof",
+    "Regional RDS engine/class availability and quotas",
+    "Protected GitHub reviewers/main-only policy and hosted approved-plan proof",
+    "Complete new-image build/regression/fresh exact scans and cloud-specific residual-risk decision",
+    "Identity hosting and measured traffic cost, Calculator approval and separate operational authorization",
+    "Human A-S4 closure"
+  ],
+  "cost": {
+    "currency": "USD",
+    "region": "eu-west-1",
+    "sources": [
+      {
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/eu-west-1/index.json",
+        "publicationDate": "2026-11-25T15:02:50Z",
+        "prices": [
+          {
+            "sku": "3N9FHWEQ6PQF335G",
+            "usage": "EU-Fargate-EphemeralStorage-GB-Hours",
+            "instance": null,
+            "description": "AWS Fargate - Ephemeral Storage - EU (Ireland)",
+            "unit": "GB-Hours",
+            "USD": "0.0001220000"
+          },
+          {
+            "sku": "K4EXFQ5YFQCP98EN",
+            "usage": "EU-Fargate-vCPU-Hours:perCPU",
+            "instance": null,
+            "description": "AWS Fargate - vCPU  - EU (Ireland)",
+            "unit": "hours",
+            "USD": "0.0404800000"
+          },
+          {
+            "sku": "UP5ETC3QSW2QZGEY",
+            "usage": "EU-Fargate-GB-Hours",
+            "instance": null,
+            "description": "AWS Fargate - Memory  - EU (Ireland)",
+            "unit": "hours",
+            "USD": "0.0044450000"
+          }
+        ]
+      },
+      {
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/eu-west-1/index.json",
+        "publicationDate": "2026-12-08T22:10:40Z",
+        "prices": [
+          {
+            "sku": "YMX8EU2MHV3VCRA3",
+            "usage": "EU-UnusedBox:db.t4g.micro",
+            "instance": "db.t4g.micro",
+            "description": "$ 0.017 per RDS db.t4g.micro Single-AZ unused capacity reservation hour (or partial hour) for PostgreSQL",
+            "unit": "Hrs",
+            "USD": "0.0170000000"
+          },
+          {
+            "sku": "S32D6FQC3879C222",
+            "usage": "EU-RDS:GP3-Storage",
+            "instance": null,
+            "description": "$0.127 per GB-month of provisioned GP3 storage running PostgreSQL",
+            "unit": "GB-Mo",
+            "USD": "0.1270000000"
+          },
+          {
+            "sku": "M4GMEFVGGWNKH9B6",
+            "usage": "EU-InstanceUsage:db.t4g.micro",
+            "instance": "db.t4g.micro",
+            "description": "$ 0.017 per RDS db.t4g.micro Single-AZ instance hour (or partial hour) running PostgreSQL",
+            "unit": "Hrs",
+            "USD": "0.0170000000"
+          }
+        ]
+      },
+      {
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/eu-west-1/index.json",
+        "publicationDate": "2026-12-04T19:25:21Z",
+        "prices": [
+          {
+            "usage": "EU-PublicIPv4:IdleAddress",
+            "unit": "Hrs",
+            "USD": "0.0050000000",
+            "description": "$0.005 per Idle public IPv4 address per hour"
+          },
+          {
+            "usage": "EU-PublicIPv4:InUseAddress",
+            "unit": "Hrs",
+            "USD": "0.0050000000",
+            "description": "$0.005 per In-use public IPv4 address per hour"
+          },
+          {
+            "usage": "EU-PublicIPv4:ContiguousBlock",
+            "unit": "Hrs",
+            "USD": "0.0080000000",
+            "description": "$0.008 per hour per IPv4 address in contiguous IPv4 block"
+          }
+        ]
+      },
+      {
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/eu-west-1/index.json",
+        "publicationDate": "2026-11-25T18:58:32Z",
+        "prices": [
+          {
+            "sku": "X2ZVYJYXHU7M3G46",
+            "usage": "EU-Outposts-LoadBalancerUsage",
+            "instance": null,
+            "description": "$0.0252 per Hrs for Outposts-LoadBalancerUsage:LoadBalancing:Application in EU (Ireland)",
+            "unit": "Hrs",
+            "USD": "0.0252000000"
+          },
+          {
+            "sku": "T29JAP5UEZ7HXAM7",
+            "usage": "EU-LoadBalancerUsage",
+            "instance": null,
+            "description": "$0.0252 per Application LoadBalancer-hour (or partial hour)",
+            "unit": "Hrs",
+            "USD": "0.0252000000"
+          },
+          {
+            "sku": "MCG5CTS6HY3Z2T63",
+            "usage": "EU-ReservedLCUUsage",
+            "instance": null,
+            "description": "$0.008 per reserved Application load balancer capacity unit-hour",
+            "unit": "ReservedLCU-Hr",
+            "USD": "0.0080000000"
+          },
+          {
+            "sku": "ERNYNT4W2KCCUT7D",
+            "usage": "EU-Outposts-LCUUsage",
+            "instance": null,
+            "description": "$0.0 per LCU-Hrs for Outposts-LCUUsage:LoadBalancing:Application in EU (Ireland)",
+            "unit": "LCU-Hrs",
+            "USD": "0.0000000000"
+          },
+          {
+            "sku": "YE8QE7GMG9794PDX",
+            "usage": "EU-LCUUsage",
+            "instance": null,
+            "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+            "unit": "LCU-Hrs",
+            "USD": "0.0080000000"
+          },
+          {
+            "sku": "YCS3FNXJKNW68VN4",
+            "usage": "EU-TS-LoadBalancerUsage",
+            "instance": null,
+            "description": "$0.0056 per associated Application load balancer Trust Store unit-hour ",
+            "unit": "Hrs",
+            "USD": "0.0056000000"
+          }
+        ]
+      }
+    ],
+    "natHourlyAssumption": 0.048,
+    "natSource": "https://natiffy.com/nat-gateway-pricing/",
+    "monthlyHours": 730,
+    "principalSubtotal": {
+      "4h": 0.61,
+      "24h": 3.69,
+      "730h": 112.21
+    },
+    "workingEnvelope": {
+      "4h": "2-5",
+      "24h": "6-12",
+      "730h": "125-160"
+    },
+    "approved": false,
+    "exclusions": [
+      "Keycloak hosting",
+      "Domain registration",
+      "Tax/support",
+      "High traffic/cross-AZ processing",
+      "Surplus database CPU",
+      "Retained resource costs"
+    ],
+    "note": "Budget model only; NAT rate and full Calculator estimate require confirmation; alerts do not cap spending"
+  }
+}

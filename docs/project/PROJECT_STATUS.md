@@ -1,8 +1,10 @@
 # IMPERATOR Project Status
 
-## Active control - 8 December 2026
+## Active control - 9 December 2026
 
 **A-S3 COMPLETE for frozen functional source `7cfc02e` and the four accepted retained image identities. A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
+
+[AWS readiness](../operations/aws-readiness.json) starts from merged main `f04eab2` (10 successful checks). The bounded offline candidate replaces unsupported Fargate tmpfs with task volumes/non-root permissions, disables optional providers, narrows ECS/ALB and runtime IAM, and binds separate inactive/activation approvals to private versioned plans. Local storage probes and mock/configuration tests do not close R-04, D095/D101, live networking/cost or cloud artifact certification. No account operation or risk acceptance was performed. [Operational sequence and cost assumptions](../runbooks/aws-pilot-deployment.md).
 
 [Publication security audit](../operations/publication-security-audit.json) reviews merged main `563a341`, strengthens Git/Docker exclusions, scans history and verifies that the last rehearsal has no remaining containers, networks or private fixture files. The certified source/images and R-20/R-23 decisions remain unchanged. Current public release documentation requires its own CI/review.
 

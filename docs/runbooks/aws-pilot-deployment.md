@@ -1,137 +1,161 @@
-# AWS Pilot Deployment Runbook
+# IMPERATOR AWS pilot: prepare, review, operate
 
-Status: **PREPARED / EXECUTION BLOCKED BY D095, COST APPROVAL AND AWS ACCESS**
+**9 December 2026 — OFFLINE PREPARATION / DEPLOYMENT NO-GO.**
+The [readiness record](../operations/aws-readiness.json) distinguishes local
+checks from live proof. No AWS account operation was executed. Local R-20
+expires 15 December 2026 00:00 Europe/Madrid and excludes AWS and new images.
 
-## 1. Freeze The Inputs
+## Architecture and services
 
-Do not continue until these values are reviewed:
+Browser -> Route 53 / ACM / public ALB -> private ECS/Fargate frontend and
+backend -> private Single-AZ RDS PostgreSQL 18.6. Four ECR repositories hold
+two service images and two one-shot job images. The PostgreSQL image supplies
+the permissions job; it does not host the database in AWS.
 
-- dedicated sandbox AWS account ID and one Region, initially `eu-west-1`;
-- public Route 53 zone, final hostname and validated same-Region ACM certificate;
-- D095-approved Keycloak issuer and JWKS HTTPS URIs;
-- approved Bedrock model or application inference profile and exact invoke ARNs;
-- monthly Pricing Calculator estimate, budget and notification address;
-- final-snapshot choice and synthetic-data confirmation.
+The design also uses VPC/subnets/security groups/one NAT, IAM/OIDC, Secrets
+Manager, KMS, S3 state/audit storage, CloudWatch, CloudTrail, SNS and AWS Budgets.
+It is a disposable synthetic pilot, not production HA. Bedrock and AWS evidence
+default to **off**, including IAM policies. Enabling them requires separate
+approval in both bootstrap boundary and pilot.
 
-Install AWS CLI v2 and Terraform `1.16.3`. Use an authorized short-lived local
-identity for bootstrap only. Never place AWS keys or password values in a
-`.tfvars` file, shell history, GitHub variable or workflow log.
+## Open prerequisites
 
-## 2. Validate Offline
+- Account/region approval, approved pricing and separate execution authority.
+- D095/D101: approved external Keycloak hosting, HTTPS issuer/JWKS, TLS trust,
+  audience `imperator-api` and positive/negative tests for all four roles.
+  Terraform does not provision Keycloak. Never substitute the local fixture.
+- Public hosted zone/domain and validated same-region ACM certificate.
+- Confirm RDS 18.6/db.t4g.micro availability, quotas and service-linked roles
+  through separately authorized account checks. No automatic version fallback.
+- R-04: ECS/ALB wildcards and self-management paths are removed; six runtime
+  roles are bounded and PassRole is ECS-tasks-only. Existing EC2/KMS/RDS and
+  other infrastructure operations still contain global resource scopes.
+  Review each exception, policy sizes and Access Analyzer findings before
+  granting the role. RDS secret creation is scoped to regional RDS-managed
+  owner secrets, without GetSecretValue for the deploy role; Budgets uses
+  ModifyBudget/ViewBudget IAM actions. Mock tests do not close this gate.
+- R-05: configure `pilot` required reviewers, prevent self-review and allow
+  only `main`. Publish/deploy verify these settings before OIDC credentials.
+  Hosted publication/approved-plan proof remains pending.
+- Reviewed egress CIDRs must cover ECR API/DKR, S3 image layers, CloudWatch Logs,
+  Secrets Manager, JWKS and frontend HTTPS calls back through the ALB. NAT
+  alone does not permit traffic through security groups. ALB/provider IPs can
+  change; example `203.0.113.10/32` is deliberately not operational. Validate
+  DNS/routes/renewal before each plan; do not bypass with `0.0.0.0/0`.
 
-From the repository root:
+## Offline checks and storage difference
 
-```powershell
-terraform -chdir=infra/aws/terraform/bootstrap fmt -check -recursive
-terraform -chdir=infra/aws/terraform/bootstrap init -backend=false -lockfile=readonly
-terraform -chdir=infra/aws/terraform/bootstrap validate
-terraform -chdir=infra/aws/terraform/bootstrap test
+Use cached Terraform 1.16.3/provider 6.65.0 through guarded `terraform_offline`
+in `scripts/operations.py`: backend disabled, credentials removed, metadata
+API disabled, local mirror, mock plan only. Tests cover opt-out defaults,
+missing Bedrock inputs, all four read-only/non-root task definitions and role
+boundaries. IAM JSON fixtures test schema/inputs, not effective permissions.
 
-terraform -chdir=infra/aws/terraform/pilot fmt -check -recursive
-terraform -chdir=infra/aws/terraform/pilot init -backend=false -lockfile=readonly
-terraform -chdir=infra/aws/terraform/pilot validate
-terraform -chdir=infra/aws/terraform/pilot test
-```
+`python -m unittest discover -s scripts/tests -p 'test_*.py' -v` checks plan
+substitution/expiry, exact image/scan binding, secrets at every severity and
+publication exclusions. `python scripts/verify-fargate-storage.py` uses only
+retained local images, no pull/network, and removes temporary derivatives and
+containers. These are storage probes, not complete candidate builds or Fargate
+acceptance. New full builds and complete regression/security remain required.
 
-## 3. Bootstrap Once
+Fargate does not support `linuxParameters.tmpfs`. Tasks now mount task-scoped
+ephemeral volumes at `/tmp`. Dockerfiles declare `VOLUME /tmp`, owned by each
+non-root runtime UID with mode 0700. Root filesystems remain read-only. This
+is disk-backed storage sharing task ephemeral capacity: the previous RAM limits
+and `noexec/nosuid/nodev` options are **not** reproduced. Review this difference
+before cloud acceptance. [AWS volume semantics](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/bind-mounts.html).
 
-Create an ignored `terraform.tfvars` from the example, inspect the plan and
-apply only after explicit cost/account approval:
+## Later execution — separate authorization required
 
-```powershell
-terraform -chdir=infra/aws/terraform/bootstrap init
-terraform -chdir=infra/aws/terraform/bootstrap plan -out=bootstrap.tfplan
-terraform -chdir=infra/aws/terraform/bootstrap apply bootstrap.tfplan
-```
+1. Finish A-S4, review PR/CI and authorize sandbox identity, budget, publication
+   and planning. A plan does not authorize applying it.
+2. An authorized administrator creates the app password secret. Supply only
+   its ARN to both roots: bootstrap now needs it before creating the boundary.
+   Never store passwords in Git, tfvars, workflow variables or command history.
+3. Review/apply bootstrap once using a separate authorized principal. Retain
+   state securely. Record ECR URLs, state bucket/KMS key and role/boundary ARNs.
+   Reuse an existing GitHub OIDC provider rather than creating a duplicate.
+4. Configure protected `pilot` variables: AWS_ACCOUNT_ID, AWS_REGION,
+   AWS_BUILD_ROLE_ARN, AWS_DEPLOY_ROLE_ARN, TERRAFORM_STATE_BUCKET,
+   TERRAFORM_STATE_KMS_KEY_ARN, RUNTIME_PERMISSIONS_BOUNDARY_ARN,
+   APPLICATION_DATABASE_SECRET_ARN, ALLOWED_HTTPS_EGRESS_CIDRS_JSON,
+   IMPERATOR_DOMAIN_NAME, ROUTE53_ZONE_ID, ACM_CERTIFICATE_ARN, JWT_ISSUER_URI,
+   JWT_JWK_SET_URI, MONTHLY_BUDGET_USD and BUDGET_ALERT_EMAIL. No password values.
+5. Run **AWS Pilot Image Publish** for accepted current main. It scans the
+   four actual builds at all severities before publishing: zero fixable H/C
+   and zero secrets. Preserve full inventories and the digest manifest.
+   New images need current security/runtime review; local R-20 never transfers.
+   Residual CVEs remain visible and are not accepted by CI.
+6. Run **AWS Pilot Reviewed Plan and Deploy**, `plan` mode, to inspect an
+   inactive plan. It applies nothing. Binary plans stay in the private,
+   versioned, KMS-encrypted state bucket; GitHub receives only receipts.
+7. After explicit apply authority and a cloud-specific risk decision for those
+   digests, dispatch `deploy`. Its first job prepares a **new** inactive plan.
+   Review that exact plan before approving `provision`; a previous plan-only
+   run is not reused or silently treated as approved.
+8. Provision fetches exact S3 VersionId and checks receipt/plan SHA, application
+   and workflow revisions, lock/variables hashes, images, bucket/region/key,
+   run ID/attempt and six-hour exclusive expiry. It applies the saved binary,
+   runs Flyway then append-only provisioning and prepares an activation plan
+   **without applying it**.
+9. Review activation and approve `activate` independently. It retrieves that
+   saved plan without replanning. Failure, stale state, changed inputs or
+   expiry stops progress. Re-runs change attempt binding and require replanning.
 
-Store the bootstrap state as a protected operator artifact. Record the output
-role ARNs, ECR URLs and state bucket. If the account already has the GitHub OIDC
-provider, pass its ARN instead of creating a duplicate.
+Reviewers retrieve the receipt's private S3 `key`/`versionId` with an approved
+read-only identity and inspect it with pinned Terraform `show` locally. Compare
+the producer summary's receipt SHA, account, changes/destroys, roles, secrets
+references, digests and cost. Plans can contain secrets: never attach binaries,
+state or unredacted plan output to public GitHub. Private objects expire after
+seven days; approval lasts six hours, independently of any risk acceptance.
 
-Create the `imperator/pilot/database-app` secret directly in Secrets Manager
-with a generated high-entropy password. Terraform receives only the secret ARN.
-Confirm that the secret policy and optional KMS key permit only the ECS
-execution role and the authorized secret administrators.
+## Acceptance, rollback and retirement
 
-## 4. Configure GitHub
+Test real HTTPS/API/UI, four roles including denied actions, Flyway V1-V3,
+append-only grants, synthetic business flow, task replacement, persistence,
+recovery, log redaction, CloudTrail and SNS. Optional calls stay off. Record
+exact revisions/digests, scans, results and measured cost; mocks are not PASS.
 
-Protect an environment named `pilot` with required reviewers and prevent
-self-approval where the repository plan permits it. Define these repository or
-environment variables; none contains a credential value:
+Rollback selects a prior accepted image source/digests through a new reviewed
+deployment. IaC/workflow always come from current main; image source must be in
+main history. Both plans need fresh review. Never reverse Flyway: an approved
+corrective migration or separate restore procedure is required. Rollback is
+prepared, not proven until exercised.
 
-```text
-AWS_ACCOUNT_ID
-AWS_REGION
-AWS_BUILD_ROLE_ARN
-AWS_DEPLOY_ROLE_ARN
-TERRAFORM_STATE_BUCKET
-ALLOWED_HTTPS_EGRESS_CIDRS_JSON
-IMPERATOR_DOMAIN_NAME
-ROUTE53_ZONE_ID
-ACM_CERTIFICATE_ARN
-APPLICATION_DATABASE_SECRET_ARN
-JWT_ISSUER_URI
-JWT_JWK_SET_URI
-BEDROCK_MODEL_ID
-BEDROCK_INVOKE_RESOURCE_ARNS_JSON
-MONTHLY_BUDGET_USD
-BUDGET_ALERT_EMAIL
-```
+Retirement needs an approved inactive/destroy plan. Check NAT/EIPs, ALB/IPs,
+RDS/snapshots, logs, audit objects, secrets and ECR storage for residual costs.
+Bootstrap/state and certified local images need separate disposition; no prune.
 
-`BEDROCK_INVOKE_RESOURCE_ARNS_JSON` is a JSON list of exact ARNs, never `*`.
-`ALLOWED_HTTPS_EGRESS_CIDRS_JSON` is a reviewed JSON list for the approved
-Keycloak and required AWS API endpoints; `0.0.0.0/0` is rejected. Re-evaluate
-provider address changes before every plan.
+## Cost model — USD, Ireland, checked 9 December 2026
 
-## 5. Publish And Plan
+Assume one 0.5-vCPU/1-GiB backend, one 0.25-vCPU/0.5-GiB frontend, one
+db.t4g.micro, 20-GiB gp3, one NAT, one ALB at one LCU and at least three public
+IPv4 addresses. No Free Tier, credits, discounts or tax are assumed.
 
-The D099/D100 repository precondition is satisfied by merge `22a9917`. The
-steps below remain blocked until D101 Stage A passes and a separate Stage B
-authorization is recorded. Do not authenticate to AWS, publish images or run
-Terraform under the current Stage A authority.
+| Item | Model rate |
+| --- | ---: |
+| Both Fargate services | 0.75 x $0.04048 + 1.5 x $0.004445 = $0.0370275/hour |
+| RDS instance | $0.017/hour |
+| RDS gp3 | 20 x $0.127 = $2.54/month |
+| ALB + one used LCU | $0.0252 + $0.008/hour |
+| Three public IPv4 addresses | 3 x $0.005/hour |
+| NAT planning assumption | $0.048/hour + processing; reconfirm in Calculator |
 
-After those later approvals:
+First five rates come from regional AWS public lists retained in the readiness
+record. NAT is a planning assumption cross-checked against
+[regional reference pricing](https://natiffy.com/nat-gateway-pricing/), not an
+approved quotation. Public pricing was read without AWS credentials.
 
-1. Run **AWS Pilot Image Publish** from `main` with the full commit SHA and the
-   exact confirmation string.
-2. Download and retain its `image-manifest.json`; verify all four ECR references
-   use immutable digests.
-3. Run **AWS Pilot Plan or Deploy** in `plan` mode with those four digests.
-4. Review the plan, account, Region, IAM changes, resource count and monthly
-   estimate. A plan is not deployment authorization.
+| Duration | Principal subtotal | Working budget envelope |
+| --- | ---: | ---: |
+| 4 hours | $0.61 | $2-5 |
+| 24 hours | $3.69 | $6-12 |
+| 730 hours | $112.21 | $125-160 |
 
-## 6. Deploy
-
-Run the same workflow in `deploy` mode only after approval. It applies services
-at desired count zero, executes the Flyway task, executes the application-role
-task, then activates one backend and one frontend task. Either database task
-failing leaves the services stopped.
-
-The workflow verifies HTTPS, security headers, liveness and readiness. Complete
-the remaining manual checks with a synthetic case and short-lived Keycloak
-tokens:
-
-1. positive and negative D095 JWT/RBAC matrix;
-2. Evidence import through deterministic Recommendation and ROI;
-3. one Bedrock explanation, stable repeated GET and explanation audit metadata;
-4. human approval and append-only Ledger evidence;
-5. task replacement and persisted data;
-6. CloudWatch redaction and CloudTrail delivery;
-7. alarm notification confirmation.
-
-## 7. Roll Back
-
-For an application regression, rerun the plan/deploy workflow with the prior
-known-good image manifest. ECS uses digest-pinned task definitions and its
-deployment circuit breaker. Do not reverse a Flyway migration: migrations are
-forward-only, so ship a corrective migration or restore the approved snapshot
-only under a separate data-recovery decision.
-
-## 8. Tear Down
-
-Export required synthetic evidence, set services inactive, review a destroy
-plan and destroy the `pilot` root. Then verify RDS snapshots, NAT gateway, ALB,
-public IPv4 addresses, CloudWatch logs, CloudTrail bucket objects, Secrets
-Manager recovery windows and ECR images for residual cost. Keep or remove the
-bootstrap state bucket and OIDC roles only through a separate reviewed action;
-the state bucket has deletion protection in Terraform.
+Subtotals prorate storage with 730 hours. Envelopes add an unmeasured allowance
+for logs/Container Insights, two KMS keys, two database secrets, Route 53, small
+ECR/S3 storage, task jobs and low traffic. They exclude domain registration,
+Keycloak hosting, support/tax, high traffic/cross-AZ processing, RDS surplus CPU
+credits and retained resources. Identity hosting/actual traffic must be costed
+before approval. Budgets alerts do not cap spend. Stopping ECS leaves NAT, ALB
+and RDS billable. Use the [AWS Pricing Calculator](https://calculator.aws/).

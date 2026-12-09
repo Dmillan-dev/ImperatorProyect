@@ -56,13 +56,14 @@ From the clean delivery checkout:
 
 The first command checks local artifacts and the owner decision. The second scans the exact images with cached Trivy databases and runs Terraform validation/mock tests with no AWS credentials, remote backend or downloads. To rehearse the real local API/UI, follow the [single operating guide](docs/operations/README.md); the command refuses to start without valid R-20 approval.
 
-## Current stage - 8 December 2026
+## Current stage - 9 December 2026
 
 - **Local version certified:** main `7cfc02e`, real API/UI rehearsal, four roles, Flyway V1-V3, append-only permissions, persistence and recovery PASS. [Exact version and artifacts](docs/operations/local-certification.json).
-- **Repository publication:** #101 merged as `563a341`; the certified functional source remains `7cfc02e`. Its evidence and accepted image identities are preserved.
+- **Repository publication:** #102 merged as `f04eab2`, with 10 successful main checks. The certified functional source remains `7cfc02e`; its evidence and accepted image identities are preserved.
 - Four retained image identities: **0 fixable H/C and 0 secrets**, with stored 7 December databases. Residuals remain visible: 35 H/C CVEs / 40 conservative, including native-runtime and Medium limitations.
 - **R-20 explicitly accepted until 15 December 2026 00:00 Europe/Madrid**, local/synthetic only; no automatic renewal or transfer. R-23 remains open with independently approved disposition.
 - **A-S3 COMPLETE for that frozen version; A-S4 PENDING; TFG-A IN PROGRESS.** The human English rehearsal, narrated recording and academic review remain. AWS deployment requires separate readiness and authorization.
+- **AWS preparation:** supported Fargate temporary volumes, optional providers off and separately reviewed saved plans are prepared locally. [Pilot prerequisites, costs and execution sequence](docs/runbooks/aws-pilot-deployment.md). Deployment remains **NO-GO** pending identity, IAM review, networking, current artifact certification and explicit approvals.
 
 ## Public repository safety
 

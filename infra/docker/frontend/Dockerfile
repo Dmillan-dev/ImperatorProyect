@@ -125,6 +125,10 @@ WORKDIR /app
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 
+# ECS/Fargate copies these directory permissions into its task-scoped volume.
+RUN chown 1000:1000 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
+
 USER 1000:1000
 
 EXPOSE 3000

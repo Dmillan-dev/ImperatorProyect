@@ -74,6 +74,10 @@ COPY --chown=10001:10001 infra/docker/backend/entrypoint.sh \
 
 RUN chmod 0555 /opt/imperator/entrypoint.sh
 
+# ECS/Fargate copies these directory permissions into its task-scoped volume.
+RUN chown 10001:10001 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
+
 USER 10001:10001
 
 EXPOSE 8080

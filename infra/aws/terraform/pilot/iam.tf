@@ -17,8 +17,9 @@ resource "aws_iam_role" "task_execution" {
     "database-job",
   ])
 
-  name               = "${local.name_prefix}-${each.key}-execution"
-  assume_role_policy = data.aws_iam_policy_document.ecs_task_trust.json
+  name                 = "${local.name_prefix}-${each.key}-execution"
+  permissions_boundary = var.runtime_permissions_boundary_arn
+  assume_role_policy   = data.aws_iam_policy_document.ecs_task_trust.json
 }
 
 resource "aws_iam_role_policy_attachment" "task_execution" {
@@ -75,8 +76,9 @@ resource "aws_iam_role_policy" "database_job_secrets" {
 }
 
 resource "aws_iam_role" "backend_task" {
-  name               = "${local.name_prefix}-backend-task"
-  assume_role_policy = data.aws_iam_policy_document.ecs_task_trust.json
+  permissions_boundary = var.runtime_permissions_boundary_arn
+  name                 = "${local.name_prefix}-backend-task"
+  assume_role_policy   = data.aws_iam_policy_document.ecs_task_trust.json
 }
 
 data "aws_iam_policy_document" "bedrock" {
@@ -128,11 +130,13 @@ resource "aws_iam_role_policy" "aws_evidence" {
 }
 
 resource "aws_iam_role" "frontend_task" {
-  name               = "${local.name_prefix}-frontend-task"
-  assume_role_policy = data.aws_iam_policy_document.ecs_task_trust.json
+  permissions_boundary = var.runtime_permissions_boundary_arn
+  name                 = "${local.name_prefix}-frontend-task"
+  assume_role_policy   = data.aws_iam_policy_document.ecs_task_trust.json
 }
 
 resource "aws_iam_role" "database_job_task" {
-  name               = "${local.name_prefix}-database-job-task"
-  assume_role_policy = data.aws_iam_policy_document.ecs_task_trust.json
+  permissions_boundary = var.runtime_permissions_boundary_arn
+  name                 = "${local.name_prefix}-database-job-task"
+  assume_role_policy   = data.aws_iam_policy_document.ecs_task_trust.json
 }

@@ -145,4 +145,8 @@ RUN dpkg --install /tmp/imperator-libssl3.deb /tmp/imperator-openssl.deb /tmp/li
     && gosu nobody true \
     && postgres --version
 
+# ECS/Fargate copies these directory permissions into its task-scoped volume.
+RUN chown 999:999 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
+
 USER 999:999
