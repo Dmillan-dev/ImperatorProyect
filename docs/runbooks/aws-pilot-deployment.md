@@ -5,21 +5,32 @@ The [readiness record](../operations/aws-readiness.json) distinguishes local
 checks from live proof. No AWS account operation was executed. Local R-20
 expires 15 December 2026 00:00 Europe/Madrid and excludes AWS and new images.
 
-The owner-authorized Bookworm glibc/util-linux patch is verified on the new
-frontend/PostgreSQL candidates: zero fixable H/C and zero secrets. D094 passes
-its independent no-cache rebuild after removing a timestamped install log.
-Regression passes 174 backend unit, 35 integration and 44 frontend tests;
-Flyway V1-V3 and the integration/scanned PostgreSQL ID agree. Ubuntu OpenSSL
-mirror recovery preserves all original versions/checksums.
+The owner-authorized Bookworm glibc/util-linux patch and the three installed
+Ubuntu glibc packages in backend/migration are verified. Backend Jammy now has
+libc-bin/libc6/locales 2.35-0ubuntu3.19; migration Noble has 2.39-0ubuntu8.13.
+Only those three packages changed in each Ubuntu image; base digests and the
+rest of the stack are unchanged. Signed Ubuntu metadata authenticates the
+SHA-256-pinned artifacts. [Ubuntu advisory](https://ubuntu.com/security/CVE-2026-136270).
 
-Application CI remains blocked by the same glibc CVE-2026-136270 in Ubuntu:
-backend requires libc-bin/libc6/locales 2.35-0ubuntu3.19 (Jammy); migration
-requires those packages at 2.39-0ubuntu8.13 (Noble). These six package updates
-are outside the frontend/PostgreSQL authorization and are not applied.
-[Ubuntu advisory](https://ubuntu.com/security/CVE-2026-136270).
-The retained old images also have affected versions; current local rehearsal
-stays held. Historical R-20 is unchanged and never clears new/fixable findings.
-New candidate approval and full-MVP rehearsal remain separate gates.
+All four exact local candidate images have zero fixable H/C and zero secrets
+with the 9 December database. The Ubuntu code commit `f1554c8` has 12/12 CI
+checks PASS, including application scanning and independent no-cache D094
+reproducibility. Hosted CI images are separate artifacts from local builds;
+no digest equality is assumed. The final documentation HEAD needs its own CI.
+
+Repeated regression: 174 backend unit and 35 integration tests against the
+exact scanned PostgreSQL image. Unchanged frontend had 44 tests plus
+lint/types/format/build PASS. A new isolated synthetic smoke passes exact-image
+Flyway migrate/validate, append-only grants, non-root/read-only backend startup,
+HTTP 401 without a token and readiness 200 -> 503 -> 200 during DB stop/start.
+Its internal network, temporary database volume, containers and private files
+were removed. No host ports were published; no external identity/provider was used.
+
+Trivy still reports 34 unique non-fixable H/C CVEs / 92 package occurrences.
+These are component findings, not a declaration of exploitability or safety;
+native/Medium/conservative review remains separate. Historical R-20 does not
+cover these new images. A new exact-artifact decision and complete four-role
+API/UI rehearsal are pending; the old retained images remain held.
 
 ## Architecture and services
 

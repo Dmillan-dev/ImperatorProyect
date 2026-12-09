@@ -6,7 +6,7 @@
     "successful": 10
   },
   "branch": "fix/aws-pilot-readiness-20261209",
-  "offlinePreparation": "AUTHORIZED BOOKWORM PATCH PASS; D094 PASS; Application image gate NO-GO due out-of-scope Ubuntu glibc",
+  "offlinePreparation": "AUTHORIZED BOOKWORM AND UBUNTU PATCHES VERIFIED; four-image fixable-H/C and secret gates PASS; AWS remains NO-GO",
   "deploymentReadiness": "NO-GO",
   "awsAccountOperationsExecuted": false,
   "publicAwsPricingRead": true,
@@ -104,13 +104,12 @@
     "TFG_A": "IN PROGRESS"
   },
   "remaining": [
-    "CVE-2026-136270 remains fixable in Ubuntu backend/migration (six package occurrences); extra glibc-only authorization required",
     "R-04 remaining IAM global-scope exceptions, policy quotas and authorized live validation",
     "D095/D101 external Keycloak hosting/TLS/four-role matrix",
     "Dynamic endpoint/ALB CIDRs, private egress and DNS proof",
     "Regional RDS engine/class availability and quotas",
     "Protected GitHub reviewers/main-only policy and hosted approved-plan proof",
-    "Complete new-image build/regression/fresh exact scans and cloud-specific residual-risk decision",
+    "New exact-image R-20 applicability/decision and complete candidate four-role API/UI rehearsal",
     "Identity hosting and measured traffic cost, Calculator approval and separate operational authorization",
     "Human A-S4 closure"
   ],
@@ -517,10 +516,10 @@
     "r20Modified": false,
     "acceptedAsResidual": false,
     "automaticUpgradeApplied": false,
-    "remainingCurrentScope": "Retained old images remain held. Authorized new Bookworm candidates clear targets; Ubuntu backend/migration need separate authorization, not residual acceptance."
+    "remainingCurrentScope": "Old retained images remain held. New scoped Bookworm/Ubuntu candidates pass current fixable-H/C and secret gates; historical risk acceptance is not transferred."
   },
   "authorizedRemediation": {
-    "status": "AUTHORIZED BOOKWORM PATCH VERIFIED / UBUNTU GLIBC BLOCKER REMAINS",
+    "status": "AUTHORIZED BOOKWORM AND UBUNTU PATCHES VERIFIED; CURRENT FOUR-IMAGE SECURITY GATES PASS",
     "date": "2026-12-09",
     "appliedPackages": [
       {
@@ -775,16 +774,68 @@
     "riskAccepted": false,
     "r20Transferred": false,
     "awsExecuted": false,
-    "limits": "Local frontend/PostgreSQL images are verified technical candidates. They are not covered by historical R-20. Backend/migration Ubuntu remain blocked by fixable glibc. No full-MVP rehearsal or human defence is claimed.",
+    "limits": "Technical candidates only. Four exact images have zero fixable H/C and zero secrets in the 9 December DB scan; 34 unique non-fixable H/C CVEs / 92 occurrences remain in the Trivy inventory. No automatic R-20 transfer, full four-role MVP rehearsal, human defence or AWS execution is claimed.",
     "finalArtifactValidation": {
-      "sourceSha": "b6f7ef7c83525194a693ce577706e37dba48af5b",
       "images": [
+        {
+          "component": "backend",
+          "tag": "imperator/backend:f1554c86fb357d7e86331b653513b4010437f704",
+          "sourceSha": "f1554c86fb357d7e86331b653513b4010437f704",
+          "imageId": "sha256:ed1b76b75ebb6aa7bcd2e6d965f209436c84faaaf20d19e741e8533ed5f4b58c",
+          "descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ed1b76b75ebb6aa7bcd2e6d965f209436c84faaaf20d19e741e8533ed5f4b58c",
+            "size": 856
+          },
+          "repoDigests": [
+            "imperator/backend@sha256:ed1b76b75ebb6aa7bcd2e6d965f209436c84faaaf20d19e741e8533ed5f4b58c"
+          ],
+          "rootfsDiffIds": [
+            "sha256:ea16cace89338c84eb6bcb91a7efdfcae6838fff359efe951858227436486c34",
+            "sha256:d5878fe0c5eb7212a581d6344bb4e24b6cfc886a7ee85d54203765275a422952",
+            "sha256:40ce23912dbe1d52f377ac170d913284a3c74561447514c63c05cb9379a2a04d",
+            "sha256:d58da301ac9add0a0f31176f925eb1b93e1c2bd147b07555f467cb884fd27e5b",
+            "sha256:8a8eb12d782f1d342a52c3c49dd69e27c2c3f196e0e3fe833a5d2200477be3fa",
+            "sha256:e73cdc857add9f4b40a184bfa00ee4d02d0177fad1a3e6372e91291541d3e4e0",
+            "sha256:6bf56c36ca28d4615c4136914f6443fb25c84393cebdac4554b29a4d7b3fda4e",
+            "sha256:cdbe4386fcd196675a2ca6305c4906d7df9f0d5cd9baadd06c322618651c050e",
+            "sha256:eac36035417bf380e3f2e98bd7b2e565c3cf6e3d43f40db44324ba9cd75de385",
+            "sha256:10d2e7bbe7d7057390ba601eb4196b7b2585e7b04990fea84bc39c98e90fba86",
+            "sha256:5fc61b3a63351310ed2a9cd2dd5aa58d93608eca558dc9a45303fd79d553d301",
+            "sha256:380f8130d7e7acc2736ab8b554144c01743941cf8b0b0cf55203839b3ad1fabe",
+            "sha256:20bc5400eefd92158fcdf813ed9c27f3282477ccd1dc9dd7dfbb8513c77456f1",
+            "sha256:fa9281c21f152dfe6c4444ffbf139a19be190fde3f319ff82721990e9968a9a3",
+            "sha256:3ca2a118f58c65aa5da92bd5e899ec873d7ef8c561458e8861ea21bf368ea0f6",
+            "sha256:3942acf6b3a675526c2303538ff4a9ed682606a65cdb59391909f730f85359aa",
+            "sha256:a510ccf293866d798a9c0f4eecfac03c9f2816a709a6fbdac4682cda976936e2",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:0a038f5d8fa8e822d554fcf412b9725c553dbcecf2159036549e3ef5bc21e530",
+            "sha256:52c2ea14e345395d841b9c0dab63065088ddb26aa9a19a839fb5f498bf104a04",
+            "sha256:bd9532a951930c905b0affde809028e85a65d44da2780cab86d94b0cb5be3d1a",
+            "sha256:d1822f293f75996b8461d1d67f5cd0ba2445140ee4fdd315eb5d89cb6f1d2e2f"
+          ],
+          "fixableHighCritical": 0,
+          "secrets": 0,
+          "targetCveRemaining": 0,
+          "residualHighCriticalOccurrences": 0,
+          "residualCves": [],
+          "rawScanSha256": "f9703cc1290e6d54d60b0ce3818730849e830261b829d72b47b6daad3690f8e3",
+          "platformManifest": "sha256:e2f22ad14b3df1b7ce6ff7a2cb3904ea67d2caac2825e9183589b009713b323d",
+          "scanDbFrozenAfterUpdateOnDate": "2026-12-09"
+        },
         {
           "component": "frontend",
           "tag": "imperator/frontend:b6f7ef7c83525194a693ce577706e37dba48af5b",
-          "imageId": "sha256:7c191bfebb7ec4a3ba7ac0fec291e02d784d7a1024aa77f7107ec2418f43cc6d",
-          "platformManifest": "sha256:0f8805b2fd1af825c73a5e59df69bd49f690619e4daffeb041606c13ba04343d",
           "sourceSha": "b6f7ef7c83525194a693ce577706e37dba48af5b",
+          "imageId": "sha256:7c191bfebb7ec4a3ba7ac0fec291e02d784d7a1024aa77f7107ec2418f43cc6d",
+          "descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:7c191bfebb7ec4a3ba7ac0fec291e02d784d7a1024aa77f7107ec2418f43cc6d",
+            "size": 856
+          },
+          "repoDigests": [
+            "imperator/frontend@sha256:7c191bfebb7ec4a3ba7ac0fec291e02d784d7a1024aa77f7107ec2418f43cc6d"
+          ],
           "rootfsDiffIds": [
             "sha256:1d7b9dd8778ebc4d9bf2f64436dd358640718cb349f5640b33bebaea4ffd62c2",
             "sha256:c27ab88fafec68ca9b1080bea7193b34310bda81d57deff844ec0e840678043c",
@@ -822,15 +873,83 @@
           ],
           "fixableHighCritical": 0,
           "secrets": 0,
-          "targetCvesRemaining": 0,
-          "rawScanSha256": "7b2da9428085dbd146407931c228faa7531d8e92e72ec54afeb122ed38de6d4a"
+          "targetCveRemaining": 0,
+          "residualHighCriticalOccurrences": 9,
+          "residualCves": [
+            "CVE-2023-45853",
+            "CVE-2025-69720",
+            "CVE-2026-16742",
+            "CVE-2026-41992",
+            "CVE-2026-54369",
+            "CVE-2026-9538"
+          ],
+          "rawScanSha256": "302f1b85725560af6651e61550699bb806cc41a3f03b64271b71cb2f1039b0aa",
+          "platformManifest": "sha256:0f8805b2fd1af825c73a5e59df69bd49f690619e4daffeb041606c13ba04343d",
+          "scanDbFrozenAfterUpdateOnDate": "2026-12-09"
+        },
+        {
+          "component": "migration",
+          "tag": "imperator/migration:f1554c86fb357d7e86331b653513b4010437f704",
+          "sourceSha": "f1554c86fb357d7e86331b653513b4010437f704",
+          "imageId": "sha256:568f0a53ebb50ff1013be4b4458bd3ef73fae9640932a6a76e5de2f77ce09044",
+          "descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:568f0a53ebb50ff1013be4b4458bd3ef73fae9640932a6a76e5de2f77ce09044",
+            "size": 856
+          },
+          "repoDigests": [
+            "imperator/migration@sha256:568f0a53ebb50ff1013be4b4458bd3ef73fae9640932a6a76e5de2f77ce09044"
+          ],
+          "rootfsDiffIds": [
+            "sha256:6078cde548a521a729def2ee7875e9f65513c18f0d4bac4db817417617d7006a",
+            "sha256:b8d7fd3be942c6754b8c24a647bff268c3c7b71f5d0f711879c053de22b80d69",
+            "sha256:f19e7e183eab6bfe437afb09b64fdafd5b49eb93ef21e23a6b10b78fa4813017",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:f128ccf192e1c4c4b7ad75f7fd40b8c022065fe8b7402d3d7a5ad443903b2484",
+            "sha256:c639865e099fce1aa027b05f46d2fb40fd7407c73a0d67c0f71af68c0239c554",
+            "sha256:077de81b63ddc93acb0e9d3bd62a5a9ba6d335fe2a769ef33c37436ece475ad8",
+            "sha256:f319d82e1503a38aa82d58e053f67fe2a9683a796fdfd1e2bd095df251166a73",
+            "sha256:b2de5ff7973b86c3bf5eeda13dca0075d2b8ece19ecb3095395ec34687300002",
+            "sha256:f6fb1a6b27d48bfde0106ddafa423ca6f8f8239456159ecd21acbd2aaadc96bd",
+            "sha256:5ab75d331c9a69e998b61d8282ce4c3cd93e6ca7e16e9fb698f156e8f22daf7c",
+            "sha256:8154ea6f56bd95baa29c5addf71de0235c72d0c879aa18cae9c8dc401f3a4fb3",
+            "sha256:50730122a5772c2e02f53dc7dde39e29bf3ab8bd8ae247046b7d5cdbc3c8306a",
+            "sha256:9de59b49c85ccde6f1d8bc16efa148fa61d47706965a59426ef011036abda6c0",
+            "sha256:23da7debfa9fde1084f359ccd8c5d44b7a43a0c4e1de9f52d8d3013a9cf6138e",
+            "sha256:f567ad62345a17741ff0857ded32da05903014d63a672935835042f43714297e",
+            "sha256:95ff4ed7916e322ce99916de79ccc773b42539d1530fb22300970615b7df3553",
+            "sha256:b5e4fabcd9ffcee12751937365bba7d7d35c4e15f7a7c454bcce1e8cdd925f60",
+            "sha256:bae1adce6bc3d411b65593264a324d6bbe462910d56a65f1a27db0eb1ba2079a",
+            "sha256:353e7892ed3d4b7dbd7af1602e28f7a8c6de5f6f9e0877f45a6d035f02221539",
+            "sha256:504f44c92b868dd63fe9d9067e01b18ea39590c9acbbc45188d6cdf8f2d6fa00",
+            "sha256:4cb27b9e1ae2d156c54417ca32920fc7a2d6ea778a22a52a2fa09df1d5af126a",
+            "sha256:ec061594690cd9388e3fd4443e691e78b9f582a8815e3e450e46cbec19137c00",
+            "sha256:397db270dd474024d4ffab1c25ce00ccd9dea278389d27b0b1cbafa11cb8123a",
+            "sha256:90c0793ed5432868fe2c2a477e466ceddebc02494ec1f0bf11f377bcca42fd6b",
+            "sha256:a64c51ede0448a2cb7c9a0ff0b19cb34569915c34ef69991debfada97df554a0"
+          ],
+          "fixableHighCritical": 0,
+          "secrets": 0,
+          "targetCveRemaining": 0,
+          "residualHighCriticalOccurrences": 0,
+          "residualCves": [],
+          "rawScanSha256": "647e28a4e19aedf1d9d28c6a2f05a4171e18b7cb9e4539d98222658a4f90542e",
+          "platformManifest": "sha256:514fda9e5f30d160f4f1ec36cda6460b024fc1d8895e5f1f4faf254ea0ff5355",
+          "scanDbFrozenAfterUpdateOnDate": "2026-12-09"
         },
         {
           "component": "postgres",
           "tag": "imperator/postgres:b6f7ef7c83525194a693ce577706e37dba48af5b",
-          "imageId": "sha256:fe59107cb24c0641551ec8672355d6dc0557a643a8fa95dce98d5707affbbbf6",
-          "platformManifest": "sha256:f818eae1838cf4322c4212fcf2aa4ae7c0d6d964163822f7ac107c4f804ddc8f",
           "sourceSha": "b6f7ef7c83525194a693ce577706e37dba48af5b",
+          "imageId": "sha256:fe59107cb24c0641551ec8672355d6dc0557a643a8fa95dce98d5707affbbbf6",
+          "descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:fe59107cb24c0641551ec8672355d6dc0557a643a8fa95dce98d5707affbbbf6",
+            "size": 856
+          },
+          "repoDigests": [
+            "imperator/postgres@sha256:fe59107cb24c0641551ec8672355d6dc0557a643a8fa95dce98d5707affbbbf6"
+          ],
           "rootfsDiffIds": [
             "sha256:1d69a5fd31932841d7825ef4780c06f008eea65aaa9f3110fe09d5832ed5c7d8",
             "sha256:953ae59cb8aef1c92fd8d786cb8e383aaef8d77cd030e7ef9d58ba3e10402c79",
@@ -884,8 +1003,47 @@
           ],
           "fixableHighCritical": 0,
           "secrets": 0,
-          "targetCvesRemaining": 0,
-          "rawScanSha256": "16546fdd82c38554125dc8d56ee6d0ac13c66bdf6acf45d0a4b5ebd242c77722"
+          "targetCveRemaining": 0,
+          "residualHighCriticalOccurrences": 83,
+          "residualCves": [
+            "CVE-2023-2953",
+            "CVE-2023-45853",
+            "CVE-2025-69720",
+            "CVE-2025-7458",
+            "CVE-2026-107364",
+            "CVE-2026-112315",
+            "CVE-2026-112316",
+            "CVE-2026-112317",
+            "CVE-2026-112318",
+            "CVE-2026-112319",
+            "CVE-2026-112320",
+            "CVE-2026-112321",
+            "CVE-2026-112322",
+            "CVE-2026-112323",
+            "CVE-2026-11822",
+            "CVE-2026-11824",
+            "CVE-2026-118380",
+            "CVE-2026-119079",
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-16742",
+            "CVE-2026-41992",
+            "CVE-2026-54369",
+            "CVE-2026-6653",
+            "CVE-2026-71199",
+            "CVE-2026-71200",
+            "CVE-2026-74860",
+            "CVE-2026-86138",
+            "CVE-2026-86140",
+            "CVE-2026-86142",
+            "CVE-2026-86143",
+            "CVE-2026-86144",
+            "CVE-2026-9538"
+          ],
+          "rawScanSha256": "ea8084180e9f57520b1cc9f91ddd5d4a024dbbbf693d68326dc2f20146be2296",
+          "platformManifest": "sha256:f818eae1838cf4322c4212fcf2aa4ae7c0d6d964163822f7ac107c4f804ddc8f",
+          "scanDbFrozenAfterUpdateOnDate": "2026-12-09"
         }
       ],
       "vulnerabilityDatabase": {
@@ -913,16 +1071,19 @@
           "owned container removed",
           "owned synthetic test volume removed"
         ],
-        "privateMaterialRemoved": true
+        "privateMaterialRemoved": true,
+        "testSourceSha": "f1554c86fb357d7e86331b653513b4010437f704"
       },
-      "ciPostgresD094": "PASS including independent no-cache rebuild and runtime manifest comparison on b6f7ef7",
+      "ciPostgresD094": "PASS including no-cache reproducibility on f1554c8",
       "ciArtifactIdentity": "Hosted PR-merge-ref build is independent of the local images; no identity equality is asserted",
       "riskAccepted": false,
       "r20Transferred": false,
       "dockerInputsSha256": {
         "infra/docker/frontend/Dockerfile": "4c9e43750f477c091ddf9fb9df3c7d56c488cc0732400e85b3fdf9034e973cfd",
         "infra/docker/postgresql/Dockerfile": "db68d8abff38af64ac032b0d354cc398abf661a3616653861f94d167f9f0cb02",
-        "infra/docker/postgresql/supply-chain-lock.json": "0918be50ccbf716157e7c661e96a82fcdd3e460ed095ac6400b0cfebe471f993"
+        "infra/docker/postgresql/supply-chain-lock.json": "0918be50ccbf716157e7c661e96a82fcdd3e460ed095ac6400b0cfebe471f993",
+        "infra/docker/backend/Dockerfile": "8e276a3d60740ab3ac0cca4fbe013af0a0c7ba578986829989fe37676c72a8ac",
+        "infra/aws/images/migration/Dockerfile": "8c3be6ba48516ee6c33be6d39efd0b115e0f63f1163867d35274d42fdca7283e"
       },
       "frontendHttpSmoke": {
         "scope": "Local frontend HTTP smoke only; not a full MVP rehearsal",
@@ -933,6 +1094,78 @@
         "cspPresent": true,
         "realBackendUsed": false,
         "awsExecuted": false
+      },
+      "bookwormSourceSha": "b6f7ef7c83525194a693ce577706e37dba48af5b",
+      "ubuntuSourceSha": "f1554c86fb357d7e86331b653513b4010437f704",
+      "residualHighCriticalUniqueCves": 34,
+      "residualHighCriticalOccurrences": 92,
+      "inventoryLimit": "Trivy H/C classification/counts only; this does not assert exploitability or replace native/Medium/conservative applicability review for a new decision",
+      "integrationTests": {
+        "unit": {
+          "tests": 174,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "integration": {
+          "tests": 35,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        }
+      },
+      "ubuntuRuntimeSmoke": {
+        "scope": "LOCAL SYNTHETIC MIGRATION/STARTUP/RECOVERY SMOKE ONLY",
+        "riskAccepted": false,
+        "r20Transferred": false,
+        "awsExecuted": false,
+        "fullMvpRehearsal": false,
+        "rolesValidated": false,
+        "sourceSha": "f1554c86fb357d7e86331b653513b4010437f704",
+        "images": {
+          "backend": "sha256:ed1b76b75ebb6aa7bcd2e6d965f209436c84faaaf20d19e741e8533ed5f4b58c",
+          "migration": "sha256:568f0a53ebb50ff1013be4b4458bd3ef73fae9640932a6a76e5de2f77ce09044",
+          "postgres": "sha256:fe59107cb24c0641551ec8672355d6dc0557a643a8fa95dce98d5707affbbbf6"
+        },
+        "cleanup": [
+          "owned backend container removed",
+          "owned postgres container removed",
+          "owned synthetic test volume removed",
+          "owned internal test network removed"
+        ],
+        "flywayMigrate": "PASS",
+        "flywayValidate": "PASS",
+        "databaseChecks": [
+          "1|t",
+          "2|t",
+          "3|t",
+          "t|f|f"
+        ],
+        "hostPortsPublished": false,
+        "healthy": {
+          "readyz": 200,
+          "livez": 200,
+          "unauthenticatedApi": 401
+        },
+        "backendRootReadOnly": true,
+        "backendUser": "10001:10001",
+        "databaseStopped": {
+          "readyz": 503,
+          "livez": 200
+        },
+        "recovered": {
+          "readyz": 200,
+          "livez": 200
+        },
+        "result": "PASS",
+        "privateMaterialRemoved": true
+      },
+      "ciCodeHead": {
+        "sha": "f1554c86fb357d7e86331b653513b4010437f704",
+        "successful": 12,
+        "failed": 0,
+        "url": "https://github.com/Dmillan-dev/ImperatorProyect/pull/103/checks",
+        "finalDocumentationHeadRequiresOwnChecks": true
       }
     },
     "remainingUbuntu": {
@@ -1005,11 +1238,13 @@
       "uniqueCves": 1,
       "packageOccurrences": 6,
       "requestedAuthorization": {
-        "applied": false,
+        "applied": true,
         "backend": "Only installed glibc libc-bin/libc6/locales -> 2.35-0ubuntu3.19 (Jammy)",
         "migration": "Only installed glibc libc-bin/libc6/locales -> 2.39-0ubuntu8.13 (Noble)",
-        "scope": "Keep Java/Spring/Flyway/Node/PostgreSQL/base image versions/digests unchanged; no util-linux Ubuntu update proposed"
-      }
+        "scope": "Owner explicitly authorized only libc-bin/libc6/locales in backend and migration; bases and rest of stack unchanged; no AWS execution authorized",
+        "ownerApprovedOn": "2026-12-09"
+      },
+      "status": "PRE-PATCH FINDINGS; resolved only in the new authorized Ubuntu candidates"
     },
     "reproducibilityRepair": "Remove only timestamped /var/log/alternatives.log generated by util-linux installation; D094 checks remain unchanged and now pass.",
     "cleanup": {
@@ -1018,6 +1253,152 @@
       "privateMaterialRemoved": true,
       "certifiedImagesDeleted": false,
       "globalPruneExecuted": false
+    },
+    "ubuntuAuthorization": {
+      "approvedOn": "2026-12-09",
+      "packages": [
+        "libc-bin",
+        "libc6",
+        "locales"
+      ],
+      "applied": true,
+      "changedPackagesPerImage": 3,
+      "packageChanges": [
+        {
+          "component": "backend",
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "package": "libc-bin",
+              "before": "2.35-0ubuntu3.14",
+              "after": "2.35-0ubuntu3.19"
+            },
+            {
+              "package": "libc6:amd64",
+              "before": "2.35-0ubuntu3.14",
+              "after": "2.35-0ubuntu3.19"
+            },
+            {
+              "package": "locales",
+              "before": "2.35-0ubuntu3.15",
+              "after": "2.35-0ubuntu3.19"
+            }
+          ]
+        },
+        {
+          "component": "migration",
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "package": "libc-bin",
+              "before": "2.39-0ubuntu8.8",
+              "after": "2.39-0ubuntu8.13"
+            },
+            {
+              "package": "libc6:amd64",
+              "before": "2.39-0ubuntu8.8",
+              "after": "2.39-0ubuntu8.13"
+            },
+            {
+              "package": "locales",
+              "before": "2.39-0ubuntu8.8",
+              "after": "2.39-0ubuntu8.13"
+            }
+          ]
+        }
+      ],
+      "authenticatedArtifacts": [
+        {
+          "suite": "jammy",
+          "version": "2.35-0ubuntu3.19",
+          "inReleaseSha256": "369ce91d53cd9377b828787213f9750319b58c3dc8da18413255524cdc53f20c",
+          "indexSha256": "9dc31ec8c734a1926640851918fae91bb78a27af72c354fe10d60b01902501e5",
+          "signingFingerprints": [
+            "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+          ],
+          "packages": [
+            {
+              "package": "libc-bin",
+              "version": "2.35-0ubuntu3.19",
+              "architecture": "amd64",
+              "filename": "libc-bin_2.35-0ubuntu3.19_amd64.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.35-0ubuntu3.19_amd64.deb",
+              "sha256": "5b5178221c28a21b9b9a5e7e2c0f47b09c616bd7a66890a472397e2c6e1586b5",
+              "size": 706196
+            },
+            {
+              "package": "libc6",
+              "version": "2.35-0ubuntu3.19",
+              "architecture": "amd64",
+              "filename": "libc6_2.35-0ubuntu3.19_amd64.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb",
+              "sha256": "9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a",
+              "size": 3234982
+            },
+            {
+              "package": "locales",
+              "version": "2.35-0ubuntu3.19",
+              "architecture": "all",
+              "filename": "locales_2.35-0ubuntu3.19_all.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.35-0ubuntu3.19_all.deb",
+              "sha256": "cb6b1c892b9df76ba6dc4676b87d70bc48d84021f20be7816146064d62f12702",
+              "size": 4249058
+            }
+          ]
+        },
+        {
+          "suite": "noble",
+          "version": "2.39-0ubuntu8.13",
+          "inReleaseSha256": "1cf903179dbf66f0fabbed81ef931539ffe6fd177a2753f3019be88aaa20a409",
+          "indexSha256": "f75563ced7a7e34b2dad637e520d33a427b819ac0fc96bdd3614f22cfe90b99c",
+          "signingFingerprints": [
+            "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+          ],
+          "packages": [
+            {
+              "package": "libc-bin",
+              "version": "2.39-0ubuntu8.13",
+              "architecture": "amd64",
+              "filename": "libc-bin_2.39-0ubuntu8.13_amd64.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.39-0ubuntu8.13_amd64.deb",
+              "sha256": "12b06e00f91375635149b5f6a20da4bb85da6f916a57128dbb429653764fb18b",
+              "size": 681618
+            },
+            {
+              "package": "libc6",
+              "version": "2.39-0ubuntu8.13",
+              "architecture": "amd64",
+              "filename": "libc6_2.39-0ubuntu8.13_amd64.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.39-0ubuntu8.13_amd64.deb",
+              "sha256": "e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f",
+              "size": 3265412
+            },
+            {
+              "package": "locales",
+              "version": "2.39-0ubuntu8.13",
+              "architecture": "all",
+              "filename": "locales_2.39-0ubuntu8.13_all.deb",
+              "url": "https://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.39-0ubuntu8.13_all.deb",
+              "sha256": "235236bc5c63de7e79a1ae940a808b3e3418ea631fb9ecbe8dab7358965e64aa",
+              "size": 4232344
+            }
+          ]
+        }
+      ],
+      "sourceMetadataVerification": "gpgv with Ubuntu archive keyring from pinned backend image; signed InRelease -> Packages.xz SHA256 -> exact .deb SHA256",
+      "baseDigestsAndStackVersionsUnchanged": true,
+      "applicationJarByteIdentical": true,
+      "newPackages": 0,
+      "removedPackages": 0,
+      "unexpectedPackageUpdates": 0,
+      "rawValidationSha256": "85639422a9fe802b988bb7682b0b852466aa08e8950fc75e13b61d4f419c2ca6",
+      "runtimeSmokeSha256": "8479d2398624afb98625b83101824fbb9b5dc5f47cfa1d847067e4890afaa29a",
+      "testHarnessNote": "First local smoke attempt omitted mandatory RS256 configuration; corrected only the ignored test helper, retained failed-attempt report, then PASS with no host ports or app changes",
+      "awsExecuted": false,
+      "riskAccepted": false,
+      "r20Transferred": false
     }
   }
 }
