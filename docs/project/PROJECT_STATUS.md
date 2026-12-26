@@ -1,6 +1,16 @@
 # IMPERATOR Project Status
 
-## Active control - 9 December 2026
+
+## Active control - 26 December 2026
+
+**Security candidate: technical PASS; current release closure PENDING.** Main `7b5609f` includes #103. [PR #110](https://github.com/Dmillan-dev/ImperatorProyect/pull/110), technical source `2127b4e`, patches the five dependency alerts plus parse5, shadow packages and Go/gosu findings. Its four exact local images have 0 fixable H/C and 0 secrets with the 26 December databases. Code CI: 11/11 PASS, including application scanning and independent no-cache D094 reproducibility. Local checks: 176 unit + 35 integration + 44 frontend; lint/types/format/build PASS; Playwright 9 PASS/6 planned skips with intercepted API. Exact-image Flyway, append-only grants, non-root/read-only backend, 401 and readiness/recovery smoke PASS. This does not substitute a complete four-role real API/UI rehearsal.
+
+**R-20 EXPIRED on 15 December 2026; no acceptance transferred.** Current inventory: 41 unique non-fixable H/C CVEs / 114 package occurrences (8 added, 1 removed versus the 34-CVE 9 December inventory). All 41 source-package/CVE rows remain open without a Bookworm fix in the current Debian vendor data; individual application reachability is still pending. Historical receipts/evidence remain intact. R-23 OPEN / DISPOSITION REVIEWED; A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED. [Current inventory, digests and next gates](../operations/security-update-20261226.json).
+
+After #110 review/merge, verify alert recalculation; close superseded #107/#108/#109. Defer the broad #104/#106 upgrades and treat #105/#98 separately. Next: exact-artifact residual decision, full local candidate rehearsal, human English defence and academic review. IAM, identity/JWKS, networking, costs and separately approved execution still gate AWS.
+
+## Historical control - 9 December 2026
+
 
 **A-S3 COMPLETE for frozen functional source `7cfc02e` and the four accepted retained image identities. A-S4 PENDING; TFG-A IN PROGRESS; AWS NOT AUTHORIZED.**
 

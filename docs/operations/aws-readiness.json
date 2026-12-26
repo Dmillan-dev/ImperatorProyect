@@ -97,7 +97,7 @@
     "optionalProviders": "Default off in pilot and bootstrap permissions boundary",
     "R04": "HARDENED / REVIEW REQUIRED: ECS and ALB action/resource scopes, six exact runtime roles, restricted PassRole and boundary; existing global EC2/KMS/RDS/etc scopes still need exception review and Access Analyzer; added scoped RDS-managed secret creation caller permissions without credential reads; corrected Budgets API-to-IAM action mapping",
     "R05": "IMPLEMENTED OFFLINE / HOSTED PROOF REQUIRED: pilot environment checks; separate private versioned inactive and activation plans; exact hashes/revisions/variables/run binding; six-hour expiry; no replan in apply jobs",
-    "R20": "Local/synthetic only until 2026-12-15T00:00:00+01:00; excludes AWS and new images",
+    "R20": "EXPIRED 2026-12-15T00:00:00+01:00; no renewal or transfer; excludes AWS and new images",
     "R23": "OPEN / DISPOSITION REVIEWED, unchanged",
     "A_S3": "COMPLETE only for frozen local source 7cfc02e and retained artifacts",
     "A_S4": "PENDING human English narration/recording and academic review",
@@ -1400,5 +1400,15 @@
       "riskAccepted": false,
       "r20Transferred": false
     }
+  },
+  "currentSecurityRevalidation": {
+    "checkedDate": "2026-12-26",
+    "report": "security-update-20261226.json",
+    "technicalSourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+    "fixableHighCritical": 0,
+    "secrets": 0,
+    "residualUniqueHighCriticalCves": 41,
+    "gate": "TECHNICAL PASS / CURRENT RISK DECISION AND FULL REHEARSAL PENDING",
+    "awsAuthorized": false
   }
 }

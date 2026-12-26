@@ -11,7 +11,7 @@
 
 > Local academic MVP with synthetic data. Java 21/Spring Boot, Next.js and PostgreSQL. AWS preparation is offline; no cloud deployment is authorized.
 
-**Current image security gates: PASS for the exact technical candidates.** The authorized Bookworm and Ubuntu patches leave all four scanned images with 0 fixable H/C and 0 secrets; CI image checks and D094 reproducibility pass on `f1554c8`. Residual findings still require a decision for these exact artifacts; historical R-20 does not transfer. AWS remains NO-GO. [Exact artifacts, tests and remaining gates](docs/operations/aws-readiness.json).
+**26 December security candidate:** all four exact local images pass 0 fixable H/C and 0 secrets; the technical source has 11/11 CI checks PASS. The five dependency alerts and current runtime findings are patched in [PR #110](https://github.com/Dmillan-dev/ImperatorProyect/pull/110). R-20 expired; new residual acceptance and full candidate rehearsal remain pending. [Current results and MVP route](docs/operations/security-update-20261226.json).
 
 ## Why it is useful
 
