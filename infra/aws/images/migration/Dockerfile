@@ -2,6 +2,19 @@
 
 FROM flyway/flyway:13.7.0@sha256:e613cab576abcaf09d64b652fbd5e6fd6df9057e0933a35d508e793caf91352a
 
+# CVE-2026-150246: patch only the installed Ubuntu Noble shadow packages.
+ADD --checksum=sha256:6b746d6b5a1181d3b966edcaa7c7fa7cdeda5049153ba6f41cfeedae973616b0 \
+    https://security.ubuntu.com/ubuntu/pool/main/s/shadow/login_4.13+dfsg1-4ubuntu3.4_amd64.deb \
+    /tmp/imperator-login.deb
+ADD --checksum=sha256:58a25490f051a4e0d40407d908d619c60c0dfecf23fa6bc1fb8af3c93227a892 \
+    https://security.ubuntu.com/ubuntu/pool/main/s/shadow/passwd_4.13+dfsg1-4ubuntu3.4_amd64.deb \
+    /tmp/imperator-passwd.deb
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install /tmp/imperator-login.deb /tmp/imperator-passwd.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show login)" = "1:4.13+dfsg1-4ubuntu3.4" \
+    && test "$(dpkg-query --showformat='${Version}' --show passwd)" = "1:4.13+dfsg1-4ubuntu3.4" \
+    && test -z "$(dpkg --audit)" \
+    && rm -f /tmp/imperator-login.deb /tmp/imperator-passwd.deb /var/log/dpkg.log
+
 # CVE-2026-136270: owner-authorized patch of these three installed glibc packages only.
 ADD --checksum=sha256:e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f \
     https://mirror.ucu.ac.ug/ubuntu/pool/main/g/glibc/libc6_2.39-0ubuntu8.13_amd64.deb \

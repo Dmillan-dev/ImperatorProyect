@@ -341,8 +341,9 @@ $gosuVersion = (Get-CheckedOutput -Command $docker -Arguments @(
     $ImageTag,
     "--version"
 )) -join "`n"
-if ($gosuVersion -notmatch "^1\.19 \(" -or
-    $gosuVersion -notmatch "go1\.26\.10") {
+$expectedGoVersion = ($lock.builder.image -split ":", 2)[1] -replace "-bookworm$", ""
+$expectedGosuVersion = "$($lock.gosu.version) (go$expectedGoVersion on $($lock.build.goos)/$($lock.build.goarch); gc)"
+if ($gosuVersion.Trim() -ne $expectedGosuVersion) {
     throw "Unexpected gosu runtime identity: $gosuVersion"
 }
 Invoke-Checked -Command $docker -Arguments @(
