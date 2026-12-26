@@ -1,0 +1,1767 @@
+{
+  "checkedDate": "2026-12-26",
+  "branch": "fix/security-mvp-20261226",
+  "pullRequest": 110,
+  "baseMainSha": "7b5609f9094d7f29ca943b92f92bbf70e5cb456d",
+  "technicalSourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+  "technicalSecurityGate": "PASS",
+  "deploymentReadiness": "NO-GO",
+  "awsExecuted": false,
+  "riskAccepted": false,
+  "r20Transferred": false,
+  "dependencyAlerts": [
+    {
+      "alert": 49,
+      "cve": "CVE-2026-59273",
+      "ghsa": "GHSA-jvvm-h938-83p5",
+      "package": "org.springframework.security:spring-security-web",
+      "previousVersion": "= 7.1.1",
+      "firstPatched": "7.1.3",
+      "stateOnMainBeforeMerge": "OPEN"
+    },
+    {
+      "alert": 48,
+      "cve": "CVE-2026-59414",
+      "ghsa": "GHSA-qrf8-rpgm-gx6r",
+      "package": "org.springframework.boot:spring-boot-security",
+      "previousVersion": "= 4.1.1",
+      "firstPatched": "4.1.3",
+      "stateOnMainBeforeMerge": "OPEN"
+    },
+    {
+      "alert": 46,
+      "cve": "CVE-2026-137201",
+      "ghsa": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "previousVersion": "7.8.5",
+      "firstPatched": "7.8.6",
+      "stateOnMainBeforeMerge": "OPEN"
+    },
+    {
+      "alert": 44,
+      "cve": "CVE-2026-118028",
+      "ghsa": "GHSA-hjgg-fgrg-v37h",
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "previousVersion": "= 11.0.25",
+      "firstPatched": "11.0.29",
+      "stateOnMainBeforeMerge": "OPEN"
+    },
+    {
+      "alert": 43,
+      "cve": "CVE-2026-140097",
+      "ghsa": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "previousVersion": "8.3.5",
+      "firstPatched": "8.3.7",
+      "stateOnMainBeforeMerge": "OPEN"
+    }
+  ],
+  "patches": {
+    "springBoot": "4.1.1 -> 4.1.3",
+    "springSecurityManaged": "7.1.1 -> 7.1.3",
+    "tomcatAllEmbeddedModules": "11.0.25 -> 11.0.30",
+    "vite": "8.3.5 -> 8.3.7",
+    "semver": [
+      "6.3.1 -> 6.3.2",
+      "7.8.5 -> 7.8.6"
+    ],
+    "parse5": "8.0.1 -> 8.1.1 (CVE-2026-133245)",
+    "goBuilder": "1.26.10 -> 1.26.12; same gosu 1.19 commit",
+    "shadowBookworm": "login/passwd -> 1:4.13.1+dfsg1-0+deb12u1",
+    "shadowNoble": "login/passwd -> 1:4.13+dfsg1-4ubuntu3.4",
+    "runtimeBases": "Java 21/Node 24.22.3/PostgreSQL 18.6/Flyway bases unchanged; only Go builder digest updated"
+  },
+  "supplyChain": {
+    "debian": {
+      "version": "1:4.13.1+dfsg1-0+deb12u1",
+      "fixedCves": [
+        "CVE-2026-150246"
+      ],
+      "packages": [
+        {
+          "package": "login",
+          "version": "1:4.13.1+dfsg1-0+deb12u1",
+          "architecture": "amd64",
+          "sourceUrl": "https://security.debian.org/debian-security/pool/updates/main/s/shadow/login_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+          "sourceSha256": "ac9301a38a247104e733d1237de1bf335f7a3c17d390dac7205552e6e5deca58"
+        },
+        {
+          "package": "passwd",
+          "version": "1:4.13.1+dfsg1-0+deb12u1",
+          "architecture": "amd64",
+          "sourceUrl": "https://security.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+          "sourceSha256": "f20781e7c046a253514c16d0d3ef2acf7961151952cf3d1e3b44f6d05a6f27f9"
+        }
+      ],
+      "metadataAuthentication": {
+        "indexSha256": "495586c851c97c4c234992a109040b475f7d3e11d618244bc7f63d2bfecef925",
+        "fingerprints": [
+          "ED541312A33F1128F10B1C6C54404762BBB6E853",
+          "B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8"
+        ]
+      }
+    },
+    "ubuntu": {
+      "version": "1:4.13+dfsg1-4ubuntu3.4",
+      "fixedCves": [
+        "CVE-2026-150246"
+      ],
+      "packages": [
+        {
+          "package": "login",
+          "version": "1:4.13+dfsg1-4ubuntu3.4",
+          "architecture": "amd64",
+          "sourceUrl": "https://security.ubuntu.com/ubuntu/pool/main/s/shadow/login_4.13+dfsg1-4ubuntu3.4_amd64.deb",
+          "sourceSha256": "6b746d6b5a1181d3b966edcaa7c7fa7cdeda5049153ba6f41cfeedae973616b0"
+        },
+        {
+          "package": "passwd",
+          "version": "1:4.13+dfsg1-4ubuntu3.4",
+          "architecture": "amd64",
+          "sourceUrl": "https://security.ubuntu.com/ubuntu/pool/main/s/shadow/passwd_4.13+dfsg1-4ubuntu3.4_amd64.deb",
+          "sourceSha256": "58a25490f051a4e0d40407d908d619c60c0dfecf23fa6bc1fb8af3c93227a892"
+        }
+      ],
+      "metadataAuthentication": {
+        "indexSha256": "387dae5ea6364c4608b9209d8a5cb35da6c70b9e4e77e2b79cf6410638cb11b4",
+        "fingerprints": [
+          "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+        ]
+      }
+    },
+    "goBuilder": {
+      "image": "golang:1.26.12-bookworm",
+      "digest": "sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0"
+    },
+    "ubuntuGlibcDownloadRecovery": "Six URLs changed to replica serving original SHA-256-identical bytes; no glibc version/hash change",
+    "urlRecoverySha256": "67aafd196e3a8296f86b81fa5c310dbdf6c72a2edefafcaec696b1e7dba5323c",
+    "requiredNpmTransitives": "Vite resolves published Rolldown 1.2.19 and matching optional native/WASM bindings; parse5 requires entities 9.0.0. No new top-level dependency."
+  },
+  "validation": {
+    "java": {
+      "unit": {
+        "tests": 176,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "integration": {
+        "tests": 35,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    "frontendTests": 44,
+    "lint": "PASS",
+    "types": "PASS",
+    "format": "PASS",
+    "productionBuild": "PASS",
+    "playwright": {
+      "passed": 9,
+      "intentionalSkips": 6,
+      "scope": "Three viewports, synthetic intercepted API; not a full real-API Docker rehearsal"
+    },
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "pythonGuardTests": 35,
+    "actionlint": "PASS",
+    "codeCi": {
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "passed": 11,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/runs/160586995526"
+        },
+        {
+          "name": "Full Git history secret scan",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939567361/job/160586780416"
+        },
+        {
+          "name": "PostgreSQL D094 supply-chain gate",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939567361/job/160586780365"
+        },
+        {
+          "name": "Source, dependency and configuration scan",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939567361/job/160586780320"
+        },
+        {
+          "name": "Application image scan",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939567361/job/160586780065"
+        },
+        {
+          "name": "Java 21 Maven verification",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939567419/job/160586779822"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939560458/job/160586763234"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939560458/job/160586763220"
+        },
+        {
+          "name": "Analyze (java-kotlin)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939560458/job/160586763154"
+        },
+        {
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939560458/job/160586762843"
+        },
+        {
+          "name": "submit-maven",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/Dmillan-dev/ImperatorProyect/actions/runs/51939558318/job/160586757455"
+        }
+      ],
+      "finalDocumentationHeadRequiresOwnCi": true
+    },
+    "runtimeSmoke": {
+      "scope": "LOCAL SYNTHETIC MIGRATION/STARTUP/RECOVERY SMOKE ONLY",
+      "riskAccepted": false,
+      "r20Transferred": false,
+      "awsExecuted": false,
+      "fullMvpRehearsal": false,
+      "rolesValidated": false,
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "images": {
+        "backend": "sha256:396bba7ee8b4a0c8f12eedc705eee067772e6fd180c9cd9b49a6acff79727b0f",
+        "migration": "sha256:f2a96d52081e9c5e755309c7671873af84651f1b86891ba95389ff0ee487c0d5",
+        "postgres": "sha256:deec5e154c4374ca0cd06228e263ef346671cefed2080eee60ede345db73df4f"
+      },
+      "cleanup": [
+        "owned backend container removed",
+        "owned postgres container removed",
+        "owned synthetic test volume removed",
+        "owned internal test network removed"
+      ],
+      "flywayMigrate": "PASS",
+      "flywayValidate": "PASS",
+      "databaseChecks": [
+        "1|t",
+        "2|t",
+        "3|t",
+        "t|f|f"
+      ],
+      "hostPortsPublished": false,
+      "healthy": {
+        "readyz": 200,
+        "livez": 200,
+        "unauthenticatedApi": 401
+      },
+      "backendRootReadOnly": true,
+      "backendUser": "10001:10001",
+      "databaseStopped": {
+        "readyz": 503,
+        "livez": 200
+      },
+      "recovered": {
+        "readyz": 200,
+        "livez": 200
+      },
+      "result": "PASS",
+      "privateMaterialRemoved": true
+    },
+    "samePostgresImageUsedForIntegration": true,
+    "integration": {
+      "scope": "LOCAL SYNTHETIC INTEGRATION TESTS ONLY",
+      "awsExecuted": false,
+      "riskAccepted": false,
+      "image": "imperator/postgres:2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "imageId": "sha256:deec5e154c4374ca0cd06228e263ef346671cefed2080eee60ede345db73df4f",
+      "mavenExitCode": 0,
+      "flyway": [
+        "1|t",
+        "2|t",
+        "3|t"
+      ],
+      "result": "PASS",
+      "cleanup": [
+        "owned container removed",
+        "owned synthetic test volume removed"
+      ],
+      "privateMaterialRemoved": true
+    },
+    "gitignoreAndDockerContextTests": "PASS (existing publication guard tests); no exclusion weakened",
+    "githubCodeScanningOpen": 0,
+    "githubSecretScanningOpen": 0,
+    "publicationGitleaksFindings": 0
+  },
+  "scanner": {
+    "image": "aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-27T07:15:28.917557037Z",
+      "UpdatedAt": "2026-12-26T07:15:28.917557278Z",
+      "DownloadedAt": "2026-12-26T10:57:04.231772063Z"
+    },
+    "javaDatabase": {
+      "Version": 1,
+      "NextUpdate": "2026-12-29T01:02:41.991077158Z",
+      "UpdatedAt": "2026-12-26T01:02:41.991077578Z",
+      "DownloadedAt": "2026-12-26T11:00:49.809953284Z"
+    },
+    "scope": "Complete vuln/secret scans incl. unfixed findings and package inventory, frozen same-day DB, no network during scans",
+    "limits": "Native/vendor severity mapping, applicability, Medium/Low and exploitability require separate review; zero fixable H/C is not zero CVEs"
+  },
+  "images": [
+    {
+      "component": "backend",
+      "tag": "imperator/backend:2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "imageId": "sha256:396bba7ee8b4a0c8f12eedc705eee067772e6fd180c9cd9b49a6acff79727b0f",
+      "platformManifest": "sha256:9e9f69e0a1fddc7fa71c95be1f6d520e6e1e5495581042095e6fb6fe062d3f35",
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "fixableHighCritical": 0,
+      "secrets": 0,
+      "residualHighCriticalOccurrences": 0,
+      "residualCves": [],
+      "rawScanSha256": "39291059b91ad39db1e7ef002288bdd7ffaed22ce396c990656aa3e0307174ac"
+    },
+    {
+      "component": "frontend",
+      "tag": "imperator/frontend:2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "imageId": "sha256:9726e08a6aaa629382218652e655839663f36d145a8bea32df0657c203ae355b",
+      "platformManifest": "sha256:6dc4c0e34955545a3d6d105378ab00fb8c7f2daa61000f909d9dc9b88ceb3457",
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "fixableHighCritical": 0,
+      "secrets": 0,
+      "residualHighCriticalOccurrences": 12,
+      "residualCves": [
+        "CVE-2023-45853",
+        "CVE-2025-69720",
+        "CVE-2026-146838",
+        "CVE-2026-16742",
+        "CVE-2026-41992",
+        "CVE-2026-54369",
+        "CVE-2026-91094",
+        "CVE-2026-9538"
+      ],
+      "rawScanSha256": "ae303212be3c2827c1b4df0736adf96787bcd7e991657949d77054fb88c876ff"
+    },
+    {
+      "component": "migration",
+      "tag": "imperator/migration:2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "imageId": "sha256:f2a96d52081e9c5e755309c7671873af84651f1b86891ba95389ff0ee487c0d5",
+      "platformManifest": "sha256:effd4f3b64e611946c677995088838e3d7555b3ef615f60a5c686daeb8d8ac26",
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "fixableHighCritical": 0,
+      "secrets": 0,
+      "residualHighCriticalOccurrences": 0,
+      "residualCves": [],
+      "rawScanSha256": "e314e52c1843aab2193b45bfdd8d1b87d3a4eaef1c2e5e860a14674d1af9b958"
+    },
+    {
+      "component": "postgres",
+      "tag": "imperator/postgres:2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "imageId": "sha256:deec5e154c4374ca0cd06228e263ef346671cefed2080eee60ede345db73df4f",
+      "platformManifest": "sha256:868fdab70af9374d6ee0cd96a312d1848fc2e75462620d3d36245fc060b1b967",
+      "sourceSha": "2127b4ea206227218b133c0d4996f1992b4db8d6",
+      "fixableHighCritical": 0,
+      "secrets": 0,
+      "residualHighCriticalOccurrences": 102,
+      "residualCves": [
+        "CVE-2023-2953",
+        "CVE-2023-45853",
+        "CVE-2025-69720",
+        "CVE-2025-7458",
+        "CVE-2026-107364",
+        "CVE-2026-112315",
+        "CVE-2026-112316",
+        "CVE-2026-112317",
+        "CVE-2026-112318",
+        "CVE-2026-112319",
+        "CVE-2026-112320",
+        "CVE-2026-112321",
+        "CVE-2026-112322",
+        "CVE-2026-112323",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-118380",
+        "CVE-2026-119079",
+        "CVE-2026-119373",
+        "CVE-2026-119379",
+        "CVE-2026-119586",
+        "CVE-2026-137717",
+        "CVE-2026-144713",
+        "CVE-2026-144715",
+        "CVE-2026-146838",
+        "CVE-2026-154739",
+        "CVE-2026-154740",
+        "CVE-2026-16742",
+        "CVE-2026-41992",
+        "CVE-2026-54369",
+        "CVE-2026-6653",
+        "CVE-2026-71199",
+        "CVE-2026-71200",
+        "CVE-2026-74860",
+        "CVE-2026-86138",
+        "CVE-2026-86140",
+        "CVE-2026-86142",
+        "CVE-2026-86143",
+        "CVE-2026-86144",
+        "CVE-2026-91094",
+        "CVE-2026-9538"
+      ],
+      "rawScanSha256": "057bb6b2f7d82b8a6bd5bb65bf26ec577d3cf2d796a74f9fb19812a45106ad3c"
+    }
+  ],
+  "residual": {
+    "uniqueHighCriticalCves": 41,
+    "packageOccurrences": 114,
+    "comparedWith": "9 December four-image Trivy H/C inventory (34 unique)",
+    "added": [
+      "CVE-2026-119586",
+      "CVE-2026-137717",
+      "CVE-2026-144713",
+      "CVE-2026-144715",
+      "CVE-2026-146838",
+      "CVE-2026-154739",
+      "CVE-2026-154740",
+      "CVE-2026-91094"
+    ],
+    "removed": [
+      "CVE-2026-119374"
+    ],
+    "vendorReviewSource": "https://security-tracker.debian.org/tracker/data/json",
+    "vendorDataSha256": "3bc54558948106db021907707f220a68d581937b91097d50c93dfc0d70448be5",
+    "vendorPackageStatuses": "All 41 source-package/CVE rows open with no Bookworm fixed_version at review time",
+    "matrix": [
+      {
+        "cve": "CVE-2023-2953",
+        "sourcePackage": "openldap",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.5.13+dfsg-5"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": ""
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2023-2953",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libldap-2.5-0",
+            "version": "2.5.13+dfsg-5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2023-45853",
+        "sourcePackage": "zlib",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1:1.2.13.dfsg-1",
+            "bookworm-security": "1:1.2.13.dfsg-1+deb12u1"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "contrib/minizip not built and src:zlib not producing binary packages",
+          "nodsa_reason": "ignored"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+        "trivyStatus": "will_not_fix",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "zlib1g",
+            "version": "1:1.2.13.dfsg-1+deb12u1"
+          },
+          {
+            "component": "postgres",
+            "package": "zlib1g",
+            "version": "1:1.2.13.dfsg-1+deb12u1"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2025-69720",
+        "sourcePackage": "ncurses",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "6.4-4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": ""
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "libtinfo6",
+            "version": "6.4-4"
+          },
+          {
+            "component": "frontend",
+            "package": "ncurses-base",
+            "version": "6.4-4"
+          },
+          {
+            "component": "frontend",
+            "package": "ncurses-bin",
+            "version": "6.4-4"
+          },
+          {
+            "component": "postgres",
+            "package": "libncursesw6",
+            "version": "6.4-4"
+          },
+          {
+            "component": "postgres",
+            "package": "libtinfo6",
+            "version": "6.4-4"
+          },
+          {
+            "component": "postgres",
+            "package": "ncurses-base",
+            "version": "6.4-4"
+          },
+          {
+            "component": "postgres",
+            "package": "ncurses-bin",
+            "version": "6.4-4"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2025-7458",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": ""
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-107364",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-107364",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112315",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112315",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112316",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112316",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112317",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112317",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112318",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112318",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112319",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112319",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112320",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112320",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112321",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112321",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112322",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112322",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-112323",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-112323",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-11822",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-11822",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-11824",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-11824",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-118380",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-118380",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-119079",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-119079",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-119373",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-119373",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-119379",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-119379",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-119586",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-119586",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-137717",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-137717",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-144713",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-144713",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-144715",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-144715",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-146838",
+        "sourcePackage": "glibc",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.36-9+deb12u14",
+            "bookworm-security": "2.36-9+deb12u15"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "libc-bin",
+            "version": "2.36-9+deb12u15"
+          },
+          {
+            "component": "frontend",
+            "package": "libc6",
+            "version": "2.36-9+deb12u15"
+          },
+          {
+            "component": "postgres",
+            "package": "libc-bin",
+            "version": "2.36-9+deb12u15"
+          },
+          {
+            "component": "postgres",
+            "package": "libc-l10n",
+            "version": "2.36-9+deb12u15"
+          },
+          {
+            "component": "postgres",
+            "package": "libc6",
+            "version": "2.36-9+deb12u15"
+          },
+          {
+            "component": "postgres",
+            "package": "locales",
+            "version": "2.36-9+deb12u15"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-154739",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-154739",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-154740",
+        "sourcePackage": "sqlite3",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "3.40.1-2+deb12u2"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-154740",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libsqlite3-0",
+            "version": "3.40.1-2+deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-16742",
+        "sourcePackage": "systemd",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "252.39-1~deb12u2",
+            "bookworm-security": "252.38-1~deb12u1"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "libsystemd0",
+            "version": "252.39-1~deb12u2"
+          },
+          {
+            "component": "frontend",
+            "package": "libudev1",
+            "version": "252.39-1~deb12u2"
+          },
+          {
+            "component": "postgres",
+            "package": "libsystemd0",
+            "version": "252.39-1~deb12u2"
+          },
+          {
+            "component": "postgres",
+            "package": "libudev1",
+            "version": "252.39-1~deb12u2"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-41992",
+        "sourcePackage": "gzip",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.12-1"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "gzip",
+            "version": "1.12-1"
+          },
+          {
+            "component": "postgres",
+            "package": "gzip",
+            "version": "1.12-1"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-54369",
+        "sourcePackage": "acl",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.3.1-3"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue; libacl acl_*_file() follow symlinks; fix adds new acl_*_at() ABI, not individually backportable",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "libacl1",
+            "version": "2.3.1-3"
+          },
+          {
+            "component": "postgres",
+            "package": "libacl1",
+            "version": "2.3.1-3"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-6653",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue; UAF present via CVE-2021-3541 backport, fix only in 2.11.0",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-71199",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-71199",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-71200",
+        "sourcePackage": "krb5",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.20.1-2+deb12u5",
+            "bookworm-security": "1.20.1-2+deb12u5"
+          },
+          "urgency": "not yet assigned"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-71200",
+        "trivyStatus": "affected",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libgssapi-krb5-2",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libk5crypto3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5-3",
+            "version": "1.20.1-2+deb12u5"
+          },
+          {
+            "component": "postgres",
+            "package": "libkrb5support0",
+            "version": "1.20.1-2+deb12u5"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-74860",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-74860",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-86138",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-86138",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-86140",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-86140",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-86142",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-86142",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-86143",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-86143",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-86144",
+        "sourcePackage": "libxml2",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "2.9.14+dfsg-1.3~deb12u6",
+            "bookworm-security": "2.9.14+dfsg-1.3~deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-86144",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "postgres",
+            "package": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-91094",
+        "sourcePackage": "dpkg",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "1.21.23"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-91094",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "dpkg",
+            "version": "1.21.23"
+          },
+          {
+            "component": "postgres",
+            "package": "dpkg",
+            "version": "1.21.23"
+          }
+        ]
+      },
+      {
+        "cve": "CVE-2026-9538",
+        "sourcePackage": "perl",
+        "debianBookworm": {
+          "status": "open",
+          "repositories": {
+            "bookworm": "5.36.0-7+deb12u3",
+            "bookworm-security": "5.36.0-7+deb12u4"
+          },
+          "urgency": "not yet assigned",
+          "nodsa": "Minor issue; wait for regressions upstream sorted out",
+          "nodsa_reason": "postponed"
+        },
+        "vendorUrl": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+        "trivyStatus": "fix_deferred",
+        "installedBindings": [
+          {
+            "component": "frontend",
+            "package": "perl-base",
+            "version": "5.36.0-7+deb12u4"
+          },
+          {
+            "component": "postgres",
+            "package": "libperl5.36",
+            "version": "5.36.0-7+deb12u4"
+          },
+          {
+            "component": "postgres",
+            "package": "perl",
+            "version": "5.36.0-7+deb12u4"
+          },
+          {
+            "component": "postgres",
+            "package": "perl-base",
+            "version": "5.36.0-7+deb12u4"
+          },
+          {
+            "component": "postgres",
+            "package": "perl-modules-5.36",
+            "version": "5.36.0-7+deb12u4"
+          }
+        ]
+      }
+    ],
+    "applicationReachabilityReview": "PENDING for exact new artifacts; not declared inexploitable",
+    "mitigations": [
+      "Local synthetic-only validation; internal test networks and no host ports for runtime smoke",
+      "Non-root, read-only roots, dropped capabilities, no-new-privileges",
+      "Optional AWS/Bedrock/GitHub providers disabled",
+      "No runtime package/source installation or arbitrary SQLite/Kerberos KDC service is configured by IMPERATOR"
+    ],
+    "mitigationLimits": "Package presence can still expose native/library code. Configuration mitigations are not an exploitability proof."
+  },
+  "decisions": {
+    "R20": "EXPIRED 2026-12-15T00:00:00+01:00; historical receipt unchanged",
+    "currentCandidateAcceptance": false,
+    "proposedExpiry": null,
+    "R23": "OPEN / DISPOSITION REVIEWED; unchanged",
+    "A_S3": "Historical certification retained; current candidate full four-role rehearsal pending",
+    "A_S4": "PENDING human English 12-minute rehearsal, narrated recording/QA and academic review",
+    "TFG_A": "IN PROGRESS",
+    "AWS": "NOT AUTHORIZED"
+  },
+  "pullRequestDisposition": [
+    {
+      "prs": [
+        107,
+        108,
+        109
+      ],
+      "action": "Close as superseded only after #110 is merged; do not merge in parallel"
+    },
+    {
+      "prs": [
+        104,
+        106
+      ],
+      "action": "Defer/close broad upgrade groups for MVP freeze; no need to merge for these five alerts"
+    },
+    {
+      "prs": [
+        105,
+        98
+      ],
+      "action": "Separate maintenance; revalidate current CI and scope before any merge; not required for local MVP closure"
+    }
+  ],
+  "preservation": {
+    "historicalEvidenceByteIdentical": 1359,
+    "controlReceiptsByteIdentical": 4,
+    "oldDirtyCheckoutPreserved": true,
+    "riskDecisionsModified": false,
+    "historicalImagesNotReplaced": true,
+    "temporarySyntheticResourcesRemoved": true
+  },
+  "nextSteps": [
+    "Review/merge #110 after final CI; verify Dependabot recalculation on main (no manual dismissal)",
+    "Review current residual applicability and obtain explicit R-20 decision for exact images and exclusive expiry",
+    "Complete real API/UI four-role candidate rehearsal and A-S4 English defence; verify TFG-A definition of done",
+    "Before AWS: close IAM R-04/R-05, identity/JWKS D095/D101, network/DNS/TLS and cost approval; separately authorize exact reviewed plan"
+  ]
+}

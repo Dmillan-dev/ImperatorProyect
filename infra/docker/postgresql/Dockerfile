@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 
-FROM golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af AS gosu-build
+FROM golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS gosu-build
 
 WORKDIR /build/gosu
 
@@ -192,11 +192,24 @@ RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
         /tmp/imperator-util-linux.deb \
         /tmp/imperator-util-linux-extra.deb /var/log/dpkg.log /var/log/alternatives.log /var/cache/ldconfig/aux-cache
 
+# CVE-2026-150246: patch only the installed Bookworm shadow packages.
+ADD --checksum=sha256:ac9301a38a247104e733d1237de1bf335f7a3c17d390dac7205552e6e5deca58 \
+    https://security.debian.org/debian-security/pool/updates/main/s/shadow/login_4.13.1+dfsg1-0+deb12u1_amd64.deb \
+    /tmp/imperator-login.deb
+ADD --checksum=sha256:f20781e7c046a253514c16d0d3ef2acf7961151952cf3d1e3b44f6d05a6f27f9 \
+    https://security.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb \
+    /tmp/imperator-passwd.deb
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install /tmp/imperator-login.deb /tmp/imperator-passwd.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show login)" = "1:4.13.1+dfsg1-0+deb12u1" \
+    && test "$(dpkg-query --showformat='${Version}' --show passwd)" = "1:4.13.1+dfsg1-0+deb12u1" \
+    && test -z "$(dpkg --audit)" \
+    && rm -f /tmp/imperator-login.deb /tmp/imperator-passwd.deb /var/log/dpkg.log
+
 LABEL org.opencontainers.image.title="IMPERATOR PostgreSQL Runtime" \
       org.opencontainers.image.description="PostgreSQL 18.6 with rebuilt gosu and a pinned Debian security patch" \
       org.opencontainers.image.source="https://github.com/Dmillan-dev/ImperatorProyect" \
       org.opencontainers.image.revision="${VCS_REF}" \
-      org.opencontainers.image.version="18.6-gosu1.19-go1.26.10-pcre2deb12u2-perldeb12u4-openssldeb12u2-apt2.6.2-pamdeb12u3-zstddeb12u1-zlibdeb12u1-glibcdeb12u15-utillinuxdeb12u4" \
+      org.opencontainers.image.version="18.6-gosu1.19-go1.26.12-pcre2deb12u2-perldeb12u4-openssldeb12u2-apt2.6.2-pamdeb12u3-zstddeb12u1-zlibdeb12u1-glibcdeb12u15-utillinuxdeb12u4-shadowdeb12u1" \
       org.opencontainers.image.base.name="postgres:18.6-bookworm" \
       org.opencontainers.image.base.digest="sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af" \
       org.opencontainers.image.licenses="PostgreSQL AND Apache-2.0"

@@ -92,6 +92,23 @@ class ObservabilityEndpointContractTest {
     }
 
     @Test
+    void trailingSlashesDoNotExposeDisabledManagementEndpoints()
+            throws IOException, InterruptedException {
+        for (String endpoint : Set.of("env", "configprops", "heapdump", "mappings")) {
+            assertEquals(404, get(managementPort, "/actuator/" + endpoint + "/").statusCode(), endpoint);
+            assertEquals(404, get(applicationPort, "/actuator/" + endpoint + "/").statusCode(), endpoint);
+        }
+    }
+
+    @Test
+    void trailingSlashesDoNotBypassApiAuthentication()
+            throws IOException, InterruptedException {
+        for (String path : Set.of("/api/v1/decisions", "/api/v1/decisions/", "/api/v1/ledger/")) {
+            assertEquals(401, get(applicationPort, path).statusCode(), path);
+        }
+    }
+
+    @Test
     void exportsBoundedHttpAndSecurityMetricsWithoutRequestIdentifiers()
             throws IOException, InterruptedException {
         String identifier = UUID.randomUUID().toString();

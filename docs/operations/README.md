@@ -2,7 +2,13 @@
 
 **Una entrada: `scripts/imperator.ps1`.** El producto conecta evidencia, recomendación determinista, revisión humana y un Ledger append-only. El caso DRC-AOA-001 permite explicar quién decidió, con qué pruebas y qué valor simulado se validó. No añade una app móvil ni otro backend.
 
-## Estado del 08/12/2026
+## Estado actual - 26/12/2026
+
+[PR #110](https://github.com/Dmillan-dev/ImperatorProyect/pull/110) prepara el candidato de seguridad: cuatro imágenes exactas con 0 H/C corregibles y 0 secretos, 176 unitarios + 35 integración + 44 frontend PASS. La CI del código está en 11/11 PASS; el commit final documental requiere sus propios checks. [Inventario y recorrido MVP](security-update-20261226.json).
+
+**R-20 caducó el 15/12/2026.** El receipt conserva la decisión histórica y el operador seguirá rechazando su uso caducado o transferido. Las 41 CVE residuales actuales no quedan aceptadas por esta actualización. Antes del ensayo completo hay que revisar aplicabilidad y aprobar explícitamente una decisión para estos digests y su caducidad. A-S4 y las autorizaciones AWS siguen pendientes. Las pruebas sintéticas aisladas del parche no constituyen una nueva certificación de cuatro roles.
+
+## Certificación histórica del 08/12/2026
 
 - Fuente funcional congelada: main `7cfc02e`; #96 y #100 integradas. CI final 11/11 PASS tras repetir el run de seguridad, sin cambiar versiones ni checksums Jackson.
 - Ensayo real PASS: API/UI, cuatro roles, Flyway V1-V3, permisos, persistencia y recuperación. Contenedores/material privado retirados; volumen sintético conservado. [Certificación](local-certification.json).

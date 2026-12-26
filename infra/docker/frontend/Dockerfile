@@ -25,6 +25,19 @@ RUN npm run build
 
 FROM node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime
 
+# CVE-2026-150246: patch only the installed Bookworm shadow packages.
+ADD --checksum=sha256:ac9301a38a247104e733d1237de1bf335f7a3c17d390dac7205552e6e5deca58 \
+    https://security.debian.org/debian-security/pool/updates/main/s/shadow/login_4.13.1+dfsg1-0+deb12u1_amd64.deb \
+    /tmp/imperator-login.deb
+ADD --checksum=sha256:f20781e7c046a253514c16d0d3ef2acf7961151952cf3d1e3b44f6d05a6f27f9 \
+    https://security.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb \
+    /tmp/imperator-passwd.deb
+RUN DEBIAN_FRONTEND=noninteractive dpkg --install /tmp/imperator-login.deb /tmp/imperator-passwd.deb \
+    && test "$(dpkg-query --showformat='${Version}' --show login)" = "1:4.13.1+dfsg1-0+deb12u1" \
+    && test "$(dpkg-query --showformat='${Version}' --show passwd)" = "1:4.13.1+dfsg1-0+deb12u1" \
+    && test -z "$(dpkg --audit)" \
+    && rm -f /tmp/imperator-login.deb /tmp/imperator-passwd.deb /var/log/dpkg.log
+
 ARG VCS_REF
 ARG IMPERATOR_API_ORIGIN=http://backend:8080
 ARG IMPERATOR_RUNTIME_PROFILE=docker-compose

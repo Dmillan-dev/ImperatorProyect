@@ -22,13 +22,13 @@ FROM eclipse-temurin:21-jre-jammy@sha256:e9aaf73145bbd1f9f6ec7f6867dd75a44f34b1a
 
 # CVE-2026-136270: owner-authorized patch of these three installed glibc packages only.
 ADD --checksum=sha256:9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a \
-    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb \
+    https://mirror.ucu.ac.ug/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb \
     /tmp/imperator-libc6.deb
 ADD --checksum=sha256:5b5178221c28a21b9b9a5e7e2c0f47b09c616bd7a66890a472397e2c6e1586b5 \
-    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/libc-bin_2.35-0ubuntu3.19_amd64.deb \
+    https://mirror.ucu.ac.ug/ubuntu/pool/main/g/glibc/libc-bin_2.35-0ubuntu3.19_amd64.deb \
     /tmp/imperator-libc-bin.deb
 ADD --checksum=sha256:cb6b1c892b9df76ba6dc4676b87d70bc48d84021f20be7816146064d62f12702 \
-    https://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.35-0ubuntu3.19_all.deb \
+    https://mirror.ucu.ac.ug/ubuntu/pool/main/g/glibc/locales_2.35-0ubuntu3.19_all.deb \
     /tmp/imperator-locales.deb
 
 RUN DEBIAN_FRONTEND=noninteractive dpkg --install \
