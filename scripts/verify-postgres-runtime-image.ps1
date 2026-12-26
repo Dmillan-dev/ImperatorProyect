@@ -152,6 +152,7 @@ $securityFamilies = @{
     zlib = "zlib1g"
     glibc = "libc-bin,libc-l10n,libc6,locales"
     utilLinux = "bsdutils,libblkid1,libmount1,libsmartcols1,libuuid1,mount,util-linux,util-linux-extra"
+    shadow = "login,passwd"
 }
 $bookwormSecurityPackages = @()
 $bookwormSecurityFixedCves = @()
